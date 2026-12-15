@@ -1,0 +1,79 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: vorksy_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-vorksy_db}
+      POSTGRES_USER: ${POSTGRES_USER:-vorksy_migrator}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vorksy_local_dev_migrator_pw}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C.UTF-8"
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - vorksy_pgdata:/var/lib/postgresql/data
+    networks:
+      - vorksy_internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vorksy_migrator} -d ${POSTGRES_DB:-vorksy_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  redis:
+    image: redis:7-alpine
+    container_name: vorksy_redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - vorksy_redisdata:/data
+    networks:
+      - vorksy_internal
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    container_name: vorksy_mailpit
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+    networks:
+      - vorksy_internal
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8025/api/v1/info"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  clamav:
+    image: clamav/clamav:1.4
+    container_name: vorksy_clamav
+    profiles: ["security"]
+    restart: unless-stopped
+    volumes:
+      - vorksy_clamav_db:/var/lib/clamav
+    networks:
+      - vorksy_internal
+    healthcheck:
+      test: ["CMD-SHELL", "clamdcheck.sh || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+volumes:
+  vorksy_pgdata:
+  vorksy_redisdata:
+  vorksy_clamav_db:
+
+networks:
+  vorksy_internal:
+    driver: bridge

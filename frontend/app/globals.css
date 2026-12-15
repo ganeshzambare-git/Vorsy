@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --vorksy-primary-dark: #081e36;
+  --vorksy-secondary-dark: #102a43;
+  --vorksy-accent-cyan: #00d2d3;
+  --vorksy-teal: #0f766e;
+  --vorksy-background: #f3f7f7;
+}
+
+html,
+body {
+  background-color: var(--vorksy-background);
+  color: var(--vorksy-primary-dark);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+}

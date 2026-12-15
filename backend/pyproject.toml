@@ -1,0 +1,62 @@
+[project]
+name = "vorksy-backend"
+version = "0.1.0"
+description = "VORKSY Multi-Service Freelancing Marketplace Backend API"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn[standard]>=0.34.0,<1.0.0",
+    "sqlalchemy[asyncio]>=2.0.36,<2.1.0",
+    "alembic>=1.14.0,<2.0.0",
+    "asyncpg>=0.30.0,<1.0.0",
+    "psycopg[binary]>=3.2.0,<4.0.0",
+    "pydantic>=2.10.0,<3.0.0",
+    "pydantic-settings>=2.7.0,<3.0.0",
+    "redis>=5.2.0,<6.0.0",
+    "pwdlib[argon2]>=0.2.1,<1.0.0",
+    "pyjwt[crypto]>=2.10.0,<3.0.0",
+    "python-multipart>=0.0.20,<1.0.0",
+    "structlog>=24.4.0,<26.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3,<10.0.0",
+    "pytest-asyncio>=0.25.0,<2.0.0",
+    "pytest-cov>=6.0.0,<7.0.0",
+    "httpx>=0.28.0,<1.0.0",
+    "ruff>=0.9.0,<1.0.0",
+    "mypy>=1.14.0,<2.0.0",
+    "bandit[toml]>=1.8.0,<2.0.0",
+    "pip-audit>=2.7.0,<3.0.0",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "S", "ASYNC", "SIM", "RUF"]
+ignore = ["B008"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101", "S105", "S106"]
+"alembic/versions/*.py" = ["E501", "W291"]
+
+[tool.mypy]
+python_version = "3.13"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+plugins = ["pydantic.mypy"]
+exclude = ["alembic/"]
+
+[tool.bandit]
+targets = ["app"]
+exclude_dirs = ["tests", "alembic"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning"]

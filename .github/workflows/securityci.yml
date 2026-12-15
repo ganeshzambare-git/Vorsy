@@ -1,0 +1,138 @@
+name: VORKSY Security & Quality CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend-quality-and-tests:
+    name: Backend Quality, SAST & Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: vorksy_db
+          POSTGRES_USER: vorksy_migrator
+          POSTGRES_PASSWORD: ci_migrator_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U vorksy_migrator -d vorksy_db"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Install Python 3.13 and backend dependencies
+        working-directory: backend
+        run: uv sync --frozen --python 3.13
+
+      - name: Run Ruff lint
+        working-directory: backend
+        run: uv run ruff check app tests alembic
+
+      - name: Run Mypy strict typecheck
+        working-directory: backend
+        run: uv run mypy app
+
+      - name: Run Bandit SAST scan
+        working-directory: backend
+        run: uv run bandit -c pyproject.toml -r app
+
+      - name: Run pip-audit dependency vulnerability check
+        working-directory: backend
+        run: uv run pip-audit
+
+      - name: Provision CI runtime role, run migrations & verify drift
+        working-directory: backend
+        env:
+          PGPASSWORD: ci_migrator_password
+          MIGRATION_DATABASE_URL: postgresql+asyncpg://vorksy_migrator:ci_migrator_password@localhost:5432/vorksy_db
+          DATABASE_URL: postgresql+asyncpg://vorksy_app_rw:ci_runtime_password@localhost:5432/vorksy_db
+          TEST_DATABASE_URL: postgresql+asyncpg://vorksy_app_rw:ci_runtime_password@localhost:5432/vorksy_db
+          REDIS_REQUIRED: "false"
+        run: |
+          psql -h localhost -U vorksy_migrator -d vorksy_db -c "CREATE ROLE vorksy_app_rw WITH LOGIN PASSWORD 'ci_runtime_password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;"
+          uv run alembic upgrade head
+          uv run alembic check
+          uv run pytest -v
+
+  frontend-quality-and-build:
+    name: Frontend Lint, Typecheck, Tests & Build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install frontend dependencies
+        working-directory: frontend
+        run: npm ci
+
+      - name: Run ESLint
+        working-directory: frontend
+        run: npm run lint
+
+      - name: Run TypeScript strict typecheck
+        working-directory: frontend
+        run: npm run typecheck
+
+      - name: Run npm dependency audit
+        working-directory: frontend
+        run: npm audit --audit-level=high
+
+      - name: Run Vitest unit & middleware tests
+        working-directory: frontend
+        run: npm test
+
+      - name: Verify production Next.js build
+        working-directory: frontend
+        env:
+          NEXT_PUBLIC_API_BASE_URL: https://api.vorksy.example/api/v1
+        run: npm run build
+
+  secret-and-container-scan:
+    name: Gitleaks & Trivy Security Scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history for secret detection
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Run Trivy filesystem vulnerability & misconfig scan
+        uses: aquasecurity/trivy-action@0.30.0
+        with:
+          scan-type: "fs"
+          scan-ref: "."
+          severity: "CRITICAL,HIGH"
+          exit-code: "1"
+          ignore-unfixed: true
