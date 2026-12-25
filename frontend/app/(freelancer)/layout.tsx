@@ -10,8 +10,8 @@ export default async function FreelancerLayout({ children }: { children: React.R
   const session = cookieStore.get(AUTH_SESSION_COOKIE)?.value;
   const role = parseUserRole(cookieStore.get(AUTH_ROLE_COOKIE)?.value);
 
-  if (!session || (role !== "freelancer" && role !== "admin")) {
-    redirect("/login?next=/freelancer");
+  if (!session || role !== "freelancer") {
+    redirect(role === "admin" ? "/admin" : role === "client" ? "/client" : "/login?next=/freelancer");
   }
 
   return <DashboardShell role="freelancer">{children}</DashboardShell>;

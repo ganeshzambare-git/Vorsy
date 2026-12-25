@@ -3,18 +3,54 @@
 @tailwind utilities;
 
 :root {
+  /* Official VORKSY Brand Tokens */
+  --color-deep-navy: #081e36;
+  --color-secondary-navy: #102a43;
+  --color-cyan: #00d2d3;
+  --color-primary-teal: #0f766e;
+  --color-soft-canvas: #f3f7f7;
+  --color-white: #ffffff;
+  --color-unlocked-contact: #f0fdfa;
+
+  /* Semantic Surface, Text & Border Tokens */
+  --color-text-primary: #081e36;
+  --color-text-secondary: #102a43;
+  --color-text-muted: #3e5469;
+  --color-border-subtle: #dfe3e3;
+  --color-border-strong: #cbd8d8;
+  --color-status-success: #0f766e;
+  --color-status-warning: #b45309;
+  --color-status-danger: #b91c1c;
+
+  /* Elevation & Radius Scales */
+  --shadow-subtle: 0 1px 2px 0 rgba(8, 30, 54, 0.05);
+  --shadow-card: 0 4px 16px -4px rgba(8, 30, 54, 0.06);
+  --shadow-elevated: 0 12px 28px -6px rgba(8, 30, 54, 0.12);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-full: 9999px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-surface: 250ms;
+
+  /* Legacy compatibility aliases */
   --vorksy-primary-dark: #081e36;
   --vorksy-secondary-dark: #102a43;
   --vorksy-accent-cyan: #00d2d3;
   --vorksy-teal: #0f766e;
   --vorksy-background: #f3f7f7;
+  --vorksy-unlocked-bg: #f0fdfa;
 }
 
 html,
 body {
-  background-color: var(--vorksy-background);
-  color: var(--vorksy-primary-dark);
+  background-color: var(--color-soft-canvas);
+  color: var(--color-text-primary);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: hidden;
 }
 
 h1,
@@ -24,4 +60,14 @@ h4,
 h5,
 h6 {
   font-family: var(--font-plus-jakarta), system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }

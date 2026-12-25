@@ -20,12 +20,14 @@ class AppError(Exception):
         status_code: int = status.HTTP_400_BAD_REQUEST,
         code: str = "APPLICATION_ERROR",
         details: dict[str, object] | None = None,
+        headers: dict[str, str] | None = None,
     ) -> None:
         super().__init__(message)
         self.message = message
         self.status_code = status_code
         self.code = code
         self.details = details or {}
+        self.headers = headers or {}
 
 
 class NotFoundError(AppError):
@@ -74,6 +76,25 @@ class ValidationError(AppError):
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             code=code,
             details=details,
+        )
+
+
+class RateLimitExceededError(AppError):
+    """Raised when an endpoint or actor exceeds its rate limit."""
+
+    def __init__(
+        self,
+        message: str = "Too many requests. Please try again later.",
+        *,
+        retry_after_seconds: int = 60,
+        code: str = "RATE_LIMIT_EXCEEDED",
+    ) -> None:
+        super().__init__(
+            message,
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            code=code,
+            details={"retry_after_seconds": retry_after_seconds},
+            headers={"Retry-After": str(retry_after_seconds)},
         )
 
 
@@ -129,19 +150,28 @@ def register_exception_handlers(app: FastAPI) -> None:
                 message=exc.message,
                 details=exc.details,
             ),
+            headers=exc.headers or None,
         )
 
     @app.exception_handler(RequestValidationError)
     async def handle_validation_exception(
         request: Request, exc: RequestValidationError
     ) -> JSONResponse:
+        safe_errors: list[object] = [
+            {
+                "loc": [str(part) for part in err.get("loc", ())],
+                "msg": str(err.get("msg", "Validation error.")),
+                "type": str(err.get("type", "value_error")),
+            }
+            for err in exc.errors()
+        ]
         return JSONResponse(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             content=_error_payload(
                 request,
                 code="REQUEST_VALIDATION_ERROR",
                 message="Request validation failed.",
-                details=list(exc.errors()),
+                details=safe_errors,
             ),
         )
 

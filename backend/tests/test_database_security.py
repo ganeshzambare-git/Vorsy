@@ -245,18 +245,25 @@ async def test_rls_isolates_users_and_protects_immutable_audit_tables(
                     text(
                         """
                         INSERT INTO projects (
-                            id, client_id, category_id, title, description,
+                            id, client_id, project_ref, category_id, title, description,
                             budget_type, budget_min_minor, budget_max_minor,
                             status, moderation_status
                         )
                         VALUES
-                            (:pd, :cpid, :catid, 'Draft Secret', 'desc',
+                            (:pd, :cpid, :prd, :catid, 'Draft Secret', 'desc',
                              'fixed', 1000, 2000, 'draft', 'pending'),
-                            (:po, :cpid, :catid, 'Approved Open', 'desc',
+                            (:po, :cpid, :pro, :catid, 'Approved Open', 'desc',
                              'fixed', 1000, 2000, 'open', 'approved')
                         """
                     ),
-                    {"pd": proj_draft_id, "po": proj_open_id, "cpid": cp_id, "catid": cat_id},
+                    {
+                        "pd": proj_draft_id,
+                        "prd": f"VRK-2026-RLS1{proj_draft_id[:4].upper()}",
+                        "po": proj_open_id,
+                        "pro": f"VRK-2026-RLS2{proj_open_id[:4].upper()}",
+                        "cpid": cp_id,
+                        "catid": cat_id,
+                    },
                 )
 
                 await conn.execute(

@@ -1,0 +1,298 @@
+import { ArrowRight, Camera, Clapperboard, Film, Megaphone, Scissors, Sparkles } from "lucide-react";
+
+import { ResponsiveImage } from "@/components/media/responsive-image";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import type { MediaProjectType } from "@/lib/validation/services";
+
+interface MediaCardSpec {
+  title: string;
+  description: string;
+  imageSrc: string;
+  presetType: MediaProjectType;
+  items: readonly string[];
+  icon: typeof Film;
+}
+
+const VIDEO_AND_AD_CARDS: readonly MediaCardSpec[] = [
+  {
+    title: "Video Production",
+    description: "End-to-end scripting, camera crews, lighting, and direction for brand storytelling.",
+    imageSrc: "/images/services_banner.jpg",
+    presetType: "Short Film",
+    icon: Film,
+    items: [
+      "Short film production",
+      "Corporate videos",
+      "Brand videos",
+      "Promotional videos",
+      "Social media videos",
+      "Product videos",
+    ],
+  },
+  {
+    title: "Advertising Production",
+    description: "Performance-driven ad films, creator UGC spots, and high-retention launch reels.",
+    imageSrc: "/images/hero_freelancer.jpg",
+    presetType: "Video Ad",
+    icon: Megaphone,
+    items: [
+      "Video advertisements",
+      "UGC advertisements",
+      "Advertising reels",
+      "Brand campaigns",
+      "Social media advertisements",
+      "Promotional campaigns",
+    ],
+  },
+  {
+    title: "Video Editing",
+    description: "Tight pacing, narrative cuts, DaVinci color pipelines, sound sync, and motion titles.",
+    imageSrc: "/images/stats_collab_left.jpg",
+    presetType: "Raw Editing Only",
+    icon: Scissors,
+    items: [
+      "Raw footage editing",
+      "Cutting and sequencing",
+      "Color correction",
+      "Color grading",
+      "Sound synchronization",
+      "Subtitles and captions",
+      "Transitions",
+      "Motion graphics",
+    ],
+  },
+];
+
+const PHOTOGRAPHY_CARDS: readonly {
+  title: string;
+  description: string;
+  presetType: MediaProjectType;
+  imageSrc: string;
+}[] = [
+  {
+    title: "Model Photography",
+    description: "Lookbooks, fashion portfolios, and studio editorial portraits.",
+    presetType: "Model Shoot",
+    imageSrc: "/images/avatar_ananya.jpg",
+  },
+  {
+    title: "Product Photography",
+    description: "Clean e-commerce packshots, tabletop styling, and hero visuals.",
+    presetType: "Video Ad",
+    imageSrc: "/images/services_banner.jpg",
+  },
+  {
+    title: "Wedding Photography",
+    description: "Candid storytelling, ceremonies, and curated multi-day coverage.",
+    presetType: "Wedding Photography",
+    imageSrc: "/images/avatar_priya.jpg",
+  },
+  {
+    title: "Pre-Wedding Photography",
+    description: "Outdoor couple sessions, location styling, and graded galleries.",
+    presetType: "Pre-Wedding Shoot",
+    imageSrc: "/images/avatar_rohan.jpg",
+  },
+  {
+    title: "Event & Brand Photography",
+    description: "Corporate conferences, product launches, and founder portraits.",
+    presetType: "Model Shoot",
+    imageSrc: "/images/cta_talent.jpg",
+  },
+  {
+    title: "Professional Portrait Photography",
+    description: "Executive headshots and artist profiles with studio lighting.",
+    presetType: "Model Shoot",
+    imageSrc: "/images/hero_freelancer.jpg",
+  },
+];
+
+const POST_PRODUCTION_SERVICES = [
+  "Raw footage editing",
+  "Video trimming",
+  "Color grading",
+  "Audio cleanup",
+  "Sound design",
+  "Motion graphics",
+  "Visual effects",
+  "Photo retouching",
+  "Photo color correction",
+  "Final export and delivery",
+] as const;
+
+export function MediaShowcaseSections({
+  onSelectProjectType,
+}: {
+  onSelectProjectType: (type: MediaProjectType, options?: { enableRemote?: boolean }) => void;
+}) {
+  return (
+    <>
+      {/* 5.3 Video Production, Advertising & Editing */}
+      <section
+        id="video-production-services"
+        aria-labelledby="video-production-heading"
+        className="space-y-5"
+      >
+        <div>
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-teal">
+            Video, Ads &amp; Editing
+          </p>
+          <h2
+            id="video-production-heading"
+            className="mt-1 font-heading text-2xl font-bold text-brand-primary sm:text-3xl"
+          >
+            Video Production, Advertising &amp; Post-Editing
+          </h2>
+          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+            Select any discipline below to preselect the matching project format in the creative brief.
+          </p>
+        </div>
+
+        <div className="grid gap-6 lg:grid-cols-3">
+          {VIDEO_AND_AD_CARDS.map((card) => {
+            const Icon = card.icon;
+            return (
+              <Card key={card.title} className="flex flex-col justify-between overflow-hidden">
+                <div>
+                  <div className="p-4 pb-0">
+                    <ResponsiveImage src={card.imageSrc} alt={card.title} aspectRatio="16/9" />
+                  </div>
+                  <CardHeader>
+                    <div className="flex items-center gap-2">
+                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-unlocked text-brand-teal">
+                        <Icon className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                      <Badge variant="info">{card.presetType}</Badge>
+                    </div>
+                    <CardTitle className="pt-2">{card.title}</CardTitle>
+                    <CardDescription>{card.description}</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="space-y-1.5 text-xs text-brand-secondary">
+                      {card.items.map((item) => (
+                        <li key={item} className="flex items-center gap-2">
+                          <span className="h-1.5 w-1.5 rounded-full bg-brand-teal" aria-hidden="true" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                </div>
+                <CardFooter>
+                  <Button
+                    type="button"
+                    variant="teal"
+                    className="w-full rounded-full"
+                    onClick={() => onSelectProjectType(card.presetType)}
+                  >
+                    <span>Start {card.presetType} Brief</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Button>
+                </CardFooter>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
+
+      {/* 5.4 Photography Services */}
+      <section aria-labelledby="photography-services-heading" className="space-y-5">
+        <div>
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-teal">
+            Photography Verticals
+          </p>
+          <h2
+            id="photography-services-heading"
+            className="mt-1 font-heading text-2xl font-bold text-brand-primary sm:text-3xl"
+          >
+            Commercial, Event &amp; Portrait Photography
+          </h2>
+        </div>
+
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {PHOTOGRAPHY_CARDS.map((card) => (
+            <Card key={card.title} className="flex flex-col justify-between overflow-hidden">
+              <div>
+                <div className="p-4 pb-0">
+                  <ResponsiveImage src={card.imageSrc} alt={card.title} aspectRatio="4/3" />
+                </div>
+                <CardHeader>
+                  <div className="flex items-center gap-2">
+                    <Camera className="h-4 w-4 text-brand-teal" aria-hidden="true" />
+                    <Badge variant="neutral">{card.presetType}</Badge>
+                  </div>
+                  <CardTitle className="pt-1 text-base">{card.title}</CardTitle>
+                  <CardDescription>{card.description}</CardDescription>
+                </CardHeader>
+              </div>
+              <CardFooter>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="w-full rounded-full"
+                  onClick={() => onSelectProjectType(card.presetType)}
+                >
+                  Request {card.title}
+                </Button>
+              </CardFooter>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* 5.5 Post-Production & Editing-Only Distinction */}
+      <section
+        aria-labelledby="post-production-heading"
+        className="rounded-2xl border border-brand-teal/30 bg-white p-6 shadow-subtle sm:p-8"
+      >
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-3 lg:col-span-5">
+            <Badge variant="unlocked">Remote Editing Only Supported</Badge>
+            <h2
+              id="post-production-heading"
+              className="font-heading text-2xl font-bold text-brand-primary"
+            >
+              Post-Production &amp; Editing-Only Projects
+            </h2>
+            <p className="text-sm leading-relaxed text-muted-foreground">
+              Already have raw footage or RAW photographs? Submit an editing-only brief with HTTPS
+              footage links and check <strong>Remote Editing Only</strong>—no physical shoot
+              location or shoot date required.
+            </p>
+            <Button
+              type="button"
+              variant="teal"
+              className="rounded-full"
+              onClick={() => onSelectProjectType("Raw Editing Only", { enableRemote: true })}
+            >
+              <Sparkles className="h-4 w-4" aria-hidden="true" />
+              <span>Start Editing-Only Brief</span>
+            </Button>
+          </div>
+
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:col-span-7">
+            {POST_PRODUCTION_SERVICES.map((service) => (
+              <div
+                key={service}
+                className="flex items-center gap-2.5 rounded-xl border border-outline-variant bg-brand-surface px-3.5 py-2.5 text-xs font-medium text-brand-primary"
+              >
+                <Clapperboard className="h-4 w-4 shrink-0 text-brand-teal" aria-hidden="true" />
+                <span>{service}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

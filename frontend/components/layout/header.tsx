@@ -1,10 +1,16 @@
 "use client";
 
+import * as React from "react";
 import Link from "next/link";
-import { Menu, ShieldCheck, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { ArrowUpRight, LogOut, Menu, X } from "lucide-react";
 
+import { VorksyLogo } from "@/components/shared/vorksy-logo";
 import { Button } from "@/components/ui/button";
-import { ROLE_NAV_ITEMS, SITE_CONFIG } from "@/config/navigation";
+import { ROLE_NAV_ITEMS } from "@/config/navigation";
+import { logoutSession } from "@/lib/apiclient";
+import { APP_ROUTES } from "@/lib/routes";
+import { cn } from "@/lib/utils";
 import { useUiStore } from "@/stores/use-ui-store";
 import type { UserRole } from "@/types";
 
@@ -13,14 +19,68 @@ export interface HeaderProps {
   showSidebarToggle?: boolean;
 }
 
-export function Header({ role = "public", showSidebarToggle = false }: HeaderProps) {
-  const mobileSidebarOpen = useUiStore((s) => s.mobileSidebarOpen);
-  const toggleMobileSidebar = useUiStore((s) => s.toggleMobileSidebar);
-  const navItems = ROLE_NAV_ITEMS[role];
+function isRouteActive(pathname: string, href: string): boolean {
+  if (!pathname) return false;
+  if (href === "/") return pathname === "/";
+  if (href.startsWith("/#")) return false;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+function SignOutButton() {
+  const router = useRouter();
+  const [signingOut, setSigningOut] = React.useState(false);
+
+  const handleSignOut = async () => {
+    setSigningOut(true);
+    try {
+      await logoutSession();
+    } catch {
+      // Clear local session state and send user to login even if cookie already expired.
+    } finally {
+      router.push(APP_ROUTES.login);
+      router.refresh();
+      setSigningOut(false);
+    }
+  };
 
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-brand-primary text-white">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <Button
+      type="button"
+      variant="ghost"
+      size="sm"
+      isLoading={signingOut}
+      onClick={handleSignOut}
+      className="text-white hover:bg-brand-secondary hover:text-white"
+    >
+      <LogOut className="h-4 w-4" aria-hidden="true" />
+      <span>Sign Out</span>
+    </Button>
+  );
+}
+
+export function Header({ role = "public", showSidebarToggle = false }: HeaderProps) {
+  const pathname = usePathname() ?? "";
+  const mobileSidebarOpen = useUiStore((s) => s.mobileSidebarOpen);
+  const toggleMobileSidebar = useUiStore((s) => s.toggleMobileSidebar);
+  const [publicMenuOpen, setPublicMenuOpen] = React.useState(false);
+  const mobileToggleRef = React.useRef<HTMLButtonElement | null>(null);
+  const navItems = ROLE_NAV_ITEMS[role];
+
+  React.useEffect(() => {
+    if (!publicMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setPublicMenuOpen(false);
+        mobileToggleRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [publicMenuOpen]);
+
+  return (
+    <header className="sticky top-0 z-30 border-b border-brand-secondary bg-brand-primary text-white">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
           {showSidebarToggle ? (
             <button
@@ -28,7 +88,7 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
               onClick={toggleMobileSidebar}
               aria-label={mobileSidebarOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileSidebarOpen}
-              className="rounded-md p-2 text-white hover:bg-brand-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent lg:hidden"
+              className="rounded-full p-2 text-white hover:bg-brand-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent lg:hidden"
             >
               {mobileSidebarOpen ? (
                 <X className="h-5 w-5" aria-hidden="true" />
@@ -39,45 +99,119 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
           ) : null}
 
           <Link
-            href="/"
-            className="flex items-center gap-2 font-heading text-xl font-bold tracking-tight text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+            href={APP_ROUTES.home}
+            className="flex shrink-0 items-center rounded-md py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-md bg-brand-accent text-brand-primary">
-              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span>{SITE_CONFIG.name}</span>
+            <VorksyLogo variant="light" />
           </Link>
         </div>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-6 md:flex">
-          {navItems.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm font-medium text-white/85 transition-colors hover:text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
-            >
-              {item.label}
-            </Link>
-          ))}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:flex">
+          {navItems.map((item) => {
+            const active = isRouteActive(pathname, item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent",
+                  active ? "text-brand-accent underline underline-offset-8" : "text-white/90 hover:text-brand-accent",
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2">
           {role === "public" ? (
             <>
-              <Button asChild variant="ghost" size="sm" className="text-white hover:bg-brand-secondary hover:text-white">
-                <Link href="/login">Sign In</Link>
+              <Button
+                asChild
+                variant="ghost"
+                size="sm"
+                className="hidden rounded-full border border-brand-secondary bg-brand-secondary/70 px-4 text-white hover:bg-brand-teal hover:text-white sm:inline-flex"
+              >
+                <Link href={APP_ROUTES.login}>Sign In</Link>
               </Button>
-              <Button asChild variant="accent" size="sm">
-                <Link href="/register">Get Started</Link>
+              <Button
+                asChild
+                variant="accent"
+                size="sm"
+                className="rounded-full px-3.5 font-semibold sm:px-4"
+              >
+                <Link href={APP_ROUTES.register}>
+                  <span>Get Started</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </Link>
               </Button>
+              <button
+                ref={mobileToggleRef}
+                type="button"
+                onClick={() => setPublicMenuOpen((prev) => !prev)}
+                aria-label={publicMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={publicMenuOpen}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-secondary text-white hover:bg-brand-teal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent lg:hidden"
+              >
+                {publicMenuOpen ? (
+                  <X className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Menu className="h-4 w-4" aria-hidden="true" />
+                )}
+              </button>
             </>
           ) : (
-            <span className="rounded-full border border-brand-accent/40 bg-brand-secondary px-3 py-1 font-mono text-xs uppercase text-brand-accent">
-              {role}
-            </span>
+            <div className="flex items-center gap-2">
+              <span className="rounded-full border border-brand-accent/40 bg-brand-secondary px-3 py-1 font-mono text-xs uppercase text-brand-accent">
+                {role}
+              </span>
+              <SignOutButton />
+            </div>
           )}
         </div>
       </div>
+
+      {role === "public" && publicMenuOpen ? (
+        <div className="border-t border-brand-secondary bg-brand-secondary px-4 py-4 lg:hidden">
+          <nav aria-label="Mobile public navigation" className="flex flex-col gap-1.5">
+            {navItems.map((item) => {
+              const active = isRouteActive(pathname, item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setPublicMenuOpen(false)}
+                  className={cn(
+                    "rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                    active
+                      ? "bg-brand-primary text-brand-accent"
+                      : "text-white hover:bg-brand-primary",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <div className="mt-2 flex gap-2 border-t border-white/10 pt-3">
+              <Button asChild variant="outline" size="sm" className="flex-1 rounded-full">
+                <Link href={APP_ROUTES.login} onClick={() => setPublicMenuOpen(false)}>
+                  Sign In
+                </Link>
+              </Button>
+              <Button asChild variant="accent" size="sm" className="flex-1 rounded-full">
+                <Link href={APP_ROUTES.register} onClick={() => setPublicMenuOpen(false)}>
+                  Get Started
+                </Link>
+              </Button>
+            </div>
+          </nav>
+        </div>
+      ) : null}
     </header>
   );
 }
+
+export { Header as SiteHeader };

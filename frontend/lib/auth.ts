@@ -4,8 +4,8 @@ export const AUTH_SESSION_COOKIE = "vorksy_session";
 export const AUTH_ROLE_COOKIE = "vorksy_role";
 
 const PROTECTED_PREFIXES: Array<{ prefix: string; allowedRoles: UserRole[] }> = [
-  { prefix: "/client", allowedRoles: ["client", "admin"] },
-  { prefix: "/freelancer", allowedRoles: ["freelancer", "admin"] },
+  { prefix: "/client", allowedRoles: ["client"] },
+  { prefix: "/freelancer", allowedRoles: ["freelancer"] },
   { prefix: "/admin", allowedRoles: ["admin"] },
 ];
 
@@ -30,6 +30,12 @@ export function sanitizeRedirectPath(
 }
 
 export function getRequiredRolesForPath(pathname: string): UserRole[] | null {
+  if (pathname === "/admin/login") {
+    return null;
+  }
+  if (pathname === "/admin/mfa-verify") {
+    return ["admin"];
+  }
   for (const rule of PROTECTED_PREFIXES) {
     if (pathname === rule.prefix || pathname.startsWith(`${rule.prefix}/`)) {
       return rule.allowedRoles;

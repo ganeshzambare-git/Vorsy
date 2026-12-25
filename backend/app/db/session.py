@@ -5,7 +5,7 @@ from collections.abc import AsyncIterator
 from typing import Any
 from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
-from sqlalchemy import text
+from sqlalchemy import event, text
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -46,7 +46,7 @@ def create_engine_from_settings(settings: Settings) -> AsyncEngine:
         is_local=settings.is_local_database,
         command_timeout_seconds=settings.db_command_timeout_seconds,
     )
-    return create_async_engine(
+    async_engine = create_async_engine(
         clean_url,
         echo=settings.db_echo,
         pool_pre_ping=True,
@@ -56,6 +56,15 @@ def create_engine_from_settings(settings: Settings) -> AsyncEngine:
         pool_recycle=settings.db_pool_recycle_seconds,
         connect_args=connect_args,
     )
+
+    @event.listens_for(async_engine.sync_engine, "begin")
+    def _reset_rls_gucs_on_begin(conn: Any) -> None:
+        if conn.dialect.name == "postgresql":
+            conn.exec_driver_sql("SET LOCAL app.current_user_id = ''")
+            conn.exec_driver_sql("SET LOCAL app.current_user_role = 'anonymous'")
+            conn.exec_driver_sql("SET LOCAL app.current_worker_specialization = ''")
+
+    return async_engine
 
 
 _settings = get_settings()

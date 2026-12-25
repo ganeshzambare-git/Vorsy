@@ -51,9 +51,14 @@ class Payment(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         UUID(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=False
     )
     idempotency_key: Mapped[str] = mapped_column(String(128), nullable=False, unique=True)
+    request_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
     gateway_name: Mapped[str] = mapped_column(String(32), nullable=False)
+    payment_method: Mapped[str | None] = mapped_column(String(32), nullable=True)
     gateway_order_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
     gateway_payment_id: Mapped[str | None] = mapped_column(String(128), nullable=True)
+    gateway_response_meta: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
+    fee_rule_id: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    fee_breakdown_snapshot: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     gross_amount_minor: Mapped[int] = mapped_column(BigInteger, nullable=False)
     platform_fee_minor: Mapped[int] = mapped_column(
         BigInteger, nullable=False, server_default=text("0")

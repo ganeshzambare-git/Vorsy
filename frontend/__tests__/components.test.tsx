@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { Header } from "@/components/layout/header";
@@ -44,10 +44,28 @@ describe("VORKSY Design System & Layout Components", () => {
     expect(screen.getByText("Nothing queued")).toBeInTheDocument();
   });
 
-  it("renders role-appropriate Header links", () => {
+  it("renders 3-service Header navigation and mobile toggle", () => {
     render(<Header role="public" />);
     expect(screen.getByText("VORKSY")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Explore Services" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+    expect(screen.getByRole("link", { name: "Electrical Services" })).toHaveAttribute(
+      "href",
+      "/services/electrical",
+    );
+    expect(screen.getByRole("link", { name: "Media Production" })).toHaveAttribute(
+      "href",
+      "/services/media-production",
+    );
+    expect(screen.getByRole("link", { name: "IT Solutions" })).toHaveAttribute(
+      "href",
+      "/services/it-solutions",
+    );
     expect(screen.getByRole("link", { name: "Sign In" })).toBeInTheDocument();
+
+    const menuBtn = screen.getByRole("button", { name: "Open menu" });
+    fireEvent.click(menuBtn);
+    expect(screen.getByLabelText("Mobile public navigation")).toBeInTheDocument();
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByLabelText("Mobile public navigation")).not.toBeInTheDocument();
   });
 });

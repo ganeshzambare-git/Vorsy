@@ -5,7 +5,7 @@ import type * as React from "react";
 import { DashboardShell } from "@/components/layout/dashboard-shell";
 import { AUTH_ROLE_COOKIE, AUTH_SESSION_COOKIE, parseUserRole } from "@/lib/auth";
 
-export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+export default async function AdminDashboardLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();
   const session = cookieStore.get(AUTH_SESSION_COOKIE)?.value;
   const role = parseUserRole(cookieStore.get(AUTH_ROLE_COOKIE)?.value);

@@ -4,7 +4,8 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 from app.core.config import Settings
-from app.core.security import create_access_token, decode_token, hash_password, verify_password
+from app.core.jwt import create_access_token, decode_access_token, generate_rsa_keypair
+from app.core.security import hash_password, verify_password
 from app.main import create_app
 from httpx import ASGITransport, AsyncClient
 
@@ -92,9 +93,19 @@ def test_password_hashing_and_jwt_round_trip() -> None:
     assert verify_password("StrongPass!2026", hashed) is True
     assert verify_password("WrongPass", hashed) is False
 
-    secret = "jwt-test-secret-key-more-than-thirty-two-bytes"
-    token = create_access_token("user-123", secret_key=secret, extra_claims={"role": "client"})
-    claims = decode_token(token, secret_key=secret)
+    priv_pem, pub_pem = generate_rsa_keypair()
+    jwt_settings = Settings(
+        environment="testing",
+        jwt_private_key_pem=priv_pem,
+        jwt_public_key_pem=pub_pem,
+    )
+    token = create_access_token(
+        user_id="user-123",
+        role="client",
+        session_id="sess-456",
+        settings=jwt_settings,
+    )
+    claims = decode_access_token(token, jwt_settings)
     assert claims["sub"] == "user-123"
     assert claims["role"] == "client"
     assert claims["type"] == "access"

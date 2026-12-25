@@ -30,16 +30,17 @@ function resolveApiOrigin(): string {
 export function buildContentSecurityPolicy(nonce: string, isProduction: boolean): string {
   const apiOrigin = resolveApiOrigin();
   const scriptSrc = isProduction
-    ? `'self' 'nonce-${nonce}' 'strict-dynamic'`
-    : `'self' 'nonce-${nonce}' 'strict-dynamic' 'unsafe-eval'`;
+    ? `'self' 'nonce-${nonce}' 'strict-dynamic' https://apis.google.com https://checkout.razorpay.com`
+    : `'self' 'nonce-${nonce}' 'strict-dynamic' 'unsafe-eval' https://apis.google.com https://checkout.razorpay.com`;
 
   const directives = [
     "default-src 'self'",
     `script-src ${scriptSrc}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    "img-src 'self' data: blob: https://lh3.googleusercontent.com https://avatars.githubusercontent.com",
     "font-src 'self' data:",
-    `connect-src 'self' ${apiOrigin}`,
+    `connect-src 'self' ${apiOrigin} https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://www.googleapis.com https://api.razorpay.com https://lumberjack.razorpay.com`,
+    "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://api.razorpay.com https://checkout.razorpay.com",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

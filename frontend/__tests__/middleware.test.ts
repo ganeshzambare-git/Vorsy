@@ -62,7 +62,17 @@ describe("Security middleware & open-redirect protection", () => {
     }
   });
 
-  it("blocks cross-role access on /admin while allowing valid admin session", () => {
+  it("allows unauthenticated /admin/login and blocks cross-role access on /client, /freelancer, /admin", () => {
+    const adminLoginReq = new NextRequest("https://vorksy.example/admin/login");
+    expect(middleware(adminLoginReq).status).toBe(200);
+
+    const adminOnClientReq = new NextRequest("https://vorksy.example/client", {
+      headers: {
+        cookie: `${AUTH_SESSION_COOKIE}=sess123; ${AUTH_ROLE_COOKIE}=admin`,
+      },
+    });
+    expect(middleware(adminOnClientReq).status).toBe(307);
+
     const clientReq = new NextRequest("https://vorksy.example/admin", {
       headers: {
         cookie: `${AUTH_SESSION_COOKIE}=sess123; ${AUTH_ROLE_COOKIE}=client`,

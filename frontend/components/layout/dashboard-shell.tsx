@@ -1,8 +1,11 @@
-import type * as React from "react";
+"use client";
+
+import * as React from "react";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { Sidebar } from "@/components/layout/sidebar";
+import { rehydrateSession } from "@/lib/apiclient";
 import type { UserRole } from "@/types";
 
 export interface DashboardShellProps {
@@ -11,6 +14,10 @@ export interface DashboardShellProps {
 }
 
 export function DashboardShell({ role, children }: DashboardShellProps) {
+  React.useEffect(() => {
+    void rehydrateSession();
+  }, []);
+
   return (
     <div className="flex min-h-screen flex-col bg-brand-surface">
       <Header role={role} showSidebarToggle />

@@ -23,12 +23,24 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     logger = get_logger(__name__)
 
     db_engine = create_engine_from_settings(settings)
-    redis_client = Redis.from_url(
+    redis_client: Redis = Redis.from_url(
         settings.redis_url,
         socket_connect_timeout=settings.redis_socket_timeout_seconds,
         socket_timeout=settings.redis_socket_timeout_seconds,
         decode_responses=True,
     )
+    if settings.is_development and not settings.redis_required:
+        try:
+            await redis_client.ping()
+        except Exception:
+            await redis_client.aclose()
+            try:
+                import fakeredis.aioredis
+
+                redis_client = fakeredis.aioredis.FakeRedis(decode_responses=True)
+                logger.info("redis_dev_fakeredis_fallback")
+            except ImportError:
+                pass
 
     app.state.db_engine = db_engine
     app.state.redis_client = redis_client
@@ -69,7 +81,13 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
         allow_origins=settings.cors_origins,
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type", "X-Request-ID", "X-CSRF-Token"],
+        allow_headers=[
+            "Authorization",
+            "Content-Type",
+            "Idempotency-Key",
+            "X-Request-ID",
+            "X-CSRF-Token",
+        ],
     )
     application.add_middleware(RequestContextMiddleware)
 

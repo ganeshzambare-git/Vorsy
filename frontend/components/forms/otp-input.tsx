@@ -53,6 +53,13 @@ export function OtpInput({
           value={digit}
           disabled={disabled}
           onChange={(e) => updateDigit(index, e.target.value)}
+          onPaste={(e) => {
+            const pasted = e.clipboardData.getData("text");
+            if (pasted) {
+              e.preventDefault();
+              updateDigit(index, pasted);
+            }
+          }}
           onKeyDown={(e) => {
             if (e.key === "Backspace" && !digit && index > 0) {
               inputRefs.current[index - 1]?.focus();

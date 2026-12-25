@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   description:
     "Verified multi-service freelancing marketplace with milestone escrow, controlled contact visibility, and role-based workflows.",
   icons: {
-    icon: "/vorksy-mark.svg",
+    shortcut: "/favicon.ico",
   },
 };
 

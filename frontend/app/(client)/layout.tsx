@@ -10,8 +10,8 @@ export default async function ClientLayout({ children }: { children: React.React
   const session = cookieStore.get(AUTH_SESSION_COOKIE)?.value;
   const role = parseUserRole(cookieStore.get(AUTH_ROLE_COOKIE)?.value);
 
-  if (!session || (role !== "client" && role !== "admin")) {
-    redirect("/login?next=/client");
+  if (!session || role !== "client") {
+    redirect(role === "admin" ? "/admin" : role === "freelancer" ? "/freelancer" : "/login?next=/client");
   }
 
   return <DashboardShell role="client">{children}</DashboardShell>;

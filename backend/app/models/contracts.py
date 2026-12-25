@@ -136,6 +136,9 @@ class MilestoneSubmission(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
     submission_no: Mapped[int] = mapped_column(SmallInteger, nullable=False)
     summary: Mapped[str] = mapped_column(Text, nullable=False)
+    evidence_attachment_ids: Mapped[list[str]] = mapped_column(
+        JSONB, nullable=False, server_default=text("'[]'::jsonb")
+    )
     status: Mapped[str] = mapped_column(
         String(24), nullable=False, server_default=text("'submitted'")
     )
@@ -176,13 +179,18 @@ class Review(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         UUID(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=False
     )
     rating: Mapped[int] = mapped_column(SmallInteger, nullable=False)
+    dimensions: Mapped[dict[str, int] | None] = mapped_column(JSONB, nullable=True)
     comment: Mapped[str | None] = mapped_column(Text, nullable=True)
     is_published: Mapped[bool] = mapped_column(
-        Boolean, nullable=False, server_default=text("true")
+        Boolean, nullable=False, server_default=text("false")
     )
     moderated_status: Mapped[str] = mapped_column(
         String(20), nullable=False, server_default=text("'visible'")
     )
+    blind_window_ends_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
+    published_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class Dispute(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -216,5 +224,13 @@ class Dispute(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     status: Mapped[str] = mapped_column(
         String(24), nullable=False, server_default=text("'open'")
     )
+    evidence_attachment_ids: Mapped[list[str]] = mapped_column(
+        JSONB, nullable=False, server_default=text("'[]'::jsonb")
+    )
+    evidence_deadline_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
     resolution_notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    resolution_split_client_minor: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    resolution_split_freelancer_minor: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
     resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

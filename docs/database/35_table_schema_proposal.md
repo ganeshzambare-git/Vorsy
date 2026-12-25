@@ -26,7 +26,7 @@
 | 11 | `payments` | Finance | Inbound client escrow/funding payments and platform fee breakdowns |
 | 12 | `payouts` | Finance | Outbound freelancer payouts linked to released milestones |
 | 13 | `transactions_ledger` | Finance | Double-entry/append-only immutable financial ledger for every monetary movement |
-| 14 | `admin_roles` | RBAC | Named administrative roles (`super_admin`, `moderator`, `finance_ops`, `support`) |
+| 14 | `admin_roles` | RBAC | Named administrative roles (`super_admin`, `project_reviewer`, `user_manager`, `finance_manager`, `support_manager`) |
 | 15 | `admin_permissions` | RBAC | Granular RBAC permission catalog (`resource:action`) |
 | 16 | `password_history` | Security | Immutable historical Argon2id password hashes preventing password reuse |
 | 17 | `audit_logs` | Governance | Immutable append-only audit trail of administrative and sensitive system actions |

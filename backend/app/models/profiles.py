@@ -46,17 +46,38 @@ class ClientProfile(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
     display_name: Mapped[str] = mapped_column(String(150), nullable=False)
     company_name: Mapped[str | None] = mapped_column(String(150), nullable=True)
+    contact_person: Mapped[str | None] = mapped_column(String(150), nullable=True)
     client_type: Mapped[str] = mapped_column(
         String(20), nullable=False, server_default=text("'individual'")
     )
+    business_type: Mapped[str | None] = mapped_column(String(64), nullable=True)
     bio: Mapped[str | None] = mapped_column(Text, nullable=True)
     country_code: Mapped[str] = mapped_column(
         String(2), nullable=False, server_default=text("'IN'")
     )
+    region_state: Mapped[str | None] = mapped_column(String(100), nullable=True)
     city: Mapped[str | None] = mapped_column(String(100), nullable=True)
+    postal_code: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    business_address: Mapped[str | None] = mapped_column(Text, nullable=True)
     website_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    gstin: Mapped[str | None] = mapped_column(String(15), nullable=True)
     tax_id_type: Mapped[str | None] = mapped_column(String(32), nullable=True)
     tax_id_last4: Mapped[str | None] = mapped_column(String(8), nullable=True)
+    avatar_attachment_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey(
+            "document_attachments.id",
+            ondelete="SET NULL",
+            name="fk_client_profiles_avatar_att",
+        ),
+        nullable=True,
+    )
+    share_phone_on_apply: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default=text("false")
+    )
+    share_address_on_apply: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default=text("false")
+    )
     verification_status: Mapped[str] = mapped_column(
         String(24), nullable=False, server_default=text("'unverified'")
     )
@@ -89,9 +110,18 @@ class FreelancerProfile(UUIDPrimaryKeyMixin, TimestampMixin, Base):
             "kyc_status IN ('unverified','pending','verified','rejected')",
             name="kyc_status_valid",
         ),
+        CheckConstraint(
+            "worker_specialization IS NULL OR worker_specialization IN "
+            "('electrical','media_production','it_solutions')",
+            name="worker_specialization_valid",
+        ),
         CheckConstraint("avg_rating >= 0 AND avg_rating <= 5", name="avg_rating_range"),
         CheckConstraint("total_reviews >= 0", name="total_reviews_non_negative"),
         CheckConstraint("completed_contracts_count >= 0", name="completed_contracts_non_negative"),
+        Index(
+            "ix_freelancer_profiles_specialization",
+            "worker_specialization",
+        ),
         Index(
             "ix_freelancer_profiles_category_avail",
             "primary_category_id",
@@ -116,8 +146,21 @@ class FreelancerProfile(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
     headline: Mapped[str] = mapped_column(String(160), nullable=False)
     bio: Mapped[str | None] = mapped_column(Text, nullable=True)
+    avatar_attachment_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey(
+            "document_attachments.id",
+            ondelete="SET NULL",
+            name="fk_freelancer_profiles_avatar_att",
+        ),
+        nullable=True,
+    )
     primary_category_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("categories.id", ondelete="SET NULL"), nullable=True
+    )
+    worker_specialization: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    specialization_locked: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, server_default=text("true")
     )
     hourly_rate_minor: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
     currency_code: Mapped[str] = mapped_column(

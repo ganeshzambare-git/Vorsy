@@ -10,9 +10,10 @@ const badgeVariants = cva(
       variant: {
         neutral: "border-border bg-brand-surface text-brand-secondary",
         info: "border-brand-accent/40 bg-brand-accent/15 text-brand-primary",
-        success: "border-brand-teal/30 bg-brand-teal/10 text-brand-teal",
+        success: "border-brand-teal/30 bg-brand-unlocked text-brand-teal",
         warning: "border-amber-300 bg-amber-50 text-amber-900",
         danger: "border-destructive/30 bg-destructive/10 text-destructive",
+        unlocked: "border-brand-teal bg-brand-unlocked text-brand-teal",
       },
     },
     defaultVariants: {

@@ -5,6 +5,7 @@ from datetime import datetime
 from typing import Any
 
 from sqlalchemy import (
+    BigInteger,
     Boolean,
     CheckConstraint,
     DateTime,
@@ -35,13 +36,21 @@ class User(UUIDPrimaryKeyMixin, TimestampMixin, Base):
             "status IN ('pending_verification','active','suspended','locked','deactivated')",
             name="status_valid",
         ),
+        CheckConstraint(
+            "auth_provider IN ('password','firebase_email','google','github','linked')",
+            name="auth_provider_valid",
+        ),
         Index("uq_users_email_lower", text("lower(email)"), unique=True),
         Index("ix_users_status_account_type", "status", "account_type"),
     )
 
     email: Mapped[str] = mapped_column(String(255), nullable=False)
     phone_e164: Mapped[str | None] = mapped_column(String(20), nullable=True, unique=True)
-    password_hash: Mapped[str] = mapped_column(Text, nullable=False)
+    password_hash: Mapped[str | None] = mapped_column(Text, nullable=True)
+    firebase_uid: Mapped[str | None] = mapped_column(String(128), nullable=True, unique=True)
+    auth_provider: Mapped[str] = mapped_column(
+        String(32), nullable=False, server_default=text("'password'")
+    )
     account_type: Mapped[str] = mapped_column(String(20), nullable=False)
     full_name: Mapped[str] = mapped_column(String(150), nullable=False)
     status: Mapped[str] = mapped_column(
@@ -56,6 +65,9 @@ class User(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     mfa_enabled: Mapped[bool] = mapped_column(
         Boolean, nullable=False, server_default=text("false")
     )
+    mfa_secret_encrypted: Mapped[str | None] = mapped_column(Text, nullable=True)
+    mfa_recovery_codes_hashes: Mapped[list[str] | None] = mapped_column(JSONB, nullable=True)
+    mfa_last_totp_step: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
     preferred_currency: Mapped[str] = mapped_column(
         String(3), nullable=False, server_default=text("'INR'")
     )
@@ -102,6 +114,10 @@ class UserSession(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     revocation_reason: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    mfa_verified_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    step_up_verified_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
     user: Mapped[User] = relationship(back_populates="sessions", lazy="raise")
 
