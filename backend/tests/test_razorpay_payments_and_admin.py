@@ -275,7 +275,7 @@ async def test_razorpay_upi_checkout_authorized_webhook_customer_rls_and_admin_p
             adm_body = adm_pay.json()
             assert adm_body["total"] == 1
             assert adm_body["items"][0]["payment_method"] == "upi"
-            assert adm_body["items"][0]["platform_fee_minor"] == 100_000
+            assert adm_body["items"][0]["platform_fee_minor"] == 50_000
 
             csv_res = await client.get(
                 f"/api/v1/admin/payments/export?payment_method=upi&search={c_ord['gateway_order_id']}",

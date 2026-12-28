@@ -3,29 +3,37 @@
 @tailwind utilities;
 
 :root {
-  /* Official VORKSY Brand Tokens */
-  --color-deep-navy: #081e36;
-  --color-secondary-navy: #102a43;
-  --color-cyan: #00d2d3;
+  /* New Bold VORKSY Visual Identity */
+  --vorksy-orange: #f04400;
+  --vorksy-yellow: #ffd91a;
+  --vorksy-black: #000000;
+  --vorksy-lime: #d0f030;
+  --vorksy-white: #ffffff;
+  --vorksy-cream: #f7f4ed;
+
+  /* Mapped Design System Tokens */
+  --color-deep-navy: #000000;
+  --color-secondary-navy: #141414;
+  --color-cyan: #f04400;
   --color-primary-teal: #0f766e;
-  --color-soft-canvas: #f3f7f7;
+  --color-soft-canvas: #f7f4ed;
   --color-white: #ffffff;
   --color-unlocked-contact: #f0fdfa;
 
   /* Semantic Surface, Text & Border Tokens */
-  --color-text-primary: #081e36;
-  --color-text-secondary: #102a43;
-  --color-text-muted: #3e5469;
-  --color-border-subtle: #dfe3e3;
-  --color-border-strong: #cbd8d8;
+  --color-text-primary: #000000;
+  --color-text-secondary: #1f1f1f;
+  --color-text-muted: #4b5563;
+  --color-border-subtle: #e5e0d5;
+  --color-border-strong: #000000;
   --color-status-success: #0f766e;
   --color-status-warning: #b45309;
   --color-status-danger: #b91c1c;
 
   /* Elevation & Radius Scales */
-  --shadow-subtle: 0 1px 2px 0 rgba(8, 30, 54, 0.05);
-  --shadow-card: 0 4px 16px -4px rgba(8, 30, 54, 0.06);
-  --shadow-elevated: 0 12px 28px -6px rgba(8, 30, 54, 0.12);
+  --shadow-subtle: 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  --shadow-card: 0 6px 20px -4px rgba(0, 0, 0, 0.08);
+  --shadow-elevated: 6px 6px 0px 0px #000000;
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
@@ -37,18 +45,18 @@
   --duration-surface: 250ms;
 
   /* Legacy compatibility aliases */
-  --vorksy-primary-dark: #081e36;
-  --vorksy-secondary-dark: #102a43;
-  --vorksy-accent-cyan: #00d2d3;
+  --vorksy-primary-dark: #000000;
+  --vorksy-secondary-dark: #141414;
+  --vorksy-accent-cyan: #f04400;
   --vorksy-teal: #0f766e;
-  --vorksy-background: #f3f7f7;
+  --vorksy-background: #f7f4ed;
   --vorksy-unlocked-bg: #f0fdfa;
 }
 
 html,
 body {
-  background-color: var(--color-soft-canvas);
-  color: var(--color-text-primary);
+  background-color: var(--vorksy-cream);
+  color: var(--vorksy-black);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   overflow-x: hidden;
 }
@@ -62,6 +70,19 @@ h6 {
   font-family: var(--font-plus-jakarta), system-ui, sans-serif;
 }
 
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-vorksy-marquee {
+  animation: marquee-scroll 28s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   ::before,
@@ -69,5 +90,8 @@ h6 {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+  .animate-vorksy-marquee {
+    animation: none !important;
   }
 }

@@ -386,6 +386,58 @@ export function ItShowcaseSections({
           </div>
         </div>
       </section>
+
+      {/* AI Services Section (Part G 8.1) */}
+      <section
+        aria-labelledby="it-ai-heading"
+        className="rounded-3xl border-2 border-black bg-vorksy-yellow p-6 text-black shadow-brutal sm:p-8"
+      >
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+          <div className="space-y-3 lg:col-span-5">
+            <Badge className="border-2 border-black bg-black text-vorksy-lime">
+              <Cpu className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+              AI Development &amp; Automation
+            </Badge>
+            <h2 id="it-ai-heading" className="font-heading text-2xl font-black uppercase sm:text-3xl">
+              AI Applications, LLM Agents &amp; Data Intelligence
+            </h2>
+            <p className="text-sm leading-relaxed text-black/85">
+              Submit custom AI engineering briefs for chatbots, RAG pipelines, workflow automation,
+              and machine learning applications built by vetted specialists.
+            </p>
+            <Button
+              type="button"
+              variant="secondary"
+              onClick={() => onSelectSolution("Custom Application")}
+            >
+              <span>Start an AI &amp; Automation Project</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </div>
+          <div className="grid gap-2.5 sm:grid-cols-2 lg:col-span-7">
+            {[
+              "AI Application Development",
+              "AI Chatbot Development",
+              "AI Workflow Automation",
+              "Generative AI Applications",
+              "LLM & API Integrations",
+              "RAG Knowledge Systems",
+              "Autonomous AI Agents",
+              "Data Analytics & BI",
+              "Machine Learning Models",
+              "Enterprise AI Copilots",
+            ].map((aiItem) => (
+              <div
+                key={aiItem}
+                className="flex items-center gap-2 rounded-xl border-2 border-black bg-white px-3.5 py-2.5 text-xs font-bold text-black"
+              >
+                <span className="h-2.5 w-2.5 rounded-full bg-vorksy-orange" aria-hidden="true" />
+                <span>{aiItem}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

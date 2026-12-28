@@ -43,7 +43,7 @@ services:
       - key: AWS_REGION
         value: ap-south-1
       - key: PLATFORM_FEE_BPS
-        value: "1000"
+        value: "500"
       - key: GST_ON_FEE_BPS
         value: "1800"
       - key: TDS_WITHHOLDING_BPS

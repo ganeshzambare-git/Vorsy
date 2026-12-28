@@ -11,9 +11,6 @@ import {
   CheckCircle2,
   Code2,
   Lock,
-  ReceiptIndianRupee,
-  Shield,
-  ShieldCheck,
   UserCheck,
   Wallet,
   Zap,
@@ -26,6 +23,7 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { Accordion, type AccordionItem } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { TornEdgeDivider } from "@/components/ui/torn-edge";
 import {
   Card,
   CardContent,
@@ -34,6 +32,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { cmsApi, DEFAULT_HOMEPAGE_CMS, type HomepageCmsConfig } from "@/lib/api/cms";
 import { APP_ROUTES, THREE_SERVICE_VERTICALS } from "@/lib/routes";
 
 export interface PublicCategoryTile {
@@ -121,93 +120,222 @@ const FAQ_ITEMS: AccordionItem[] = [
   },
 ];
 
+const FIRST_SCREEN_CATEGORIES = [
+  "Electrical Projects",
+  "Photography & Videography",
+  "Media Production",
+  "AI Development",
+  "AI Automation",
+  "IT Freelancing",
+  "Web & Application Development",
+  "Enterprise Software Solutions",
+] as const;
+
 export function HeroSection() {
+  const [cms, setCms] = React.useState<HomepageCmsConfig>(DEFAULT_HOMEPAGE_CMS);
+
+  React.useEffect(() => {
+    let active = true;
+    cmsApi
+      .getPublicHomepageConfig()
+      .then((res) => {
+        if (active) setCms(res);
+      })
+      .catch(() => {
+        // Keep safe default CMS snapshot when backend is offline in static/unit contexts.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const referralDisclosure = String(
+    cms.extra_sections?.referral_reward_disclosure ?? "Referral Reward: Amount Disclosed Soon",
+  );
+  const projectCardTitle = String(
+    cms.extra_sections?.project_card_title ?? "BRING YOUR PROJECTS TO VORKSY",
+  );
+
   return (
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-brand-primary px-4 py-14 text-white sm:px-6 lg:px-8 lg:py-20"
+      className="relative overflow-hidden bg-black text-white"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-12 lg:gap-12">
-        <div className="z-10 lg:col-span-6">
-          <Badge
-            variant="info"
-            className="border-brand-accent/40 bg-brand-secondary px-3 py-1 text-brand-accent"
-          >
-            India-First Marketplace · Electrical · Media · IT Solutions
-          </Badge>
-          <h1
-            id="hero-heading"
-            className="mt-5 font-heading text-3xl font-extrabold tracking-tight sm:text-5xl sm:leading-[1.12]"
-          >
-            Trusted specialists for Electrical, Media Production, and IT Solutions.
-          </h1>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
-            Publish moderated briefs across our three dedicated service verticals, compare verified
-            talent, protect every milestone in escrow, and keep personal contact gated until approved.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button asChild variant="accent" size="lg" className="rounded-full px-6 font-semibold">
-              <Link href={APP_ROUTES.projects}>
-                <span>Explore Projects</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="rounded-full border-brand-accent/60 bg-brand-secondary px-6 text-white hover:bg-brand-teal hover:text-white"
-            >
-              <Link href={APP_ROUTES.register}>Hire Talent or Join</Link>
-            </Button>
-          </div>
-          <div className="mt-7 flex flex-wrap items-center gap-6 text-xs text-white/80">
-            <span className="inline-flex items-center gap-1.5">
-              <Shield className="h-4 w-4 text-brand-accent" aria-hidden="true" />
-              <span>Milestone Escrow Protected</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <ReceiptIndianRupee className="h-4 w-4 text-brand-accent" aria-hidden="true" />
-              <span>GST &amp; UPI Ready (INR)</span>
-            </span>
-          </div>
-        </div>
-
-        <div className="relative flex items-center justify-center lg:col-span-6">
-          <div className="relative w-full max-w-md">
-            <div
-              className="absolute -inset-3 rotate-3 rounded-2xl bg-brand-teal/80"
-              aria-hidden="true"
-            />
-            <div
-              className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-brand-accent/90"
-              aria-hidden="true"
-            />
-            <Image
-              src="/images/hero_freelancer.jpg"
-              alt="Indian engineers, creators, and technical specialists on VORKSY"
-              width={640}
-              height={480}
-              priority
-              className="relative z-10 h-80 w-full rounded-2xl border-2 border-brand-accent object-cover shadow-xl sm:h-96"
-            />
-            <div className="absolute -bottom-5 -left-3 z-20 flex h-24 w-24 flex-col items-center justify-center rounded-full border-4 border-brand-primary bg-brand-accent p-2 text-center text-brand-primary shadow-lg sm:h-28 sm:w-28">
-              <Zap className="h-5 w-5" aria-hidden="true" />
-              <span className="mt-1 font-heading text-[10px] font-extrabold uppercase leading-tight sm:text-xs">
-                Get Started
-              </span>
+      <div className="mx-auto max-w-7xl px-4 pt-8 pb-6 sm:px-6 lg:px-8 lg:pt-10">
+        {/* Hero Grid: Bold Headline + Collage Visuals */}
+        <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+          <div className="z-10 lg:col-span-7">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge className="border-2 border-black bg-vorksy-lime px-3 py-1 text-xs font-extrabold uppercase text-black">
+                VORKSY · Where Ideas Meet Talent
+              </Badge>
+              <Badge className="border-2 border-black bg-vorksy-yellow px-3 py-1 text-xs font-extrabold uppercase text-black">
+                {cms.platform_fee_percent}% Platform Fee
+              </Badge>
             </div>
-            <div className="absolute -right-5 top-6 z-20 hidden items-center gap-2.5 rounded-xl border border-outline-variant bg-white px-4 py-3 text-brand-primary shadow-lg sm:flex">
-              <ShieldCheck className="h-5 w-5 shrink-0 text-brand-teal" aria-hidden="true" />
-              <div>
-                <p className="text-xs font-bold text-brand-primary">3 Verified Verticals</p>
-                <p className="text-[11px] text-muted-foreground">Pan-India &amp; Remote</p>
+            <h1
+              id="hero-heading"
+              className="mt-4 font-heading text-4xl font-black uppercase tracking-tight sm:text-5xl lg:text-6xl lg:leading-[1.04]"
+            >
+              {cms.hero_headline}
+            </h1>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/85 sm:text-base">
+              {cms.hero_subheadline}
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Button asChild size="lg">
+                <Link href={APP_ROUTES.clientNewProject}>
+                  <span>{cms.hero_primary_cta_label}</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button asChild variant="accent" size="lg">
+                <Link href={APP_ROUTES.becomeFreelancer}>{cms.hero_secondary_cta_label}</Link>
+              </Button>
+              <Button asChild variant="yellow" size="lg">
+                <Link href={APP_ROUTES.referralProgram}>Join the Referral Program</Link>
+              </Button>
+            </div>
+          </div>
+
+          <div className="relative lg:col-span-5">
+            <div className="grid grid-cols-2 gap-3">
+              <div className="relative overflow-hidden rounded-2xl border-2 border-vorksy-lime bg-neutral-900">
+                <Image
+                  src={cms.hero_image_url || "/images/hero_freelancer.jpg"}
+                  alt="Electrical, media production, and AI/IT specialists on VORKSY"
+                  width={420}
+                  height={320}
+                  priority
+                  className="h-44 w-full object-cover sm:h-52"
+                />
+                <span className="absolute bottom-2 left-2 rounded border border-black bg-vorksy-yellow px-2 py-0.5 text-[10px] font-black uppercase text-black">
+                  Electrical · Media
+                </span>
+              </div>
+              <div className="relative mt-4 overflow-hidden rounded-2xl border-2 border-vorksy-orange bg-neutral-900">
+                <Image
+                  src="/images/stats_tech_right.jpg"
+                  alt="AI development and enterprise IT solutions on VORKSY"
+                  width={420}
+                  height={320}
+                  className="h-44 w-full object-cover sm:h-52"
+                />
+                <span className="absolute bottom-2 left-2 rounded border border-black bg-vorksy-lime px-2 py-0.5 text-[10px] font-black uppercase text-black">
+                  AI &amp; IT Solutions
+                </span>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Mandatory First-Screen Business Announcement Panel */}
+        <div className="mt-8 rounded-2xl border-2 border-white/20 bg-neutral-950 p-4 sm:p-5">
+          <p className="font-heading text-xs font-black uppercase tracking-widest text-vorksy-lime">
+            MORE THAN A MARKETPLACE. A NEW WAY TO EARN.
+          </p>
+          <div className="mt-3 grid gap-4 md:grid-cols-3">
+            {/* CARD 1: PROJECT REGISTRATION */}
+            <div className="flex flex-col justify-between rounded-xl border-2 border-black bg-white p-4 text-black shadow-brutal">
+              <div>
+                <span className="inline-block rounded bg-vorksy-orange px-2 py-0.5 text-[10px] font-extrabold uppercase text-white">
+                  Project Registration
+                </span>
+                <h2 className="mt-2 font-heading text-base font-black uppercase">
+                  {projectCardTitle}
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-neutral-700">
+                  Register Electrical, Photography &amp; Media, AI Development, AI Automation, or IT
+                  software projects with verified specialists.
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1">
+                  {FIRST_SCREEN_CATEGORIES.map((cat) => (
+                    <span
+                      key={cat}
+                      className="rounded border border-black/20 bg-vorksy-cream px-1.5 py-0.5 text-[10px] font-semibold text-black"
+                    >
+                      {cat}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <Button asChild size="sm" className="mt-3 w-full">
+                <Link href={APP_ROUTES.servicesHub}>Register Your Project</Link>
+              </Button>
+            </div>
+
+            {/* CARD 2: TRANSPARENT 5% PLATFORM FEE */}
+            <div className="flex flex-col justify-between rounded-xl border-2 border-black bg-vorksy-yellow p-4 text-black shadow-brutal">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-block rounded bg-black px-2 py-0.5 text-[10px] font-extrabold uppercase text-vorksy-yellow">
+                    Transparent Fee Policy
+                  </span>
+                  <span className="font-heading text-3xl font-black leading-none text-vorksy-orange sm:text-4xl">
+                    {cms.platform_fee_percent}%
+                  </span>
+                </div>
+                <h2 className="mt-2 font-heading text-base font-black uppercase">
+                  {cms.fee_announcement_title}
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-black/85">
+                  {cms.fee_announcement_description}
+                </p>
+              </div>
+              <Button asChild variant="secondary" size="sm" className="mt-3 w-full">
+                <Link href={APP_ROUTES.howItWorks}>Explore How It Works</Link>
+              </Button>
+            </div>
+
+            {/* CARD 3: REFERRAL EARNING PROGRAM */}
+            <div className="flex flex-col justify-between rounded-xl border-2 border-black bg-vorksy-lime p-4 text-black shadow-brutal">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-block rounded bg-black px-2 py-0.5 text-[10px] font-extrabold uppercase text-vorksy-lime">
+                    Referral Program
+                  </span>
+                  <span className="rounded border border-black bg-vorksy-orange px-2 py-0.5 text-[10px] font-black uppercase text-white">
+                    {cms.referral_badge_text}
+                  </span>
+                </div>
+                <h2 className="mt-2 font-heading text-base font-black uppercase">
+                  {cms.referral_title}
+                </h2>
+                <p className="mt-1 text-xs leading-relaxed text-black/85">
+                  {cms.referral_description}
+                </p>
+                <p className="mt-2 font-mono text-xs font-bold text-black">
+                  {referralDisclosure}
+                </p>
+              </div>
+              <Button asChild variant="secondary" size="sm" className="mt-3 w-full">
+                <Link href={APP_ROUTES.referralProgram}>Join the Referral Program</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {/* Upcoming Offers Strip */}
+        <div
+          id="offers-upcoming"
+          className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-black bg-vorksy-orange px-4 py-3 text-white shadow-brutal"
+        >
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="rounded bg-vorksy-lime px-2 py-0.5 text-[11px] font-black uppercase text-black">
+              {cms.offers_badge_text}
+            </span>
+            <p className="font-heading text-sm font-black uppercase tracking-wide sm:text-base">
+              {cms.offers_banner_title}
+            </p>
+            <span className="text-xs text-white/95">{cms.offers_banner_description}</span>
+          </div>
+          <Button asChild variant="yellow" size="sm">
+            <Link href={APP_ROUTES.register}>Stay Updated</Link>
+          </Button>
+        </div>
       </div>
+      <TornEdgeDivider fillColor="#F7F4ED" />
     </section>
   );
 }

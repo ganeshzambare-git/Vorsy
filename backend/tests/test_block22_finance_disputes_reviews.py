@@ -441,9 +441,9 @@ async def test_escrow_webhook_refund_payout_tds_and_ledger_reconciliation(
     assert ord1.status_code == 201, ord1.text
     o1 = ord1.json()
     assert o1["gross_amount_minor"] == 1_000_000
-    assert o1["platform_fee_minor"] == 100_000
-    assert o1["tax_minor"] == 18_000
-    assert o1["net_escrow_minor"] == 882_000
+    assert o1["platform_fee_minor"] == 50_000
+    assert o1["tax_minor"] == 9_000
+    assert o1["net_escrow_minor"] == 941_000
 
     # 2. Invalid checkout signature rejected (401)
     bad_verify = await client.post(
@@ -576,9 +576,9 @@ async def test_escrow_webhook_refund_payout_tds_and_ledger_reconciliation(
     matching_payouts = [p for p in payouts_resp.json() if p["milestone_id"] == ms_ids[1]]
     assert len(matching_payouts) == 1
     payout = matching_payouts[0]
-    assert payout["gross_amount_minor"] == 882_000
-    assert payout["withholding_tax_minor"] == 8_820  # 1% TDS
-    assert payout["net_payout_minor"] == 873_180
+    assert payout["gross_amount_minor"] == 941_000
+    assert payout["withholding_tax_minor"] == 9_410  # 1% TDS
+    assert payout["net_payout_minor"] == 931_590
     assert payout["status"] == "queued"
 
     # Project reviewer cannot settle payout (403); Finance Manager with step-up settles payout

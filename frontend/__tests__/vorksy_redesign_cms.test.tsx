@@ -1,0 +1,110 @@
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+import ReferralProgramPage from "@/app/(public)/referral-program/page";
+import { AdminCmsView } from "@/components/admin/admin-cms-view";
+import { HeroSection } from "@/components/landing/landing-sections";
+import { ItShowcaseSections } from "@/components/services/it-solutions/it-showcase-sections";
+import { DEFAULT_HOMEPAGE_CMS } from "@/lib/api/cms";
+
+describe("VORKSY UI/UX Redesign, 5% Fee Parity, Referral Program & Admin CMS", () => {
+  it("renders first-screen Hero, 3-card announcement panel, 5% fee parity, and upcoming offers strip", () => {
+    render(<HeroSection />);
+    expect(
+      screen.getByRole("heading", { name: /YOUR IDEAS\. OUR TALENT\. LIMITLESS POSSIBILITIES\./i }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/BRING YOUR PROJECTS TO VORKSY/i)).toBeInTheDocument();
+    expect(screen.getByText(/A TRANSPARENT 5% PLATFORM FEE/i)).toBeInTheDocument();
+    expect(screen.getByText(/REFER TALENT\. EARN REWARDS\./i)).toBeInTheDocument();
+    expect(screen.getByText(/Referral Reward: Amount Disclosed Soon/i)).toBeInTheDocument();
+    expect(screen.getByText(/EXCITING OFFERS ARE COMING SOON!/i)).toBeInTheDocument();
+  });
+
+  it("renders /referral-program with COMING SOON and undisclosed reward amount", () => {
+    render(<ReferralProgramPage />);
+    expect(screen.getByText(/YOUR NETWORK\./i)).toBeInTheDocument();
+    expect(screen.getAllByText(/REWARD AMOUNT — DISCLOSED SOON/i).length).toBeGreaterThan(0);
+    expect(screen.queryByRole("button", { name: /withdraw|claim payout/i })).not.toBeInTheDocument();
+  });
+
+  it("renders AI Development & Automation section on IT Solutions showcase", () => {
+    const onSelectSolution = vi.fn();
+    render(<ItShowcaseSections onSelectSolution={onSelectSolution} />);
+    expect(
+      screen.getByRole("heading", { name: /AI Applications, LLM Agents & Data Intelligence/i }),
+    ).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /Start an AI & Automation Project/i }));
+    expect(onSelectSolution).toHaveBeenCalledWith("Custom Application");
+  });
+
+  it("loads, saves draft, publishes, and rolls back Homepage CMS in AdminCmsView", async () => {
+    const adminPayload = {
+      ...DEFAULT_HOMEPAGE_CMS,
+      id: "cms-1",
+      slug: "default",
+      status: "draft" as const,
+      version: 1,
+      updated_by: "adm-1",
+      published_by: null,
+      updated_at: "2026-12-28T10:00:00Z",
+    };
+    const revPayload = [
+      {
+        id: "rev-1",
+        version: 1,
+        action: "draft_saved",
+        snapshot: { hero_headline: DEFAULT_HOMEPAGE_CMS.hero_headline },
+        actor_user_id: "adm-1",
+        created_at: "2026-12-28T09:55:00Z",
+      },
+    ];
+
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      const url = typeof input === "string" ? input : input.toString();
+      const method = (init?.method ?? "GET").toUpperCase();
+      const jsonHeaders = { "Content-Type": "application/json" };
+      if (url.endsWith("/admin/cms/homepage") && method === "GET") {
+        return new Response(JSON.stringify(adminPayload), { status: 200, headers: jsonHeaders });
+      }
+      if (url.endsWith("/admin/cms/homepage/revisions") && method === "GET") {
+        return new Response(JSON.stringify(revPayload), { status: 200, headers: jsonHeaders });
+      }
+      if (url.endsWith("/admin/cms/homepage") && method === "PUT") {
+        return new Response(
+          JSON.stringify({ ...adminPayload, version: 2, hero_headline: "UPDATED HEADLINE" }),
+          { status: 200, headers: jsonHeaders },
+        );
+      }
+      if (url.endsWith("/admin/cms/homepage/publish") && method === "POST") {
+        return new Response(
+          JSON.stringify({ ...adminPayload, version: 2, status: "published" }),
+          { status: 200, headers: jsonHeaders },
+        );
+      }
+      return new Response("Not Found", { status: 404 });
+    });
+
+    render(<AdminCmsView />);
+    await waitFor(() => {
+      expect(screen.getByDisplayValue(DEFAULT_HOMEPAGE_CMS.hero_headline)).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /Save Draft/i }));
+    await waitFor(() => {
+      expect(fetchSpy).toHaveBeenCalledWith(
+        expect.stringMatching(/\/admin\/cms\/homepage$/),
+        expect.objectContaining({ method: "PUT" }),
+      );
+    });
+
+    fireEvent.click(screen.getByRole("button", { name: /Publish to Homepage/i }));
+    await waitFor(() => {
+      expect(fetchSpy).toHaveBeenCalledWith(
+        expect.stringMatching(/\/admin\/cms\/homepage\/publish$/),
+        expect.objectContaining({ method: "POST" }),
+      );
+    });
+
+    fetchSpy.mockRestore();
+  });
+});

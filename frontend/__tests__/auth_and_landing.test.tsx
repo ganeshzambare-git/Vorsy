@@ -192,7 +192,7 @@ describe("Phase 3 Public Landing, Discovery & Auth Screens", () => {
         <CtaSection />
       </div>,
     );
-    expect(screen.getByRole("heading", { name: /Trusted specialists/i })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /YOUR IDEAS\. OUR TALENT\./i })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Core Service Categories" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "How VORKSY Works" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Featured Projects" })).toBeInTheDocument();

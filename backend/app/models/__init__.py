@@ -1,5 +1,6 @@
 """Export all approved SQLAlchemy 2.0 ORM models for metadata discovery."""
 
+from app.models.cms import HomepageCmsContent, HomepageCmsRevision
 from app.models.contracts import Contract, Dispute, Milestone, MilestoneSubmission, Review
 from app.models.finance import (
     Payment,
@@ -64,6 +65,8 @@ __all__ = [
     "FreelancerProfile",
     "FreelancerServiceLocation",
     "FreelancerSkill",
+    "HomepageCmsContent",
+    "HomepageCmsRevision",
     "Milestone",
     "MilestoneSubmission",
     "Notification",

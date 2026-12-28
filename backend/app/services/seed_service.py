@@ -44,6 +44,9 @@ APPROVED_PERMISSIONS: tuple[tuple[str, str, str, str], ...] = (
         "reprocess",
         "Bulk reprocess watermarked images",
     ),
+    ("admin.cms.read", "cms", "read", "Read homepage CMS drafts and revisions"),
+    ("admin.cms.edit", "cms", "edit", "Edit homepage CMS announcements"),
+    ("admin.cms.publish", "cms", "publish", "Publish or rollback homepage CMS announcements"),
 )
 
 ROLE_PERMISSION_MATRIX: dict[str, tuple[str, ...]] = {

@@ -151,7 +151,7 @@ class Settings(BaseSettings):
     cashfree_timeout_seconds: float = 10.0
     default_payment_provider: Literal["razorpay", "cashfree"] = "razorpay"
     fee_rules_schedule_json: str = "[]"
-    platform_fee_bps: int = Field(default=1000, ge=0, le=5000)
+    platform_fee_bps: int = Field(default=500, ge=0, le=5000)
     gst_on_fee_bps: int = Field(default=1800, ge=0, le=5000)
     tds_withholding_bps: int = Field(default=100, ge=0, le=2000)
     tds_annual_threshold_minor: int = Field(default=3_000_000, ge=0)

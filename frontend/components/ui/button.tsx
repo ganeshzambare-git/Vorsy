@@ -6,23 +6,28 @@ import { Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vorksy-orange focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-brand-primary text-white hover:bg-brand-secondary",
-        secondary: "bg-brand-secondary text-white hover:bg-brand-primary",
-        accent: "bg-brand-accent text-brand-primary font-semibold hover:bg-brand-accent/90",
+        default:
+          "bg-vorksy-orange text-white border-2 border-black shadow-brutal hover:translate-x-[-1px] hover:translate-y-[-1px] hover:bg-[#d83d00]",
+        secondary:
+          "bg-black text-white border-2 border-black hover:bg-neutral-800",
+        accent:
+          "bg-vorksy-lime text-black border-2 border-black font-bold shadow-brutal hover:bg-[#c2e222]",
+        yellow:
+          "bg-vorksy-yellow text-black border-2 border-black font-bold shadow-brutal hover:bg-[#f0ca10]",
         teal: "bg-brand-teal text-white hover:bg-brand-teal/90",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         outline:
-          "border border-border bg-white text-brand-primary hover:bg-brand-surface",
-        ghost: "text-brand-primary hover:bg-brand-surface",
+          "border-2 border-black bg-white text-black hover:bg-vorksy-cream",
+        ghost: "text-black hover:bg-vorksy-cream",
       },
       size: {
         default: "h-10 px-4 py-2",
         sm: "h-9 rounded-md px-3 text-xs",
-        lg: "h-11 rounded-md px-6 text-base",
+        lg: "h-12 rounded-lg px-6 text-base",
         icon: "h-10 w-10",
       },
     },

@@ -48,7 +48,7 @@ describe("VORKSY Design System & Layout Components", () => {
     render(<Header role="public" />);
     expect(screen.getByText("VORKSY")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: "Electrical Services" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Electrical" })).toHaveAttribute(
       "href",
       "/services/electrical",
     );
@@ -56,11 +56,11 @@ describe("VORKSY Design System & Layout Components", () => {
       "href",
       "/services/media-production",
     );
-    expect(screen.getByRole("link", { name: "IT Solutions" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "AI & IT Solutions" })).toHaveAttribute(
       "href",
       "/services/it-solutions",
     );
-    expect(screen.getByRole("link", { name: "Sign In" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Login" })).toBeInTheDocument();
 
     const menuBtn = screen.getByRole("button", { name: "Open menu" });
     fireEvent.click(menuBtn);

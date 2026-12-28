@@ -10,11 +10,13 @@ export const SITE_CONFIG = {
 export const ROLE_NAV_ITEMS: Record<UserRole, NavItem[]> = {
   public: [
     { label: "Home", href: APP_ROUTES.home, icon: "layout-dashboard" },
-    { label: "Electrical Services", href: APP_ROUTES.serviceElectrical, icon: "sparkles" },
+    { label: "Services", href: APP_ROUTES.servicesHub, icon: "sparkles" },
+    { label: "Electrical", href: APP_ROUTES.serviceElectrical, icon: "sparkles" },
     { label: "Media Production", href: APP_ROUTES.serviceMediaProduction, icon: "compass" },
-    { label: "IT Solutions", href: APP_ROUTES.serviceItSolutions, icon: "briefcase" },
-    { label: "About", href: APP_ROUTES.about, icon: "users" },
-    { label: "Contact", href: APP_ROUTES.contact, icon: "file-text" },
+    { label: "AI & IT Solutions", href: APP_ROUTES.serviceItSolutions, icon: "briefcase" },
+    { label: "How It Works", href: APP_ROUTES.howItWorks, icon: "file-text" },
+    { label: "Become a Freelancer", href: APP_ROUTES.becomeFreelancer, icon: "users" },
+    { label: "Referral Program", href: APP_ROUTES.referralProgram, icon: "sparkles" },
   ],
   client: [
     { label: "Dashboard", href: APP_ROUTES.clientDashboard, icon: "layout-dashboard" },
@@ -29,6 +31,7 @@ export const ROLE_NAV_ITEMS: Record<UserRole, NavItem[]> = {
   ],
   admin: [
     { label: "Overview", href: APP_ROUTES.adminOverview, icon: "layout-dashboard" },
+    { label: "Homepage CMS", href: APP_ROUTES.adminCms, icon: "settings" },
     { label: "Products", href: APP_ROUTES.adminProducts, icon: "briefcase" },
     { label: "Watermarks", href: APP_ROUTES.adminWatermarks, icon: "sparkles" },
     { label: "Approval Queue", href: APP_ROUTES.adminApprovals, icon: "folder-check" },

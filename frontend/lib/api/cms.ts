@@ -1,0 +1,118 @@
+import { apiRequest } from "@/lib/apiclient";
+
+export interface HomepageCmsConfig {
+  status: string;
+  version: number;
+  platform_fee_percent: number;
+  platform_fee_bps: number;
+  hero_headline: string;
+  hero_subheadline: string;
+  hero_primary_cta_label: string;
+  hero_secondary_cta_label: string;
+  hero_image_url: string | null;
+  fee_announcement_title: string;
+  fee_announcement_description: string;
+  referral_title: string;
+  referral_description: string;
+  referral_badge_text: string;
+  offers_banner_title: string;
+  offers_banner_description: string;
+  offers_badge_text: string;
+  extra_sections: Record<string, unknown>;
+  published_at: string | null;
+}
+
+export interface HomepageCmsAdminConfig extends HomepageCmsConfig {
+  id: string;
+  slug: string;
+  updated_by: string | null;
+  published_by: string | null;
+  updated_at: string;
+}
+
+export interface HomepageCmsRevision {
+  id: string;
+  version: number;
+  action: string;
+  snapshot: Record<string, unknown>;
+  actor_user_id: string;
+  created_at: string;
+}
+
+export const DEFAULT_HOMEPAGE_CMS: HomepageCmsConfig = {
+  status: "published",
+  version: 1,
+  platform_fee_percent: 5,
+  platform_fee_bps: 500,
+  hero_headline: "YOUR IDEAS. OUR TALENT. LIMITLESS POSSIBILITIES.",
+  hero_subheadline:
+    "From electrical projects and photography to AI development and enterprise IT solutions, VORKSY connects you with the right professionals to turn your ideas into reality.",
+  hero_primary_cta_label: "Post Your Project",
+  hero_secondary_cta_label: "Become a Freelancer",
+  hero_image_url: "/images/hero_freelancer.jpg",
+  fee_announcement_title: "A TRANSPARENT 5% PLATFORM FEE",
+  fee_announcement_description:
+    "VORKSY operates with a 5% platform fee on eligible projects, according to the platform's approved fee policy.",
+  referral_title: "REFER TALENT. EARN REWARDS.",
+  referral_description:
+    "Know someone who can bring customers, electrical projects, photography assignments, AI projects, or IT freelancing opportunities to VORKSY? Refer them and become part of our growing community.",
+  referral_badge_text: "COMING SOON",
+  offers_banner_title: "EXCITING OFFERS ARE COMING SOON!",
+  offers_banner_description:
+    "New opportunities, special launch offers, and exciting rewards are on the way. Stay connected with VORKSY.",
+  offers_badge_text: "COMING SOON",
+  extra_sections: {
+    referral_reward_disclosure: "Referral Reward: Amount Disclosed Soon",
+    project_card_title: "BRING YOUR PROJECTS TO VORKSY",
+  },
+  published_at: null,
+};
+
+export const cmsApi = {
+  getPublicHomepageConfig(): Promise<HomepageCmsConfig> {
+    return apiRequest<HomepageCmsConfig>("/public/homepage-config");
+  },
+
+  getAdminHomepageCms(): Promise<HomepageCmsAdminConfig> {
+    return apiRequest<HomepageCmsAdminConfig>("/admin/cms/homepage");
+  },
+
+  saveDraft(payload: {
+    hero_headline: string;
+    hero_subheadline: string;
+    hero_primary_cta_label: string;
+    hero_secondary_cta_label: string;
+    hero_image_url: string | null;
+    fee_announcement_title: string;
+    fee_announcement_description: string;
+    referral_title: string;
+    referral_description: string;
+    referral_badge_text: string;
+    offers_banner_title: string;
+    offers_banner_description: string;
+    offers_badge_text: string;
+    extra_sections: Record<string, unknown>;
+  }): Promise<HomepageCmsAdminConfig> {
+    return apiRequest<HomepageCmsAdminConfig>("/admin/cms/homepage", {
+      method: "PUT",
+      body: payload,
+    });
+  },
+
+  publish(): Promise<HomepageCmsAdminConfig> {
+    return apiRequest<HomepageCmsAdminConfig>("/admin/cms/homepage/publish", {
+      method: "POST",
+    });
+  },
+
+  listRevisions(): Promise<HomepageCmsRevision[]> {
+    return apiRequest<HomepageCmsRevision[]>("/admin/cms/homepage/revisions");
+  },
+
+  rollback(revisionId: string): Promise<HomepageCmsAdminConfig> {
+    return apiRequest<HomepageCmsAdminConfig>(
+      `/admin/cms/homepage/rollback/${encodeURIComponent(revisionId)}`,
+      { method: "POST" },
+    );
+  },
+};

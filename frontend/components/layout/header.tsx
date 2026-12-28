@@ -79,7 +79,7 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
   }, [publicMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-brand-secondary bg-brand-primary text-white">
+    <header className="sticky top-0 z-30 border-b-2 border-vorksy-lime/40 bg-black text-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-6 lg:px-8">
         <div className="flex items-center gap-3">
           {showSidebarToggle ? (
@@ -106,7 +106,7 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
           </Link>
         </div>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-5 lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-4 xl:gap-5 lg:flex">
           {navItems.map((item) => {
             const active = isRouteActive(pathname, item.href);
             return (
@@ -115,8 +115,10 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "whitespace-nowrap text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent",
-                  active ? "text-brand-accent underline underline-offset-8" : "text-white/90 hover:text-brand-accent",
+                  "whitespace-nowrap text-xs font-semibold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vorksy-lime",
+                  active
+                    ? "text-vorksy-lime underline decoration-2 underline-offset-8"
+                    : "text-white/90 hover:text-vorksy-yellow",
                 )}
               >
                 {item.label}
@@ -132,18 +134,18 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
                 asChild
                 variant="ghost"
                 size="sm"
-                className="hidden rounded-full border border-brand-secondary bg-brand-secondary/70 px-4 text-white hover:bg-brand-teal hover:text-white sm:inline-flex"
+                className="hidden rounded-lg border border-white/25 bg-white/10 px-3.5 text-white hover:bg-vorksy-yellow hover:text-black sm:inline-flex"
               >
-                <Link href={APP_ROUTES.login}>Sign In</Link>
+                <Link href={APP_ROUTES.login}>Login</Link>
               </Button>
               <Button
                 asChild
-                variant="accent"
+                variant="default"
                 size="sm"
-                className="rounded-full px-3.5 font-semibold sm:px-4"
+                className="rounded-lg border-white px-3.5 font-bold shadow-none sm:px-4"
               >
                 <Link href={APP_ROUTES.register}>
-                  <span>Get Started</span>
+                  <span>Register</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </Link>
               </Button>

@@ -10,6 +10,8 @@ from app.api.v1.applications import router as applications_router
 from app.api.v1.auth import router as auth_router
 from app.api.v1.categories import router as categories_router
 from app.api.v1.clients import router as clients_router
+from app.api.v1.cms import public_router as public_cms_router
+from app.api.v1.cms import router as admin_cms_router
 from app.api.v1.execution import router as execution_router
 from app.api.v1.finance import router as finance_router
 from app.api.v1.freelancers import router as freelancers_router
@@ -29,11 +31,13 @@ v1_router.include_router(admin_rbac_router)
 v1_router.include_router(admin_governance_router)
 v1_router.include_router(admin_projects_router)
 v1_router.include_router(admin_finance_router)
+v1_router.include_router(admin_cms_router)
 v1_router.include_router(admin_products_router)
 v1_router.include_router(watermarks_router)
 v1_router.include_router(clients_router)
 v1_router.include_router(freelancers_router)
 v1_router.include_router(projects_router)
+v1_router.include_router(public_cms_router)
 v1_router.include_router(public_products_router)
 v1_router.include_router(applications_router)
 v1_router.include_router(execution_router)
