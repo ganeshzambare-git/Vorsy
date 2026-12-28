@@ -14,7 +14,7 @@ describe("VORKSY UI/UX Redesign, 5% Fee Parity, Referral Program & Admin CMS", (
       screen.getByRole("heading", { name: /YOUR IDEAS\. OUR TALENT\. LIMITLESS POSSIBILITIES\./i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/BRING YOUR PROJECTS TO VORKSY/i)).toBeInTheDocument();
-    expect(screen.getByText(/A TRANSPARENT 5% PLATFORM FEE/i)).toBeInTheDocument();
+    expect(screen.getByText(/5% COMMISSION ON SITE REFERRALS/i)).toBeInTheDocument();
     expect(screen.getByText(/REFER TALENT\. EARN REWARDS\./i)).toBeInTheDocument();
     expect(screen.getByText(/Referral Reward: Amount Disclosed Soon/i)).toBeInTheDocument();
     expect(screen.getByText(/EXCITING OFFERS ARE COMING SOON!/i)).toBeInTheDocument();

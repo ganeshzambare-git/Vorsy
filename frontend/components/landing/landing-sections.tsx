@@ -171,7 +171,7 @@ export function HeroSection() {
                 VORKSY · Where Ideas Meet Talent
               </Badge>
               <Badge className="border-2 border-black bg-vorksy-yellow px-3 py-1 text-xs font-extrabold uppercase text-black">
-                {cms.platform_fee_percent}% Platform Fee
+                {cms.platform_fee_percent}% Site Referral Commission
               </Badge>
             </div>
             <h1
@@ -265,12 +265,12 @@ export function HeroSection() {
               </Button>
             </div>
 
-            {/* CARD 2: TRANSPARENT 5% PLATFORM FEE */}
+            {/* CARD 2: 5% SITE REFERRAL COMMISSION */}
             <div className="flex flex-col justify-between rounded-xl border-2 border-black bg-vorksy-yellow p-4 text-black shadow-brutal">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-block rounded bg-black px-2 py-0.5 text-[10px] font-extrabold uppercase text-vorksy-yellow">
-                    Transparent Fee Policy
+                    Site Referral Commission
                   </span>
                   <span className="font-heading text-3xl font-black leading-none text-vorksy-orange sm:text-4xl">
                     {cms.platform_fee_percent}%
@@ -284,7 +284,7 @@ export function HeroSection() {
                 </p>
               </div>
               <Button asChild variant="secondary" size="sm" className="mt-3 w-full">
-                <Link href={APP_ROUTES.howItWorks}>Explore How It Works</Link>
+                <Link href={APP_ROUTES.referralProgram}>Refer a Working Site</Link>
               </Button>
             </div>
 
@@ -389,10 +389,10 @@ export function CredibilityStatsSection() {
             </div>
             <div className="border-t-2 border-black/15 pt-4">
               <p className="font-heading text-3xl font-black text-black tabular-nums sm:text-4xl">
-                5% FEE
+                5% COMMISSION
               </p>
               <p className="text-xs font-semibold text-black/80">
-                Transparent Platform Fee &amp; Double-Entry Ledger
+                For Referring Working &amp; Electrical Sites
               </p>
             </div>
             <div className="border-t-2 border-black/15 pt-4">
@@ -803,7 +803,7 @@ export function ClientAndFreelancerBenefitsSection() {
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" />
-              <span>Transparent 5% platform fee policy and tax ledger records.</span>
+              <span>Transparent payouts, milestone tracking, and tax ledger records.</span>
             </li>
             <li className="flex items-start gap-2">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" />
