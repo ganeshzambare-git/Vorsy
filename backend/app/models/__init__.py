@@ -1,4 +1,4 @@
-"""Export all 35 approved SQLAlchemy 2.0 ORM models for metadata discovery."""
+"""Export all approved SQLAlchemy 2.0 ORM models for metadata discovery."""
 
 from app.models.contracts import Contract, Dispute, Milestone, MilestoneSubmission, Review
 from app.models.finance import (
@@ -27,6 +27,7 @@ from app.models.privacy_notifications import (
     ContactAccessRequest,
     Notification,
 )
+from app.models.products import Product, ProductCategory, ProductImage
 from app.models.profiles import (
     ClientProfile,
     FreelancerPortfolioItem,
@@ -43,6 +44,7 @@ from app.models.rbac_audit import (
     ProjectModerationAction,
     UserAdminRole,
 )
+from app.models.watermark_configs import WatermarkConfig
 
 __all__ = [
     "AdminPermission",
@@ -70,6 +72,9 @@ __all__ = [
     "Payment",
     "PaymentGatewayEvent",
     "Payout",
+    "Product",
+    "ProductCategory",
+    "ProductImage",
     "Project",
     "ProjectModerationAction",
     "Refund",
@@ -80,4 +85,5 @@ __all__ = [
     "User",
     "UserAdminRole",
     "UserSession",
+    "WatermarkConfig",
 ]

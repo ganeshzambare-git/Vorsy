@@ -38,7 +38,7 @@ async def test_schema_has_35_tables_and_runtime_role_is_least_privilege(
                     )
                 )
             ).scalar_one()
-            assert table_count == 35
+            assert table_count == 39
 
             role_row = (
                 await conn.execute(

@@ -42,6 +42,8 @@ export const APP_ROUTES = {
   freelancerProfile: "/freelancer/profile",
   freelancerEarnings: "/freelancer/earnings",
   adminOverview: "/admin/overview",
+  adminProducts: "/admin/products",
+  adminWatermarks: "/admin/watermarks",
   adminApprovals: "/admin/approvals",
   adminPayments: "/admin/payments",
   adminFinance: "/admin/finance",

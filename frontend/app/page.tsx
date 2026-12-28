@@ -1,5 +1,6 @@
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { FeaturedProductsSection } from "@/components/products/featured-products-section";
 import {
   CategoryTilesSection,
   ClientAndFreelancerBenefitsSection,
@@ -37,6 +38,8 @@ export default function HomePage() {
         <HowItWorksSection />
         {/* 8. Featured projects */}
         <FeaturedProjectsSection />
+        {/* Featured showcase products (live published only) */}
+        <FeaturedProductsSection />
         {/* 9. Featured freelancers */}
         <FeaturedFreelancersSection />
         {/* 10. Service discovery section */}

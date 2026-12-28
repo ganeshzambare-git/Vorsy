@@ -663,3 +663,210 @@ export interface NotificationListResponse {
   items: NotificationResponse[];
   unread_count: number;
 }
+
+export interface ProductCategoryResponse {
+  id: string;
+  parent_id: string | null;
+  slug: string;
+  name: string;
+  description: string | null;
+  service_mode: string;
+  is_active: boolean;
+  sort_order: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface ProductImageResponse {
+  id: string;
+  product_id: string;
+  original_filename: string;
+  mime_type: string;
+  size_bytes: number;
+  alt_text: string | null;
+  caption: string | null;
+  is_primary: boolean;
+  watermark_applied: boolean;
+  sponsor_co_branded: boolean;
+  watermark_config_id: string | null;
+  watermark_version: number;
+  processing_status: string;
+  processing_error: string | null;
+  width: number | null;
+  height: number | null;
+  display_order: number;
+  processed_url: string;
+  created_at: string;
+}
+
+export interface ProductResponse {
+  id: string;
+  slug: string;
+  sku: string | null;
+  brand: string | null;
+  title: string;
+  description: string;
+  short_description: string | null;
+  full_description: string | null;
+  highlights: string | null;
+  technical_specifications: string | null;
+  features: string | null;
+  admin_notes: string | null;
+  category_id: string;
+  category_slug: string;
+  category_name: string;
+  subcategory_id: string | null;
+  watermark_config_id: string | null;
+  display_order: number;
+  featured: boolean;
+  featured_order: number;
+  featured_heading: string | null;
+  featured_description: string | null;
+  is_public: boolean;
+  status: string;
+  created_by: string;
+  last_updated_by: string | null;
+  created_at: string;
+  updated_at: string | null;
+  published_at: string | null;
+  image_count: number;
+  main_image_url: string | null;
+  images: ProductImageResponse[];
+}
+
+export interface ProductPublicResponse {
+  id: string;
+  slug: string;
+  brand: string | null;
+  title: string;
+  description: string;
+  short_description: string | null;
+  full_description: string | null;
+  highlights: string | null;
+  technical_specifications: string | null;
+  features: string | null;
+  category_slug: string;
+  category_name: string;
+  featured: boolean;
+  featured_order: number;
+  featured_heading: string | null;
+  featured_description: string | null;
+  published_at: string | null;
+  main_image_url: string | null;
+  images: ProductImageResponse[];
+}
+
+export interface ProductListResponse {
+  items: ProductResponse[];
+  total: number;
+  page: number;
+  page_size: number;
+}
+
+export interface ProductDashboardStatsResponse {
+  total_products: number;
+  published_products: number;
+  draft_products: number;
+  archived_products: number;
+  featured_products: number;
+  unpublished_products: number;
+  missing_images_count: number;
+  watermark_errors_count: number;
+  recently_updated_count: number;
+}
+
+export interface ProductCreatePayload {
+  category_id: string;
+  subcategory_id?: string | null;
+  watermark_config_id?: string | null;
+  sku?: string | null;
+  brand?: string | null;
+  title: string;
+  description: string;
+  short_description?: string | null;
+  full_description?: string | null;
+  highlights?: string | null;
+  technical_specifications?: string | null;
+  features?: string | null;
+  admin_notes?: string | null;
+  display_order?: number;
+  status?: "draft" | "published" | "archived";
+  featured?: boolean;
+  featured_order?: number;
+  featured_heading?: string | null;
+  featured_description?: string | null;
+  is_public?: boolean;
+}
+
+export type ProductUpdatePayload = Partial<ProductCreatePayload>;
+
+export interface WatermarkLayerSettings {
+  text: string;
+  font_family: "sans" | "mono" | "serif";
+  font_size: number;
+  font_weight: "normal" | "bold";
+  text_color: string;
+  alignment: "left" | "center" | "right";
+  logo_asset: "vorksy-full-watermark.png" | "vorksy-logo-dark.png";
+  sponsor_enabled: boolean;
+  sponsor_name: string;
+  sponsor_position: "top-left" | "top-right" | "bottom-left" | "bottom-right" | "center";
+  sponsor_opacity: number;
+  repeat_pattern: boolean;
+}
+
+export interface WatermarkConfigResponse {
+  id: string;
+  name: string;
+  watermark_type: "text" | "logo" | "sponsor" | "combined";
+  position: "top-left" | "top-right" | "bottom-left" | "bottom-right" | "center";
+  opacity: number;
+  width_ratio: number;
+  height_ratio: number;
+  margin_x: number;
+  margin_y: number;
+  rotation: number;
+  is_enabled: boolean;
+  application_scope: "product" | "service" | "showcase";
+  service_slug: "electrical" | "media-production" | "it-solutions" | null;
+  publication_status: "draft" | "active" | "inactive";
+  version: number;
+  layers: Partial<WatermarkLayerSettings>;
+  created_by: string;
+  updated_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface WatermarkConfigCreatePayload {
+  name: string;
+  watermark_type: "text" | "logo" | "sponsor" | "combined";
+  position: "top-left" | "top-right" | "bottom-left" | "bottom-right" | "center";
+  opacity: number;
+  width_ratio: number;
+  height_ratio?: number;
+  margin_x: number;
+  margin_y: number;
+  rotation: number;
+  is_enabled: boolean;
+  application_scope: "product" | "service" | "showcase";
+  service_slug?: "electrical" | "media-production" | "it-solutions" | null;
+  publication_status: "draft" | "active" | "inactive";
+  layers: WatermarkLayerSettings;
+}
+
+export interface WatermarkPreviewResponse {
+  original_data_url: string;
+  watermarked_data_url: string;
+  watermark_applied: boolean;
+  sponsor_co_branded: boolean;
+  sponsor_asset_missing: boolean;
+}
+
+export interface ReprocessResponse {
+  affected_count: number;
+  processed_count: number;
+  failed_count: number;
+  config_version: number;
+  confirmed: boolean;
+}

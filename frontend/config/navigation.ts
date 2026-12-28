@@ -29,6 +29,8 @@ export const ROLE_NAV_ITEMS: Record<UserRole, NavItem[]> = {
   ],
   admin: [
     { label: "Overview", href: APP_ROUTES.adminOverview, icon: "layout-dashboard" },
+    { label: "Products", href: APP_ROUTES.adminProducts, icon: "briefcase" },
+    { label: "Watermarks", href: APP_ROUTES.adminWatermarks, icon: "sparkles" },
     { label: "Approval Queue", href: APP_ROUTES.adminApprovals, icon: "folder-check" },
     { label: "Payments", href: APP_ROUTES.adminPayments, icon: "wallet" },
     { label: "Finance Summary", href: APP_ROUTES.adminFinance, icon: "wallet" },
