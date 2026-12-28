@@ -8,6 +8,8 @@ from typing import Any, Protocol
 import firebase_admin
 from firebase_admin import auth as fb_auth
 from firebase_admin import credentials as fb_credentials
+from google.auth.transport import requests as google_requests
+from google.oauth2 import id_token as google_id_token
 
 from app.core.config import Settings
 from app.core.logging import get_logger
@@ -94,18 +96,30 @@ def _load_firebase_app(settings: Settings) -> firebase_admin.App:
     return firebase_admin.initialize_app(cred, options=options, name=app_name)
 
 
+_GOOGLE_REQUEST = google_requests.Request()
+
+
 class FirebaseAdminVerifier:
     """Production Firebase Admin SDK verifier checking signatures, audience, and revocation."""
 
     def verify_id_token(self, *, id_token: str, settings: Settings) -> FirebaseVerifiedIdentity:
         """Verify JWT signature, expiration, audience, and revocation state against Firebase."""
-        app = _load_firebase_app(settings)
+        project_id = settings.firebase_project_id.strip()
         try:
-            claims = fb_auth.verify_id_token(
-                id_token,
-                app=app,
-                check_revoked=_has_service_account(settings),
-            )
+            if _has_service_account(settings):
+                app = _load_firebase_app(settings)
+                claims = fb_auth.verify_id_token(id_token, app=app, check_revoked=True)
+            else:
+                if not project_id:
+                    raise ServiceUnavailableError(
+                        "Firebase Authentication is not configured on this server.",
+                        code="FIREBASE_NOT_CONFIGURED",
+                    )
+                claims = google_id_token.verify_firebase_token(  # type: ignore[no-untyped-call]
+                    id_token, _GOOGLE_REQUEST, audience=project_id
+                )
+        except ServiceUnavailableError:
+            raise
         except fb_auth.RevokedIdTokenError as exc:
             raise UnauthorizedError(
                 "Firebase session has been revoked. Please sign in again.",
