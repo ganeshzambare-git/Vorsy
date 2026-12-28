@@ -17,6 +17,8 @@ from app.schemas.cms import (
     HomepageCmsPublicResponse,
     HomepageCmsRevisionResponse,
     HomepageCmsUpdateRequest,
+    ServiceReviewCreateRequest,
+    ServiceReviewResponse,
 )
 from app.services.cms_service import CmsService
 
@@ -43,6 +45,31 @@ async def get_public_homepage_config(
     """Return published homepage CMS announcements synced with backend platform_fee_bps."""
     settings = get_runtime_settings(request)
     return await _cms_service.get_public_homepage_config(db_session, settings=settings)
+
+
+@public_router.get(
+    "/testimonials",
+    response_model=list[ServiceReviewResponse],
+    status_code=status.HTTP_200_OK,
+)
+async def list_public_service_reviews(
+    db_session: AsyncSession = Depends(get_db_session),
+) -> list[ServiceReviewResponse]:
+    """Return published public service reviews for the landing page carousel."""
+    return await _cms_service.list_public_reviews(db_session)
+
+
+@public_router.post(
+    "/testimonials",
+    response_model=ServiceReviewResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+async def create_public_service_review(
+    payload: ServiceReviewCreateRequest,
+    db_session: AsyncSession = Depends(get_db_session),
+) -> ServiceReviewResponse:
+    """Submit a public service review that appears in the landing page carousel."""
+    return await _cms_service.create_public_review(db_session, payload=payload)
 
 
 @router.get(

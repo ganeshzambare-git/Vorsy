@@ -39,6 +39,16 @@ export interface HomepageCmsRevision {
   created_at: string;
 }
 
+export interface PublicServiceReview {
+  id: string;
+  reviewer_name: string;
+  role_label: string;
+  service_vertical: "electrical" | "media_production" | "it_solutions";
+  rating: number;
+  quote: string;
+  created_at: string;
+}
+
 export const DEFAULT_HOMEPAGE_CMS: HomepageCmsConfig = {
   status: "published",
   version: 1,
@@ -49,7 +59,7 @@ export const DEFAULT_HOMEPAGE_CMS: HomepageCmsConfig = {
     "From electrical projects and photography to AI development and enterprise IT solutions, VORKSY connects you with the right professionals to turn your ideas into reality.",
   hero_primary_cta_label: "Post Your Project",
   hero_secondary_cta_label: "Become a Freelancer",
-  hero_image_url: "/images/hero_freelancer.jpg",
+  hero_image_url: "/images/electrical/electrical-hero.jpg",
   fee_announcement_title: "5% COMMISSION ON SITE REFERRALS",
   fee_announcement_description:
     "Provide working sites, electrical sites, photography shoots, or AI & IT projects to VORKSY and earn a 5% referral commission.",
@@ -114,5 +124,22 @@ export const cmsApi = {
       `/admin/cms/homepage/rollback/${encodeURIComponent(revisionId)}`,
       { method: "POST" },
     );
+  },
+
+  listPublicReviews(): Promise<PublicServiceReview[]> {
+    return apiRequest<PublicServiceReview[]>("/public/testimonials");
+  },
+
+  submitPublicReview(payload: {
+    reviewer_name: string;
+    role_label: string;
+    service_vertical: "electrical" | "media_production" | "it_solutions";
+    rating: number;
+    quote: string;
+  }): Promise<PublicServiceReview> {
+    return apiRequest<PublicServiceReview>("/public/testimonials", {
+      method: "POST",
+      body: payload,
+    });
   },
 };

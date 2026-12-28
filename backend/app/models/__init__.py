@@ -45,6 +45,7 @@ from app.models.rbac_audit import (
     ProjectModerationAction,
     UserAdminRole,
 )
+from app.models.service_review import ServiceReview
 from app.models.watermark_configs import WatermarkConfig
 
 __all__ = [
@@ -83,6 +84,7 @@ __all__ = [
     "Refund",
     "Review",
     "SecurityEvent",
+    "ServiceReview",
     "Skill",
     "TransactionsLedger",
     "User",

@@ -12,11 +12,14 @@ from app.core.config import Settings
 from app.exceptions import NotFoundError
 from app.models.cms import HomepageCmsContent, HomepageCmsRevision
 from app.models.identity import User
+from app.models.service_review import ServiceReview
 from app.schemas.cms import (
     HomepageCmsAdminResponse,
     HomepageCmsPublicResponse,
     HomepageCmsRevisionResponse,
     HomepageCmsUpdateRequest,
+    ServiceReviewCreateRequest,
+    ServiceReviewResponse,
 )
 from app.services.audit_service import record_audit_log
 from app.services.profile_service import set_actor_rls
@@ -29,7 +32,7 @@ DEFAULT_CMS_VALUES: dict[str, Any] = {
     ),
     "hero_primary_cta_label": "Post Your Project",
     "hero_secondary_cta_label": "Become a Freelancer",
-    "hero_image_url": "/images/hero_freelancer.jpg",
+    "hero_image_url": "/images/electrical/electrical-hero.jpg",
     "fee_announcement_title": "5% COMMISSION ON SITE REFERRALS",
     "fee_announcement_description": (
         "Provide working sites, electrical sites, photography shoots, or AI & IT projects "
@@ -375,5 +378,57 @@ class CmsService:
         )
         await session.refresh(row)
         out = self._to_admin_out(row, settings=settings)
+        await session.commit()
+        return out
+
+    async def list_public_reviews(self, session: AsyncSession) -> list[ServiceReviewResponse]:
+        rows = (
+            (
+                await session.execute(
+                    select(ServiceReview)
+                    .where(ServiceReview.is_published.is_(True))
+                    .order_by(ServiceReview.created_at.desc())
+                    .limit(24)
+                )
+            )
+            .scalars()
+            .all()
+        )
+        return [
+            ServiceReviewResponse(
+                id=str(r.id),
+                reviewer_name=r.reviewer_name,
+                role_label=r.role_label,
+                service_vertical=r.service_vertical,
+                rating=r.rating,
+                quote=r.quote,
+                created_at=r.created_at,
+            )
+            for r in rows
+        ]
+
+    async def create_public_review(
+        self, session: AsyncSession, *, payload: ServiceReviewCreateRequest
+    ) -> ServiceReviewResponse:
+        row = ServiceReview(
+            reviewer_name=_clean(payload.reviewer_name),
+            role_label=_clean(payload.role_label),
+            service_vertical=payload.service_vertical,
+            rating=payload.rating,
+            quote=_clean(payload.quote),
+            is_published=True,
+        )
+        session.add(row)
+        await session.flush()
+        await session.refresh(row)
+        out = ServiceReviewResponse(
+            id=str(row.id),
+            reviewer_name=row.reviewer_name,
+            role_label=row.role_label,
+            service_vertical=row.service_vertical,
+            rating=row.rating,
+            quote=row.quote,
+            created_at=row.created_at,
+        )
         await session.commit()
         return out

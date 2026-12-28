@@ -1,7 +1,7 @@
 """Pydantic v2 schemas for Admin Homepage CMS & Public Announcement Config."""
 
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -61,4 +61,24 @@ class HomepageCmsRevisionResponse(BaseModel):
     action: str
     snapshot: dict[str, Any]
     actor_user_id: str
+    created_at: datetime
+
+
+class ServiceReviewCreateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    reviewer_name: str = Field(..., min_length=2, max_length=80)
+    role_label: str = Field(..., min_length=2, max_length=80)
+    service_vertical: Literal["electrical", "media_production", "it_solutions"]
+    rating: int = Field(..., ge=1, le=5)
+    quote: str = Field(..., min_length=10, max_length=600)
+
+
+class ServiceReviewResponse(BaseModel):
+    id: str
+    reviewer_name: str
+    role_label: str
+    service_vertical: str
+    rating: int
+    quote: str
     created_at: datetime

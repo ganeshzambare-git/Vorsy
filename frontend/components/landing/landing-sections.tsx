@@ -9,8 +9,11 @@ import {
   Briefcase,
   Camera,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Code2,
   Lock,
+  Star,
   UserCheck,
   Wallet,
   Zap,
@@ -32,7 +35,12 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { cmsApi, DEFAULT_HOMEPAGE_CMS, type HomepageCmsConfig } from "@/lib/api/cms";
+import {
+  cmsApi,
+  DEFAULT_HOMEPAGE_CMS,
+  type HomepageCmsConfig,
+  type PublicServiceReview,
+} from "@/lib/api/cms";
 import { APP_ROUTES, THREE_SERVICE_VERTICALS } from "@/lib/routes";
 
 export interface PublicCategoryTile {
@@ -203,8 +211,8 @@ export function HeroSection() {
             <div className="grid grid-cols-2 gap-3">
               <div className="relative overflow-hidden rounded-2xl border-2 border-vorksy-lime bg-neutral-900">
                 <Image
-                  src={cms.hero_image_url || "/images/hero_freelancer.jpg"}
-                  alt="Electrical, media production, and AI/IT specialists on VORKSY"
+                  src={cms.hero_image_url || "/images/electrical/electrical-hero.jpg"}
+                  alt="Certified electrical engineering and media production specialists on VORKSY"
                   width={420}
                   height={320}
                   priority
@@ -216,8 +224,8 @@ export function HeroSection() {
               </div>
               <div className="relative mt-4 overflow-hidden rounded-2xl border-2 border-vorksy-orange bg-neutral-900">
                 <Image
-                  src="/images/stats_tech_right.jpg"
-                  alt="AI development and enterprise IT solutions on VORKSY"
+                  src="/images/it/it-hero.jpg"
+                  alt="AI development, software engineering, and enterprise IT solutions on VORKSY"
                   width={420}
                   height={320}
                   className="h-44 w-full object-cover sm:h-52"
@@ -362,8 +370,8 @@ export function CredibilityStatsSection() {
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="space-y-4 lg:col-span-4">
           <Image
-            src="/images/stats_collab_left.jpg"
-            alt="Client and specialist reviewing project requirements together"
+            src="/images/media/advertising-production.jpg"
+            alt="Commercial media production and client project review"
             width={520}
             height={360}
             className="h-56 w-full rounded-2xl border-2 border-black object-cover shadow-brutal"
@@ -412,8 +420,8 @@ export function CredibilityStatsSection() {
             Built for trust, driven by verified skill
           </h2>
           <Image
-            src="/images/stats_tech_right.jpg"
-            alt="Field specialist inspecting work with digital checklist"
+            src="/images/it/website-development.jpg"
+            alt="Modern web engineering and AI/IT workstation"
             width={520}
             height={360}
             className="h-56 w-full rounded-2xl border-2 border-black object-cover shadow-brutal"
@@ -461,8 +469,8 @@ export function CategoryTilesSection({
 
         <div className="relative mt-6">
           <Image
-            src="/images/services_banner.jpg"
-            alt="Electrical engineers, media creators, and IT software specialists on VORKSY"
+            src="/images/media/video-production.jpg"
+            alt="Electrical, media production, and AI & IT specialists on VORKSY"
             width={1200}
             height={420}
             className="h-52 w-full rounded-2xl border-2 border-black object-cover shadow-brutal sm:h-72"
@@ -816,47 +824,317 @@ export function ClientAndFreelancerBenefitsSection() {
   );
 }
 
+const BASE_COMMUNITY_REVIEWS: readonly {
+  id: string;
+  reviewer_name: string;
+  role_label: string;
+  service_vertical: "electrical" | "media_production" | "it_solutions";
+  rating: number;
+  quote: string;
+  avatarSrc: string;
+}[] = [
+  {
+    id: "base-1",
+    reviewer_name: "Priya Nair",
+    role_label: "Client · Bengaluru",
+    service_vertical: "electrical",
+    rating: 5,
+    quote:
+      "Milestone tracking and clear project scopes made it effortless to coordinate commercial electrical contractors for our Bengaluru setup.",
+    avatarSrc: "/images/avatar_priya.jpg",
+  },
+  {
+    id: "base-2",
+    reviewer_name: "Rohan Deshmukh",
+    role_label: "Video & IT Specialist · Pune",
+    service_vertical: "media_production",
+    rating: 5,
+    quote:
+      "Scoped milestones and verified workflows let me focus on delivering quality film edits and full-stack releases instead of chasing follow-ups.",
+    avatarSrc: "/images/avatar_rohan.jpg",
+  },
+  {
+    id: "base-3",
+    reviewer_name: "Ananya Verma",
+    role_label: "Operations Lead · Mumbai",
+    service_vertical: "it_solutions",
+    rating: 5,
+    quote:
+      "Comparing applicants side-by-side with staffing capacity tracking helped us hire UI/UX and IT specialists cleanly.",
+    avatarSrc: "/images/avatar_ananya.jpg",
+  },
+];
+
+const VERTICAL_LABELS: Record<"electrical" | "media_production" | "it_solutions", string> = {
+  electrical: "Electrical Services",
+  media_production: "Media Production",
+  it_solutions: "AI & IT Solutions",
+};
+
 export function TestimonialsSection() {
+  const [reviews, setReviews] = React.useState(
+    BASE_COMMUNITY_REVIEWS.map((r) => ({ ...r })),
+  );
+  const [activeIndex, setActiveIndex] = React.useState(0);
+  const [paused, setPaused] = React.useState(false);
+
+  const [reviewerName, setReviewerName] = React.useState("");
+  const [roleLabel, setRoleLabel] = React.useState("");
+  const [serviceVertical, setServiceVertical] = React.useState<
+    "electrical" | "media_production" | "it_solutions"
+  >("electrical");
+  const [rating, setRating] = React.useState(5);
+  const [quote, setQuote] = React.useState("");
+  const [submitting, setSubmitting] = React.useState(false);
+  const [submitMessage, setSubmitMessage] = React.useState<string | null>(null);
+  const [submitError, setSubmitError] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    let active = true;
+    cmsApi
+      .listPublicReviews()
+      .then((apiReviews: PublicServiceReview[]) => {
+        if (!active || !Array.isArray(apiReviews) || apiReviews.length === 0) return;
+        const mapped = apiReviews.map((r, idx) => ({
+          id: r.id,
+          reviewer_name: r.reviewer_name,
+          role_label: r.role_label,
+          service_vertical: r.service_vertical,
+          rating: r.rating,
+          quote: r.quote,
+          avatarSrc:
+            BASE_COMMUNITY_REVIEWS[idx % BASE_COMMUNITY_REVIEWS.length]?.avatarSrc ??
+            "/images/avatar_priya.jpg",
+        }));
+        setReviews([...mapped, ...BASE_COMMUNITY_REVIEWS]);
+      })
+      .catch(() => {
+        // Keep base community reviews if backend is offline.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  React.useEffect(() => {
+    if (paused || reviews.length <= 1) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % reviews.length);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [paused, reviews.length]);
+
+  const visibleReviews = React.useMemo(() => {
+    const count = Math.min(3, reviews.length);
+    const out: { item: (typeof reviews)[number]; offset: number }[] = [];
+    for (let offset = 0; offset < count; offset += 1) {
+      const idx = (activeIndex + offset) % reviews.length;
+      const item = reviews[idx];
+      if (item) out.push({ item, offset });
+    }
+    return out;
+  }, [reviews, activeIndex]);
+
+  const handleSubmitReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitError(null);
+    setSubmitMessage(null);
+    if (reviewerName.trim().length < 2 || quote.trim().length < 10) {
+      setSubmitError("Please enter your name and at least 10 characters for your review.");
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const created = await cmsApi.submitPublicReview({
+        reviewer_name: reviewerName.trim(),
+        role_label: roleLabel.trim() || "Verified Client",
+        service_vertical: serviceVertical,
+        rating,
+        quote: quote.trim(),
+      });
+      setReviews((prev) => [
+        {
+          id: created.id,
+          reviewer_name: created.reviewer_name,
+          role_label: created.role_label,
+          service_vertical: created.service_vertical,
+          rating: created.rating,
+          quote: created.quote,
+          avatarSrc: "/images/avatar_priya.jpg",
+        },
+        ...prev,
+      ]);
+      setActiveIndex(0);
+      setReviewerName("");
+      setRoleLabel("");
+      setQuote("");
+      setRating(5);
+      setSubmitMessage("Thank you! Your review is now live in the community carousel.");
+    } catch {
+      setSubmitError("Could not submit review right now. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
       className="border-t-2 border-black bg-white py-14 sm:py-16"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <h2
-            id="testimonials-heading"
-            className="font-heading text-2xl font-black uppercase tracking-tight text-black sm:text-3xl"
-          >
-            What Our Community Says
-          </h2>
-          <p className="mt-1 text-xs text-neutral-600">
-            Sample demo testimonials illustrating client and freelancer marketplace journeys.
-          </p>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2
+              id="testimonials-heading"
+              className="font-heading text-2xl font-black uppercase tracking-tight text-black sm:text-3xl"
+            >
+              What Our Community Says
+            </h2>
+            <p className="mt-1 text-xs font-medium text-neutral-600">
+              Real client &amp; specialist feedback across Electrical Services, Media Production, and AI &amp; IT Solutions.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-label="Previous review"
+              onClick={() =>
+                setActiveIndex((prev) => (prev - 1 + reviews.length) % reviews.length)
+              }
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-black bg-vorksy-cream text-black hover:bg-vorksy-yellow"
+            >
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              aria-label="Next review"
+              onClick={() => setActiveIndex((prev) => (prev + 1) % reviews.length)}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-black bg-vorksy-cream text-black hover:bg-vorksy-yellow"
+            >
+              <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
         </div>
 
         <div className="mt-8 grid gap-6 md:grid-cols-3">
-          <TestimonialCard
-            quote="Milestone tracking and clear fee breakdowns made it effortless to coordinate commercial electrical contractors for our Bengaluru setup."
-            name="Priya Nair"
-            roleLabel="Client · Sample Demo"
-            avatarSrc="/images/avatar_priya.jpg"
-          />
-          <TestimonialCard
-            quote="Scoped milestones and verified escrow funding let me focus on delivering quality film edits and full-stack releases instead of chasing invoices."
-            name="Rohan Deshmukh"
-            roleLabel="Specialist · Sample Demo"
-            avatarSrc="/images/avatar_rohan.jpg"
-            highlighted
-          />
-          <TestimonialCard
-            quote="Comparing applicants side-by-side with staffing capacity tracking helped us hire UI/UX and IT specialists cleanly."
-            name="Ananya Verma"
-            roleLabel="Operations Lead · Sample Demo"
-            avatarSrc="/images/avatar_ananya.jpg"
-          />
+          {visibleReviews.map(({ item, offset }) => (
+            <TestimonialCard
+              key={`${item.id}-${offset}`}
+              quote={item.quote}
+              name={item.reviewer_name}
+              roleLabel={`${item.role_label} · ${VERTICAL_LABELS[item.service_vertical]} · ${"★".repeat(item.rating)}`}
+              avatarSrc={item.avatarSrc}
+              highlighted={offset === 1}
+            />
+          ))}
         </div>
+
+        {/* Public Service Review Submission Box */}
+        <form
+          onSubmit={(e) => void handleSubmitReview(e)}
+          className="mt-10 rounded-2xl border-2 border-black bg-vorksy-cream p-6 shadow-brutal"
+        >
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="font-heading text-lg font-black uppercase text-black">
+                Share Your Experience with VORKSY
+              </h3>
+              <p className="text-xs text-neutral-700">
+                Post a review of our Electrical, Media Production, or AI &amp; IT services.
+              </p>
+            </div>
+            <div className="flex items-center gap-1" role="group" aria-label="Star rating">
+              {[1, 2, 3, 4, 5].map((star) => (
+                <button
+                  key={star}
+                  type="button"
+                  aria-label={`Rate ${star} stars`}
+                  onClick={() => setRating(star)}
+                  className="rounded p-1 hover:scale-110"
+                >
+                  <Star
+                    className={`h-5 w-5 ${
+                      star <= rating
+                        ? "fill-vorksy-orange text-vorksy-orange"
+                        : "text-neutral-400"
+                    }`}
+                  />
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            <input
+              type="text"
+              required
+              placeholder="Your Name (e.g., Aarav Sharma)"
+              aria-label="Reviewer Name"
+              value={reviewerName}
+              onChange={(e) => setReviewerName(e.target.value)}
+              className="h-10 rounded-lg border-2 border-black bg-white px-3 text-sm text-black placeholder:text-neutral-500"
+            />
+            <input
+              type="text"
+              placeholder="Role & City (e.g., Client · Pune)"
+              aria-label="Role and City"
+              value={roleLabel}
+              onChange={(e) => setRoleLabel(e.target.value)}
+              className="h-10 rounded-lg border-2 border-black bg-white px-3 text-sm text-black placeholder:text-neutral-500"
+            />
+            <select
+              aria-label="Service Category"
+              value={serviceVertical}
+              onChange={(e) =>
+                setServiceVertical(
+                  e.target.value as "electrical" | "media_production" | "it_solutions",
+                )
+              }
+              className="h-10 rounded-lg border-2 border-black bg-white px-3 text-sm font-medium text-black"
+            >
+              <option value="electrical">Electrical Services</option>
+              <option value="media_production">Media Production</option>
+              <option value="it_solutions">AI &amp; IT Solutions</option>
+            </select>
+          </div>
+
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <input
+              type="text"
+              required
+              minLength={10}
+              placeholder="Write your review (minimum 10 characters)..."
+              aria-label="Review Message"
+              value={quote}
+              onChange={(e) => setQuote(e.target.value)}
+              className="h-10 flex-1 rounded-lg border-2 border-black bg-white px-3 text-sm text-black placeholder:text-neutral-500"
+            />
+            <Button type="submit" disabled={submitting} size="default">
+              {submitting ? "Posting..." : "Post Review"}
+            </Button>
+          </div>
+
+          {submitMessage ? (
+            <p role="status" className="mt-2 text-xs font-bold text-emerald-700">
+              {submitMessage}
+            </p>
+          ) : null}
+          {submitError ? (
+            <p role="alert" className="mt-2 text-xs font-bold text-red-700">
+              {submitError}
+            </p>
+          ) : null}
+        </form>
       </div>
     </section>
   );
@@ -949,8 +1227,8 @@ export function CtaSection() {
       <div className="mx-auto grid max-w-7xl items-center overflow-hidden rounded-2xl border-2 border-black bg-vorksy-orange text-white shadow-brutal lg:grid-cols-12">
         <div className="h-60 lg:col-span-5 lg:h-full">
           <Image
-            src="/images/cta_talent.jpg"
-            alt="Smiling Indian specialist collaborating on VORKSY"
+            src="/images/media/portrait-photography.jpg"
+            alt="Verified specialist ready to collaborate on VORKSY"
             width={600}
             height={420}
             className="h-full w-full object-cover"

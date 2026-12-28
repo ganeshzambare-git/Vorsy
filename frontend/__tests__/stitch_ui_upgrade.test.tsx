@@ -92,7 +92,8 @@ describe("Stitch UI/UX System & Brand Components", () => {
       </div>,
     );
     expect(screen.getByText(/Platform Architecture Highlights/i)).toBeInTheDocument();
-    expect(screen.getByText(/Sample demo testimonials/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Sample Demo/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/Real client & specialist feedback/i)).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Electrical Services" })).toBeInTheDocument();
   });
 });

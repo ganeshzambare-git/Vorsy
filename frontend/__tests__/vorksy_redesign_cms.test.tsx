@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import ReferralProgramPage from "@/app/(public)/referral-program/page";
 import { AdminCmsView } from "@/components/admin/admin-cms-view";
-import { HeroSection } from "@/components/landing/landing-sections";
+import { HeroSection, TestimonialsSection } from "@/components/landing/landing-sections";
 import { ItShowcaseSections } from "@/components/services/it-solutions/it-showcase-sections";
 import { DEFAULT_HOMEPAGE_CMS } from "@/lib/api/cms";
 
@@ -103,6 +103,55 @@ describe("VORKSY UI/UX Redesign, 5% Fee Parity, Referral Program & Admin CMS", (
         expect.stringMatching(/\/admin\/cms\/homepage\/publish$/),
         expect.objectContaining({ method: "POST" }),
       );
+    });
+
+    fetchSpy.mockRestore();
+  });
+
+  it("renders community reviews without Sample Demo and posts a new user review", async () => {
+    const fetchSpy = vi.spyOn(globalThis, "fetch").mockImplementation(async (input, init) => {
+      const url = typeof input === "string" ? input : input.toString();
+      const method = (init?.method ?? "GET").toUpperCase();
+      const jsonHeaders = { "Content-Type": "application/json" };
+      if (url.endsWith("/public/testimonials") && method === "GET") {
+        return new Response(JSON.stringify([]), { status: 200, headers: jsonHeaders });
+      }
+      if (url.endsWith("/public/testimonials") && method === "POST") {
+        return new Response(
+          JSON.stringify({
+            id: "rev-new-1",
+            reviewer_name: "Kiran Patil",
+            role_label: "Founder · Pune",
+            service_vertical: "electrical",
+            rating: 5,
+            quote: "Super clean concealed wiring and fast inspection by the VORKSY crew.",
+            created_at: "2026-12-28T12:00:00Z",
+          }),
+          { status: 201, headers: jsonHeaders },
+        );
+      }
+      return new Response("Not Found", { status: 404 });
+    });
+
+    render(<TestimonialsSection />);
+    expect(screen.queryByText(/Sample Demo/i)).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByLabelText("Reviewer Name"), {
+      target: { value: "Kiran Patil" },
+    });
+    fireEvent.change(screen.getByLabelText("Role and City"), {
+      target: { value: "Founder · Pune" },
+    });
+    fireEvent.change(screen.getByLabelText("Review Message"), {
+      target: { value: "Super clean concealed wiring and fast inspection by the VORKSY crew." },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Post Review/i }));
+
+    await waitFor(() => {
+      expect(
+        screen.getByText(/Thank you! Your review is now live in the community carousel\./i),
+      ).toBeInTheDocument();
+      expect(screen.getByText("Kiran Patil")).toBeInTheDocument();
     });
 
     fetchSpy.mockRestore();
