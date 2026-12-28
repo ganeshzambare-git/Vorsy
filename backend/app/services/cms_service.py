@@ -32,7 +32,7 @@ DEFAULT_CMS_VALUES: dict[str, Any] = {
     ),
     "hero_primary_cta_label": "Post Your Project",
     "hero_secondary_cta_label": "Become a Freelancer",
-    "hero_image_url": "/images/electrical/electrical-hero.jpg",
+    "hero_image_url": "/images/media/model-photography.jpg",
     "fee_announcement_title": "5% COMMISSION ON SITE REFERRALS",
     "fee_announcement_description": (
         "Provide working sites, electrical sites, photography shoots, or AI & IT projects "

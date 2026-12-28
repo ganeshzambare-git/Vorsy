@@ -212,12 +212,12 @@ export function HeroSection() {
             <div className="grid grid-cols-2 gap-3">
               <div className="relative overflow-hidden rounded-2xl border-2 border-vorksy-lime bg-neutral-900">
                 <Image
-                  src={cms.hero_image_url || "/images/electrical/electrical-hero.jpg"}
-                  alt="Certified electrical engineering and media production specialists on VORKSY"
+                  src="/images/media/model-photography.jpg"
+                  alt="Editorial fashion, media production, and creative services on VORKSY"
                   width={420}
                   height={320}
                   priority
-                  className="h-44 w-full object-cover sm:h-52"
+                  className="h-44 w-full object-cover object-top sm:h-52"
                 />
                 <span className="absolute bottom-2 left-2 rounded border border-black bg-vorksy-yellow px-2 py-0.5 text-[10px] font-black uppercase text-black">
                   Electrical · Media
