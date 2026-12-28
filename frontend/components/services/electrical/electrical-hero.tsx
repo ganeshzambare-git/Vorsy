@@ -72,7 +72,7 @@ export function ElectricalHero() {
 
         <div className="lg:col-span-5">
           <WatermarkPreview
-            previewUrl="/images/stats_tech_right.jpg"
+            previewUrl="/images/electrical/electrical-hero.jpg"
             alt="Electrical panel inspection and commercial site wiring"
             serviceKey="electrical"
             isServerWatermarked={false}

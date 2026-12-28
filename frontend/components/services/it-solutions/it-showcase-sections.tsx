@@ -37,7 +37,7 @@ const WEB_AND_LANDING_CARDS: readonly ItSolutionCardSpec[] = [
     title: "Website Development",
     description:
       "Fast, responsive business platforms structured around maintainable code and clear navigation.",
-    imageSrc: "/images/hero_freelancer.jpg",
+    imageSrc: "/images/it/website-development.jpg",
     icon: Globe,
     deliverables: [
       "Business websites",
@@ -53,7 +53,7 @@ const WEB_AND_LANDING_CARDS: readonly ItSolutionCardSpec[] = [
     title: "Landing-Page Development",
     description:
       "Focused single-flow pages engineered for product launches, campaigns, and event registrations.",
-    imageSrc: "/images/services_banner.jpg",
+    imageSrc: "/images/it/landing-page.jpg",
     icon: LayoutTemplate,
     deliverables: [
       "Product landing pages",
@@ -72,7 +72,7 @@ const BUSINESS_SOFTWARE_CARDS: readonly ItSolutionCardSpec[] = [
     title: "CRM Solutions",
     description:
       "Structured customer pipelines, communication logs, and team reporting workflows.",
-    imageSrc: "/images/stats_collab_left.jpg",
+    imageSrc: "/images/it/crm-solutions.jpg",
     icon: Workflow,
     deliverables: [
       "Customer relationship management",
@@ -88,7 +88,7 @@ const BUSINESS_SOFTWARE_CARDS: readonly ItSolutionCardSpec[] = [
     title: "ERP & Business Software",
     description:
       "Tailored inventory, order operations, billing workflows, and internal reporting systems.",
-    imageSrc: "/images/stats_tech_right.jpg",
+    imageSrc: "/images/it/erp-software.jpg",
     icon: Database,
     deliverables: [
       "Inventory management",
@@ -107,7 +107,7 @@ const ENTERPRISE_AND_CUSTOM_CARDS: readonly ItSolutionCardSpec[] = [
     title: "Enterprise Applications",
     description:
       "Multi-role portals, approval queues, and enterprise dashboards aligned with access controls.",
-    imageSrc: "/images/cta_talent.jpg",
+    imageSrc: "/images/it/enterprise-app.jpg",
     icon: Building,
     deliverables: [
       "Internal enterprise portals",
@@ -123,7 +123,7 @@ const ENTERPRISE_AND_CUSTOM_CARDS: readonly ItSolutionCardSpec[] = [
     title: "Custom Applications",
     description:
       "Bespoke web applications, API-driven SaaS platforms, internal tools, and automation suites.",
-    imageSrc: "/images/hero_freelancer.jpg",
+    imageSrc: "/images/it/custom-application.jpg",
     icon: Cpu,
     deliverables: [
       "Custom web applications",

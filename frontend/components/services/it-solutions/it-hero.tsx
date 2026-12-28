@@ -72,7 +72,7 @@ export function ItHero() {
 
         <div className="lg:col-span-5">
           <WatermarkPreview
-            previewUrl="/images/hero_freelancer.jpg"
+            previewUrl="/images/it/it-hero.jpg"
             alt="Full-stack software engineering, architecture planning, and UI design"
             serviceKey="it-solutions"
             isServerWatermarked={false}

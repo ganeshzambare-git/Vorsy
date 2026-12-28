@@ -29,7 +29,7 @@ const ELECTRICAL_SERVICE_GROUPS: readonly ElectricalCategoryGroup[] = [
     title: "Residential Electrical Services",
     description:
       "Safe wiring layouts, switchboards, backup power, and preventive residential upgrades.",
-    imageSrc: "/images/stats_collab_left.jpg",
+    imageSrc: "/images/electrical/residential-electrical.jpg",
     imageAlt: "Residential electrical planning and technician walkthrough",
     icon: Home,
     examples: [
@@ -50,7 +50,7 @@ const ELECTRICAL_SERVICE_GROUPS: readonly ElectricalCategoryGroup[] = [
     title: "Commercial Electrical Services",
     description:
       "Office floors, retail showrooms, distribution boards, and structured commercial power.",
-    imageSrc: "/images/stats_tech_right.jpg",
+    imageSrc: "/images/electrical/commercial-electrical.jpg",
     imageAlt: "Commercial office distribution panel and lighting setup",
     icon: Building2,
     examples: [
@@ -70,7 +70,7 @@ const ELECTRICAL_SERVICE_GROUPS: readonly ElectricalCategoryGroup[] = [
     title: "Industrial Electrical Services",
     description:
       "Heavy machinery feeders, industrial control panels, earthing grids, and factory upkeep.",
-    imageSrc: "/images/cta_talent.jpg",
+    imageSrc: "/images/electrical/industrial-electrical.jpg",
     imageAlt: "Industrial engineering review and heavy power equipment planning",
     icon: Factory,
     examples: [
@@ -95,7 +95,7 @@ const SAMPLE_PROJECT_GALLERY = [
       "Sample residential scope covering 48 electrical points, dual-source inverter changeover, and kitchen load balancing.",
     location: "Whitefield, Bengaluru (Sample PIN Area)",
     status: "Sample Scope Reference",
-    imageSrc: "/images/stats_collab_left.jpg",
+    imageSrc: "/images/electrical/sample-3bhk-rewiring.jpg",
   },
   {
     scale: "Commercial" as const,
@@ -104,7 +104,7 @@ const SAMPLE_PROJECT_GALLERY = [
       "Sample commercial layout featuring zone lighting automation, 110+ circuit points, and surge protection.",
     location: "Bandra West, Mumbai (Sample PIN Area)",
     status: "Sample Scope Reference",
-    imageSrc: "/images/stats_tech_right.jpg",
+    imageSrc: "/images/electrical/sample-retail-db.jpg",
   },
   {
     scale: "Industrial" as const,
@@ -113,7 +113,7 @@ const SAMPLE_PROJECT_GALLERY = [
       "Sample industrial brief specifying motor starter feeders, chemical earthing pits, and preventive diagnostics.",
     location: "Pimpri-Chinchwad, Pune (Sample PIN Area)",
     status: "Sample Scope Reference",
-    imageSrc: "/images/cta_talent.jpg",
+    imageSrc: "/images/electrical/sample-cnc-panel.jpg",
   },
 ] as const;
 
