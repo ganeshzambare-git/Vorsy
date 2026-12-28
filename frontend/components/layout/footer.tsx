@@ -13,7 +13,7 @@ export function Footer() {
           </Link>
           <p className="text-xs leading-relaxed text-white/75">
             Where Ideas Meet Talent. India-first marketplace for Electrical Services, Media
-            Production, and AI &amp; IT Solutions with a transparent 5% platform fee.
+            Production, and AI &amp; IT Solutions with a 5% site referral commission.
           </p>
         </div>
 
@@ -102,7 +102,9 @@ export function Footer() {
       <div className="border-t border-white/15 bg-neutral-950">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-4 py-4 text-xs text-white/70 sm:flex-row sm:px-6 lg:px-8">
           <span>© 2026 VORKSY · Where Ideas Meet Talent</span>
-          <span className="font-mono text-vorksy-lime">5% Platform Fee · India-First · Enterprise Ready</span>
+          <span className="font-mono text-vorksy-lime">
+            5% Site Referral Commission · India-First · Enterprise Ready
+          </span>
         </div>
       </div>
     </footer>
