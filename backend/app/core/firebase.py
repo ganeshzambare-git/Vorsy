@@ -42,6 +42,13 @@ class FirebaseTokenVerifier(Protocol):
         ...
 
 
+def _has_service_account(settings: Settings) -> bool:
+    return bool(
+        (settings.firebase_service_account_json or "").strip()
+        or (settings.firebase_credentials_path or "").strip()
+    )
+
+
 def _load_firebase_app(settings: Settings) -> firebase_admin.App:
     """Initialize or reuse the named Firebase Admin app cleanly from configured secrets."""
     project_id = settings.firebase_project_id.strip()
@@ -94,7 +101,11 @@ class FirebaseAdminVerifier:
         """Verify JWT signature, expiration, audience, and revocation state against Firebase."""
         app = _load_firebase_app(settings)
         try:
-            claims = fb_auth.verify_id_token(id_token, app=app, check_revoked=True)
+            claims = fb_auth.verify_id_token(
+                id_token,
+                app=app,
+                check_revoked=_has_service_account(settings),
+            )
         except fb_auth.RevokedIdTokenError as exc:
             raise UnauthorizedError(
                 "Firebase session has been revoked. Please sign in again.",
