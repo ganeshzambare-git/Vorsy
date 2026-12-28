@@ -25,8 +25,8 @@ interface MediaCardSpec {
 const VIDEO_AND_AD_CARDS: readonly MediaCardSpec[] = [
   {
     title: "Video Production",
-    description: "End-to-end scripting, camera crews, lighting, and direction for brand storytelling.",
-    imageSrc: "/images/services_banner.jpg",
+    description: "End-to-end scripting, cinema camera crews, lighting, and direction for brand storytelling.",
+    imageSrc: "/images/media/video-production.jpg",
     presetType: "Short Film",
     icon: Film,
     items: [
@@ -41,7 +41,7 @@ const VIDEO_AND_AD_CARDS: readonly MediaCardSpec[] = [
   {
     title: "Advertising Production",
     description: "Performance-driven ad films, creator UGC spots, and high-retention launch reels.",
-    imageSrc: "/images/hero_freelancer.jpg",
+    imageSrc: "/images/media/advertising-production.jpg",
     presetType: "Video Ad",
     icon: Megaphone,
     items: [
@@ -55,8 +55,8 @@ const VIDEO_AND_AD_CARDS: readonly MediaCardSpec[] = [
   },
   {
     title: "Video Editing",
-    description: "Tight pacing, narrative cuts, DaVinci color pipelines, sound sync, and motion titles.",
-    imageSrc: "/images/stats_collab_left.jpg",
+    description: "Premiere Pro & DaVinci Resolve timeline cuts, color grading, sound sync, and motion titles.",
+    imageSrc: "/images/media/video-editing.jpg",
     presetType: "Raw Editing Only",
     icon: Scissors,
     items: [
@@ -80,41 +80,59 @@ const PHOTOGRAPHY_CARDS: readonly {
 }[] = [
   {
     title: "Model Photography",
-    description: "Lookbooks, fashion portfolios, and studio editorial portraits.",
+    description: "Lookbooks, fashion portfolios, and studio editorial shoots.",
     presetType: "Model Shoot",
-    imageSrc: "/images/avatar_ananya.jpg",
+    imageSrc: "/images/media/model-photography.jpg",
   },
   {
     title: "Product Photography",
-    description: "Clean e-commerce packshots, tabletop styling, and hero visuals.",
+    description: "Commercial product ads, tabletop styling, and studio hero visuals.",
     presetType: "Video Ad",
-    imageSrc: "/images/services_banner.jpg",
+    imageSrc: "/images/media/product-photography.jpg",
   },
   {
     title: "Wedding Photography",
     description: "Candid storytelling, ceremonies, and curated multi-day coverage.",
     presetType: "Wedding Photography",
-    imageSrc: "/images/avatar_priya.jpg",
+    imageSrc: "/images/media/wedding-photography.jpg",
   },
   {
     title: "Pre-Wedding Photography",
-    description: "Outdoor couple sessions, location styling, and graded galleries.",
+    description: "Golden-hour couple sessions, heritage locations, and graded galleries.",
     presetType: "Pre-Wedding Shoot",
-    imageSrc: "/images/avatar_rohan.jpg",
+    imageSrc: "/images/media/pre-wedding-photography.jpg",
   },
   {
-    title: "Event & Brand Photography",
-    description: "Corporate conferences, product launches, and founder portraits.",
+    title: "Event Branding & Photography",
+    description: "Corporate conferences, brand launches, stage coverage, and founder portraits.",
     presetType: "Model Shoot",
-    imageSrc: "/images/cta_talent.jpg",
+    imageSrc: "/images/media/event-photography.jpg",
   },
   {
     title: "Professional Portrait Photography",
     description: "Executive headshots and artist profiles with studio lighting.",
     presetType: "Model Shoot",
-    imageSrc: "/images/hero_freelancer.jpg",
+    imageSrc: "/images/media/portrait-photography.jpg",
   },
 ];
+
+const MODEL_PHOTOSHOOT_GALLERY = [
+  {
+    src: "/images/media/model-shoot-1.jpg",
+    alt: "Editorial fashion model photoshoot",
+    caption: "Editorial Fashion Lookbook",
+  },
+  {
+    src: "/images/media/model-shoot-2.jpg",
+    alt: "Studio model photoshoot session",
+    caption: "Studio Portfolio Session",
+  },
+  {
+    src: "/images/media/model-shoot-3.jpg",
+    alt: "High-fashion model runway and portrait shoot",
+    caption: "Campaign & Runway Coverage",
+  },
+] as const;
 
 const POST_PRODUCTION_SERVICES = [
   "Raw footage editing",
@@ -220,26 +238,33 @@ export function MediaShowcaseSections({
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PHOTOGRAPHY_CARDS.map((card) => (
-            <Card key={card.title} className="flex flex-col justify-between overflow-hidden">
+            <Card
+              key={card.title}
+              className="flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-black bg-white shadow-brutal"
+            >
               <div>
                 <div className="p-4 pb-0">
                   <ResponsiveImage src={card.imageSrc} alt={card.title} aspectRatio="4/3" />
                 </div>
                 <CardHeader>
                   <div className="flex items-center gap-2">
-                    <Camera className="h-4 w-4 text-brand-teal" aria-hidden="true" />
-                    <Badge variant="neutral">{card.presetType}</Badge>
+                    <Camera className="h-4 w-4 text-vorksy-orange" aria-hidden="true" />
+                    <Badge className="border-2 border-black bg-vorksy-yellow text-xs font-extrabold uppercase text-black">
+                      {card.presetType}
+                    </Badge>
                   </div>
-                  <CardTitle className="pt-1 text-base">{card.title}</CardTitle>
-                  <CardDescription>{card.description}</CardDescription>
+                  <CardTitle className="pt-1 font-heading text-base font-black uppercase text-black">
+                    {card.title}
+                  </CardTitle>
+                  <CardDescription className="text-neutral-700">{card.description}</CardDescription>
                 </CardHeader>
               </div>
               <CardFooter>
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   size="sm"
-                  className="w-full rounded-full"
+                  className="w-full"
                   onClick={() => onSelectProjectType(card.presetType)}
                 >
                   Request {card.title}
@@ -247,6 +272,41 @@ export function MediaShowcaseSections({
               </CardFooter>
             </Card>
           ))}
+        </div>
+
+        {/* Model Photoshoot Reference Gallery */}
+        <div className="rounded-2xl border-2 border-black bg-vorksy-yellow p-5 shadow-brutal sm:p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 className="font-heading text-lg font-black uppercase text-black">
+                Model Photoshoot Reference Gallery
+              </h3>
+              <p className="text-xs font-medium text-black/80">
+                Editorial, studio, and campaign lookbook photography styles available on VORKSY.
+              </p>
+            </div>
+            <Button
+              type="button"
+              variant="secondary"
+              size="sm"
+              onClick={() => onSelectProjectType("Model Shoot")}
+            >
+              Book Model Shoot
+            </Button>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-3">
+            {MODEL_PHOTOSHOOT_GALLERY.map((shot) => (
+              <figure
+                key={shot.src}
+                className="overflow-hidden rounded-xl border-2 border-black bg-white shadow-brutal"
+              >
+                <ResponsiveImage src={shot.src} alt={shot.alt} aspectRatio="4/3" />
+                <figcaption className="border-t-2 border-black bg-white px-3 py-2 text-xs font-bold uppercase text-black">
+                  {shot.caption}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 

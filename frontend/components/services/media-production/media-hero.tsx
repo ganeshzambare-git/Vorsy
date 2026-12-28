@@ -72,8 +72,8 @@ export function MediaHero() {
 
         <div className="lg:col-span-5">
           <WatermarkPreview
-            previewUrl="/images/services_banner.jpg"
-            alt="Commercial video production, lighting, and creative editing suite"
+            previewUrl="/images/media/video-production.jpg"
+            alt="Cinema camera crew shooting a commercial video production on set"
             serviceKey="media-production"
             isServerWatermarked={false}
           />
