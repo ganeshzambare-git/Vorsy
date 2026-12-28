@@ -1,8 +1,9 @@
 """Admin Homepage CMS & Public Homepage Announcement Config endpoints."""
 
 import uuid
+from typing import Literal
 
-from fastapi import APIRouter, Depends, Request, status
+from fastapi import APIRouter, Depends, Query, Request, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.csrf import validate_origin_and_csrf
@@ -33,6 +34,15 @@ def _request_meta(request: Request) -> tuple[str | None, str]:
     return req_id, ip
 
 
+CmsSlug = Literal[
+    "default",
+    "privacy-policy",
+    "terms-and-conditions",
+    "working-guidelines",
+    "about-team",
+]
+
+
 @public_router.get(
     "/homepage-config",
     response_model=HomepageCmsPublicResponse,
@@ -40,11 +50,14 @@ def _request_meta(request: Request) -> tuple[str | None, str]:
 )
 async def get_public_homepage_config(
     request: Request,
+    slug: CmsSlug = Query(default="default"),
     db_session: AsyncSession = Depends(get_db_session),
 ) -> HomepageCmsPublicResponse:
-    """Return published homepage CMS announcements synced with backend platform_fee_bps."""
+    """Return published homepage/page CMS announcements synced with backend platform_fee_bps."""
     settings = get_runtime_settings(request)
-    return await _cms_service.get_public_homepage_config(db_session, settings=settings)
+    return await _cms_service.get_public_homepage_config(
+        db_session, settings=settings, slug=slug
+    )
 
 
 @public_router.get(
@@ -79,13 +92,14 @@ async def create_public_service_review(
 )
 async def get_admin_homepage_cms(
     request: Request,
+    slug: CmsSlug = Query(default="default"),
     principal: AuthenticatedPrincipal = Depends(require_permission("admin.cms.read")),
     db_session: AsyncSession = Depends(get_db_session),
 ) -> HomepageCmsAdminResponse:
-    """Retrieve current homepage CMS draft/published state."""
+    """Retrieve current CMS draft/published state."""
     settings = get_runtime_settings(request)
     return await _cms_service.get_admin_homepage(
-        db_session, admin_user=principal.user, settings=settings
+        db_session, admin_user=principal.user, settings=settings, slug=slug
     )
 
 
@@ -97,10 +111,11 @@ async def get_admin_homepage_cms(
 async def save_homepage_cms_draft(
     payload: HomepageCmsUpdateRequest,
     request: Request,
+    slug: CmsSlug = Query(default="default"),
     principal: AuthenticatedPrincipal = Depends(require_permission("admin.cms.edit")),
     db_session: AsyncSession = Depends(get_db_session),
 ) -> HomepageCmsAdminResponse:
-    """Save homepage CMS draft and record revision."""
+    """Save CMS draft and record revision."""
     settings = get_runtime_settings(request)
     validate_origin_and_csrf(request, settings)
     req_id, ip = _request_meta(request)
@@ -109,6 +124,7 @@ async def save_homepage_cms_draft(
         admin_user=principal.user,
         payload=payload,
         settings=settings,
+        slug=slug,
         request_id=req_id,
         ip_address=ip,
     )
@@ -121,10 +137,11 @@ async def save_homepage_cms_draft(
 )
 async def publish_homepage_cms(
     request: Request,
+    slug: CmsSlug = Query(default="default"),
     principal: AuthenticatedPrincipal = Depends(require_permission("admin.cms.publish")),
     db_session: AsyncSession = Depends(get_db_session),
 ) -> HomepageCmsAdminResponse:
-    """Publish current homepage CMS draft to the public site."""
+    """Publish current CMS draft to the public site."""
     settings = get_runtime_settings(request)
     validate_origin_and_csrf(request, settings)
     req_id, ip = _request_meta(request)
@@ -132,6 +149,7 @@ async def publish_homepage_cms(
         db_session,
         admin_user=principal.user,
         settings=settings,
+        slug=slug,
         request_id=req_id,
         ip_address=ip,
     )
@@ -143,11 +161,12 @@ async def publish_homepage_cms(
     status_code=status.HTTP_200_OK,
 )
 async def list_homepage_cms_revisions(
+    slug: CmsSlug = Query(default="default"),
     principal: AuthenticatedPrincipal = Depends(require_permission("admin.cms.read")),
     db_session: AsyncSession = Depends(get_db_session),
 ) -> list[HomepageCmsRevisionResponse]:
-    """List recent homepage CMS revision snapshots."""
-    return await _cms_service.list_revisions(db_session, admin_user=principal.user)
+    """List recent CMS revision snapshots."""
+    return await _cms_service.list_revisions(db_session, admin_user=principal.user, slug=slug)
 
 
 @router.post(

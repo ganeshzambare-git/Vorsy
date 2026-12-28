@@ -84,12 +84,12 @@ class CmsService:
     """Manages homepage announcement drafts, publishing, and revisions."""
 
     async def get_public_homepage_config(
-        self, session: AsyncSession, *, settings: Settings
+        self, session: AsyncSession, *, settings: Settings, slug: str = "default"
     ) -> HomepageCmsPublicResponse:
         row = (
             await session.execute(
                 select(HomepageCmsContent).where(
-                    HomepageCmsContent.slug == "default",
+                    HomepageCmsContent.slug == slug,
                     HomepageCmsContent.status == "published",
                 )
             )
@@ -128,17 +128,17 @@ class CmsService:
         )
 
     async def _get_or_init_default(
-        self, session: AsyncSession, *, admin_user: User
+        self, session: AsyncSession, *, admin_user: User, slug: str = "default"
     ) -> HomepageCmsContent:
         row = (
             await session.execute(
-                select(HomepageCmsContent).where(HomepageCmsContent.slug == "default")
+                select(HomepageCmsContent).where(HomepageCmsContent.slug == slug)
             )
         ).scalar_one_or_none()
         if row is not None:
             return row
         row = HomepageCmsContent(
-            slug="default",
+            slug=slug,
             status="draft",
             version=1,
             updated_by=admin_user.id,
@@ -180,10 +180,15 @@ class CmsService:
         )
 
     async def get_admin_homepage(
-        self, session: AsyncSession, *, admin_user: User, settings: Settings
+        self,
+        session: AsyncSession,
+        *,
+        admin_user: User,
+        settings: Settings,
+        slug: str = "default",
     ) -> HomepageCmsAdminResponse:
         await set_actor_rls(session, user_id=admin_user.id, role="admin")
-        row = await self._get_or_init_default(session, admin_user=admin_user)
+        row = await self._get_or_init_default(session, admin_user=admin_user, slug=slug)
         await session.refresh(row)
         out = self._to_admin_out(row, settings=settings)
         await session.commit()
@@ -196,11 +201,12 @@ class CmsService:
         admin_user: User,
         payload: HomepageCmsUpdateRequest,
         settings: Settings,
+        slug: str = "default",
         request_id: str | None = None,
         ip_address: str = "127.0.0.1",
     ) -> HomepageCmsAdminResponse:
         await set_actor_rls(session, user_id=admin_user.id, role="admin")
-        row = await self._get_or_init_default(session, admin_user=admin_user)
+        row = await self._get_or_init_default(session, admin_user=admin_user, slug=slug)
         row.hero_headline = _clean(payload.hero_headline)
         row.hero_subheadline = _clean(payload.hero_subheadline)
         row.hero_primary_cta_label = _clean(payload.hero_primary_cta_label)
@@ -251,11 +257,12 @@ class CmsService:
         *,
         admin_user: User,
         settings: Settings,
+        slug: str = "default",
         request_id: str | None = None,
         ip_address: str = "127.0.0.1",
     ) -> HomepageCmsAdminResponse:
         await set_actor_rls(session, user_id=admin_user.id, role="admin")
-        row = await self._get_or_init_default(session, admin_user=admin_user)
+        row = await self._get_or_init_default(session, admin_user=admin_user, slug=slug)
         row.status = "published"
         row.published_by = admin_user.id
         row.published_at = datetime.now(UTC)
@@ -286,13 +293,21 @@ class CmsService:
         return out
 
     async def list_revisions(
-        self, session: AsyncSession, *, admin_user: User
+        self, session: AsyncSession, *, admin_user: User, slug: str = "default"
     ) -> list[HomepageCmsRevisionResponse]:
         await set_actor_rls(session, user_id=admin_user.id, role="admin")
+        row = (
+            await session.execute(
+                select(HomepageCmsContent).where(HomepageCmsContent.slug == slug)
+            )
+        ).scalar_one_or_none()
+        if row is None:
+            return []
         rows = (
             (
                 await session.execute(
                     select(HomepageCmsRevision)
+                    .where(HomepageCmsRevision.cms_id == row.id)
                     .order_by(HomepageCmsRevision.version.desc())
                     .limit(25)
                 )
@@ -330,7 +345,13 @@ class CmsService:
         ).scalar_one_or_none()
         if rev is None:
             raise NotFoundError("CMS revision not found.", code="CMS_REVISION_NOT_FOUND")
-        row = await self._get_or_init_default(session, admin_user=admin_user)
+        row = (
+            await session.execute(
+                select(HomepageCmsContent).where(HomepageCmsContent.id == rev.cms_id)
+            )
+        ).scalar_one_or_none()
+        if row is None:
+            row = await self._get_or_init_default(session, admin_user=admin_user)
         snap = rev.snapshot
         for key in (
             "hero_headline",

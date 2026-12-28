@@ -78,13 +78,22 @@ export const DEFAULT_HOMEPAGE_CMS: HomepageCmsConfig = {
   published_at: null,
 };
 
+export type CmsDocumentSlug =
+  | "default"
+  | "privacy-policy"
+  | "terms-and-conditions"
+  | "working-guidelines"
+  | "about-team";
+
 export const cmsApi = {
-  getPublicHomepageConfig(): Promise<HomepageCmsConfig> {
-    return apiRequest<HomepageCmsConfig>("/public/homepage-config");
+  getPublicHomepageConfig(slug: CmsDocumentSlug = "default"): Promise<HomepageCmsConfig> {
+    return apiRequest<HomepageCmsConfig>(`/public/homepage-config?slug=${encodeURIComponent(slug)}`);
   },
 
-  getAdminHomepageCms(): Promise<HomepageCmsAdminConfig> {
-    return apiRequest<HomepageCmsAdminConfig>("/admin/cms/homepage");
+  getAdminHomepageCms(slug: CmsDocumentSlug = "default"): Promise<HomepageCmsAdminConfig> {
+    return apiRequest<HomepageCmsAdminConfig>(
+      `/admin/cms/homepage?slug=${encodeURIComponent(slug)}`,
+    );
   },
 
   saveDraft(payload: {
@@ -102,21 +111,29 @@ export const cmsApi = {
     offers_banner_description: string;
     offers_badge_text: string;
     extra_sections: Record<string, unknown>;
-  }): Promise<HomepageCmsAdminConfig> {
-    return apiRequest<HomepageCmsAdminConfig>("/admin/cms/homepage", {
-      method: "PUT",
-      body: payload,
-    });
+  }, slug: CmsDocumentSlug = "default"): Promise<HomepageCmsAdminConfig> {
+    return apiRequest<HomepageCmsAdminConfig>(
+      `/admin/cms/homepage?slug=${encodeURIComponent(slug)}`,
+      {
+        method: "PUT",
+        body: payload,
+      },
+    );
   },
 
-  publish(): Promise<HomepageCmsAdminConfig> {
-    return apiRequest<HomepageCmsAdminConfig>("/admin/cms/homepage/publish", {
-      method: "POST",
-    });
+  publish(slug: CmsDocumentSlug = "default"): Promise<HomepageCmsAdminConfig> {
+    return apiRequest<HomepageCmsAdminConfig>(
+      `/admin/cms/homepage/publish?slug=${encodeURIComponent(slug)}`,
+      {
+        method: "POST",
+      },
+    );
   },
 
-  listRevisions(): Promise<HomepageCmsRevision[]> {
-    return apiRequest<HomepageCmsRevision[]>("/admin/cms/homepage/revisions");
+  listRevisions(slug: CmsDocumentSlug = "default"): Promise<HomepageCmsRevision[]> {
+    return apiRequest<HomepageCmsRevision[]>(
+      `/admin/cms/homepage/revisions?slug=${encodeURIComponent(slug)}`,
+    );
   },
 
   rollback(revisionId: string): Promise<HomepageCmsAdminConfig> {

@@ -11,6 +11,8 @@ export const ROLE_NAV_ITEMS: Record<UserRole, NavItem[]> = {
   public: [
     { label: "Home", href: APP_ROUTES.home, icon: "layout-dashboard" },
     { label: "Services", href: APP_ROUTES.servicesHub, icon: "sparkles" },
+    { label: "Commission", href: APP_ROUTES.commissionStructure, icon: "wallet" },
+    { label: "About", href: APP_ROUTES.about, icon: "users" },
     { label: "How It Works", href: APP_ROUTES.howItWorks, icon: "file-text" },
     { label: "Freelancers", href: APP_ROUTES.becomeFreelancer, icon: "users" },
     { label: "Referrals", href: APP_ROUTES.referralProgram, icon: "sparkles" },

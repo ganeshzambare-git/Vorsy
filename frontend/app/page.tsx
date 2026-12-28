@@ -4,6 +4,7 @@ import { FeaturedProductsSection } from "@/components/products/featured-products
 import {
   CategoryTilesSection,
   ClientAndFreelancerBenefitsSection,
+  CommissionStructureSection,
   CredibilityStatsSection,
   CtaSection,
   FaqSection,
@@ -11,6 +12,7 @@ import {
   FeaturedProjectsSection,
   HeroSection,
   HowItWorksSection,
+  PlatformArchitectureSection,
   SearchSection,
   ServiceDiscoverySection,
   TestimonialsSection,
@@ -34,6 +36,10 @@ export default function HomePage() {
         <CategoryTilesSection />
         {/* 6. Three dedicated service sections & deliverables */}
         <ThreeServiceVerticalsSection />
+        {/* 6b. 5% Commission Structure across all 3 categories */}
+        <CommissionStructureSection />
+        {/* 6c. Platform Architecture Highlights */}
+        <PlatformArchitectureSection />
         {/* 7. How VORKSY works */}
         <HowItWorksSection />
         {/* 8. Featured projects */}

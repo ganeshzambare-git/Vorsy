@@ -15,12 +15,22 @@ import { useToast } from "@/hooks/use-toast";
 import { ApiClientError } from "@/lib/apiclient";
 import {
   cmsApi,
+  type CmsDocumentSlug,
   type HomepageCmsAdminConfig,
   type HomepageCmsRevision,
 } from "@/lib/api/cms";
 
+const CMS_DOCUMENT_OPTIONS: { slug: CmsDocumentSlug; label: string }[] = [
+  { slug: "default", label: "Homepage Announcements" },
+  { slug: "privacy-policy", label: "Privacy Policy" },
+  { slug: "terms-and-conditions", label: "Terms & Conditions" },
+  { slug: "working-guidelines", label: "Working Guidelines" },
+  { slug: "about-team", label: "About & Leadership Team" },
+];
+
 export function AdminCmsView() {
   const { toast } = useToast();
+  const [activeSlug, setActiveSlug] = React.useState<CmsDocumentSlug>("default");
   const [data, setData] = React.useState<HomepageCmsAdminConfig | null>(null);
   const [revisions, setRevisions] = React.useState<HomepageCmsRevision[]>([]);
   const [loading, setLoading] = React.useState(true);
@@ -50,8 +60,8 @@ export function AdminCmsView() {
     async function load() {
       try {
         const [cfg, revs] = await Promise.all([
-          cmsApi.getAdminHomepageCms(),
-          cmsApi.listRevisions(),
+          cmsApi.getAdminHomepageCms(activeSlug),
+          cmsApi.listRevisions(activeSlug),
         ]);
         if (!active) return;
         setData(cfg);
@@ -90,7 +100,7 @@ export function AdminCmsView() {
     return () => {
       active = false;
     };
-  }, [reloadTick]);
+  }, [reloadTick, activeSlug]);
 
   const handleSaveDraft = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -114,7 +124,7 @@ export function AdminCmsView() {
           ...(data?.extra_sections ?? {}),
           referral_reward_disclosure: referralDisclosure,
         },
-      });
+      }, activeSlug);
       setData(updated);
       setReloadTick((t) => t + 1);
       toast({
@@ -136,7 +146,7 @@ export function AdminCmsView() {
   const handlePublish = async () => {
     setPublishing(true);
     try {
-      const pub = await cmsApi.publish();
+      const pub = await cmsApi.publish(activeSlug);
       setData(pub);
       setReloadTick((t) => t + 1);
       toast({
@@ -178,7 +188,19 @@ export function AdminCmsView() {
             controls and revision history.
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            aria-label="Select CMS Document"
+            value={activeSlug}
+            onChange={(e) => setActiveSlug(e.target.value as CmsDocumentSlug)}
+            className="h-9 rounded-md border border-input bg-white px-2.5 text-xs font-semibold text-brand-primary"
+          >
+            {CMS_DOCUMENT_OPTIONS.map((opt) => (
+              <option key={opt.slug} value={opt.slug}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
           {data ? <StatusBadge status={data.status} /> : null}
           {data ? (
             <Badge variant="info">

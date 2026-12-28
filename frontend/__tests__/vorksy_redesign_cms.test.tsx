@@ -1,9 +1,19 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+import AboutPage from "@/app/(public)/about/page";
+import CommissionStructurePage from "@/app/(public)/commission-structure/page";
+import PrivacyPolicyPage from "@/app/(public)/privacy-policy/page";
 import ReferralProgramPage from "@/app/(public)/referral-program/page";
+import TermsAndConditionsPage from "@/app/(public)/terms-and-conditions/page";
+import WorkingGuidelinesPage from "@/app/(public)/working-guidelines/page";
 import { AdminCmsView } from "@/components/admin/admin-cms-view";
-import { HeroSection, TestimonialsSection } from "@/components/landing/landing-sections";
+import {
+  CommissionStructureSection,
+  HeroSection,
+  PlatformArchitectureSection,
+  TestimonialsSection,
+} from "@/components/landing/landing-sections";
 import { ItShowcaseSections } from "@/components/services/it-solutions/it-showcase-sections";
 import { DEFAULT_HOMEPAGE_CMS } from "@/lib/api/cms";
 
@@ -63,21 +73,21 @@ describe("VORKSY UI/UX Redesign, 5% Fee Parity, Referral Program & Admin CMS", (
       const url = typeof input === "string" ? input : input.toString();
       const method = (init?.method ?? "GET").toUpperCase();
       const jsonHeaders = { "Content-Type": "application/json" };
-      if (url.endsWith("/admin/cms/homepage") && method === "GET") {
-        return new Response(JSON.stringify(adminPayload), { status: 200, headers: jsonHeaders });
-      }
-      if (url.endsWith("/admin/cms/homepage/revisions") && method === "GET") {
+      if (url.includes("/admin/cms/homepage/revisions") && method === "GET") {
         return new Response(JSON.stringify(revPayload), { status: 200, headers: jsonHeaders });
       }
-      if (url.endsWith("/admin/cms/homepage") && method === "PUT") {
+      if (url.includes("/admin/cms/homepage/publish") && method === "POST") {
         return new Response(
-          JSON.stringify({ ...adminPayload, version: 2, hero_headline: "UPDATED HEADLINE" }),
+          JSON.stringify({ ...adminPayload, version: 2, status: "published" }),
           { status: 200, headers: jsonHeaders },
         );
       }
-      if (url.endsWith("/admin/cms/homepage/publish") && method === "POST") {
+      if (url.includes("/admin/cms/homepage") && method === "GET") {
+        return new Response(JSON.stringify(adminPayload), { status: 200, headers: jsonHeaders });
+      }
+      if (url.includes("/admin/cms/homepage") && method === "PUT") {
         return new Response(
-          JSON.stringify({ ...adminPayload, version: 2, status: "published" }),
+          JSON.stringify({ ...adminPayload, version: 2, hero_headline: "UPDATED HEADLINE" }),
           { status: 200, headers: jsonHeaders },
         );
       }
@@ -92,7 +102,7 @@ describe("VORKSY UI/UX Redesign, 5% Fee Parity, Referral Program & Admin CMS", (
     fireEvent.click(screen.getByRole("button", { name: /Save Draft/i }));
     await waitFor(() => {
       expect(fetchSpy).toHaveBeenCalledWith(
-        expect.stringMatching(/\/admin\/cms\/homepage$/),
+        expect.stringMatching(/\/admin\/cms\/homepage\?slug=default$/),
         expect.objectContaining({ method: "PUT" }),
       );
     });
@@ -100,7 +110,7 @@ describe("VORKSY UI/UX Redesign, 5% Fee Parity, Referral Program & Admin CMS", (
     fireEvent.click(screen.getByRole("button", { name: /Publish to Homepage/i }));
     await waitFor(() => {
       expect(fetchSpy).toHaveBeenCalledWith(
-        expect.stringMatching(/\/admin\/cms\/homepage\/publish$/),
+        expect.stringMatching(/\/admin\/cms\/homepage\/publish\?slug=default$/),
         expect.objectContaining({ method: "POST" }),
       );
     });
@@ -155,5 +165,45 @@ describe("VORKSY UI/UX Redesign, 5% Fee Parity, Referral Program & Admin CMS", (
     });
 
     fetchSpy.mockRestore();
+  });
+
+  it("renders Privacy Policy, Terms, Working Guidelines, Commission Structure, Architecture & 5-member About Team", () => {
+    const { unmount: u1 } = render(<PrivacyPolicyPage />);
+    expect(screen.getByText(/YOUR DATA\. YOUR TRUST\./i)).toBeInTheDocument();
+    expect(screen.getByText(/3\.3 Public Data vs Private Data/i)).toBeInTheDocument();
+    u1();
+
+    const { unmount: u2 } = render(<TermsAndConditionsPage />);
+    expect(screen.getByText(/MARKETPLACE TERMS/i)).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Platform Commission/i })).toBeInTheDocument();
+    u2();
+
+    const { unmount: u3 } = render(<WorkingGuidelinesPage />);
+    expect(screen.getByText(/HOW WE WORK\./i)).toBeInTheDocument();
+    expect(screen.getByText(/5\.3 Electrical Project Guidelines/i)).toBeInTheDocument();
+    u3();
+
+    const { unmount: u4 } = render(<CommissionStructurePage />);
+    expect(screen.getByText(/A CLEAR 5% PLATFORM COMMISSION\./i)).toBeInTheDocument();
+    expect(screen.getAllByText(/₹500/).length).toBeGreaterThanOrEqual(3);
+    expect(screen.getByText(/REFERRAL REWARD AMOUNT — DISCLOSED SOON/i)).toBeInTheDocument();
+    u4();
+
+    const { unmount: u5 } = render(<AboutPage />);
+    expect(screen.getByText(/WE ARE VORKSY\./i)).toBeInTheDocument();
+    expect(screen.getByText("Ganesh Zambare")).toBeInTheDocument();
+    expect(screen.getByText(/\[CFO NAME — TO BE PROVIDED\]/i)).toBeInTheDocument();
+    u5();
+
+    render(
+      <div>
+        <CommissionStructureSection />
+        <PlatformArchitectureSection />
+      </div>,
+    );
+    expect(screen.getByText(/A CLEAR 5% PLATFORM COMMISSION\./i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/BUILT ON A STRUCTURED PROJECT AND FREELANCER ECOSYSTEM\./i),
+    ).toBeInTheDocument();
   });
 });

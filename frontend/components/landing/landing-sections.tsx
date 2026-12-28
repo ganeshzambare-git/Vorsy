@@ -12,6 +12,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Code2,
+  Cpu,
   Lock,
   Star,
   UserCheck,
@@ -571,6 +572,180 @@ export function ThreeServiceVerticalsSection() {
             </Card>
           );
         })}
+      </div>
+    </section>
+  );
+}
+
+const HOMEPAGE_COMMISSION_CARDS = [
+  {
+    label: "Electrical Projects",
+    category: "Electrical Services",
+    desc: "Applies to eligible approved residential, commercial, and industrial electrical projects.",
+    bg: "bg-white",
+    icon: Zap,
+  },
+  {
+    label: "Media Production Projects",
+    category: "Photography & Media Production",
+    desc: "Applies to eligible photography, videography, video editing, and advertising projects.",
+    bg: "bg-vorksy-yellow",
+    icon: Camera,
+  },
+  {
+    label: "IT & AI Projects",
+    category: "IT, Software & AI Solutions",
+    desc: "Applies to eligible websites, apps, CRM, ERP, enterprise software, AI, and automation projects.",
+    bg: "bg-vorksy-lime",
+    icon: Cpu,
+  },
+] as const;
+
+export function CommissionStructureSection() {
+  return (
+    <section
+      id="commission-structure"
+      aria-labelledby="commission-structure-heading"
+      className="border-y-2 border-black bg-white px-4 py-14 sm:px-6 lg:px-8"
+    >
+      <div className="mx-auto max-w-7xl space-y-8">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="max-w-3xl">
+            <Badge className="border-2 border-black bg-vorksy-yellow font-extrabold uppercase text-black">
+              Transparent Commission Policy
+            </Badge>
+            <h2
+              id="commission-structure-heading"
+              className="mt-2 font-heading text-2xl font-black uppercase text-black sm:text-3xl"
+            >
+              A CLEAR 5% PLATFORM COMMISSION. ACROSS ALL THREE SERVICE CATEGORIES.
+            </h2>
+            <p className="mt-1.5 text-sm text-neutral-700">
+              VORKSY applies a 5% platform commission to eligible projects across Electrical
+              Services, Media Production, and IT &amp; AI Solutions (for ₹10,000 eligible value,
+              5% = ₹500). Referral rewards are a separate upcoming program.
+            </p>
+          </div>
+          <Button asChild variant="secondary" size="sm">
+            <Link href={APP_ROUTES.commissionStructure}>View Full Breakdown →</Link>
+          </Button>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {HOMEPAGE_COMMISSION_CARDS.map((card) => {
+            const Icon = card.icon;
+            return (
+              <article
+                key={card.label}
+                className={`flex flex-col justify-between rounded-2xl border-2 border-black p-6 shadow-brutal ${card.bg}`}
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-black bg-black text-white">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="font-heading text-4xl font-black text-vorksy-orange">5%</span>
+                  </div>
+                  <p className="mt-3 font-mono text-[11px] font-bold uppercase text-black/75">
+                    {card.label}
+                  </p>
+                  <h3 className="mt-1 font-heading text-lg font-black uppercase text-black">
+                    {card.category}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-black/85">{card.desc}</p>
+                </div>
+                <p className="mt-4 border-t border-black/15 pt-3 font-mono text-xs font-bold text-black">
+                  Example: ₹10,000 → ₹500 commission
+                </p>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const ARCHITECTURE_HIGHLIGHTS = [
+  { n: "01", title: "Customer Registration", body: "Customers create verified accounts and submit scoped project briefs." },
+  { n: "02", title: "Three Service Categories", body: "Electrical Services, Media Production, and IT & AI Solutions." },
+  { n: "03", title: "Freelancer Specialization", body: "Workers register under their locked professional specialization." },
+  { n: "04", title: "Project Review & Approval", body: "Submissions follow authorized administrative moderation." },
+  { n: "05", title: "Project Assignment", body: "Eligible projects connect with matching freelancers via applications." },
+  { n: "06", title: "Project Execution", body: "Structured milestone delivery, scope tracking, and communication." },
+  { n: "07", title: "Payment & Commission", body: "Backend-calculated 5% commission and double-entry ledger records." },
+  { n: "08", title: "Reviews & Feedback", body: "Genuine reviews governed by platform moderation and privacy rules." },
+  { n: "09", title: "Security & Governance", body: "RS256 JWT, RBAC, PostgreSQL RLS, and quarantine file scanning." },
+] as const;
+
+const ARCHITECTURE_FLOW_STAGES = [
+  "Customer / Project Owner",
+  "VORKSY Project Registration",
+  "Service Category Selection",
+  "Admin Review & Approval",
+  "Freelancer Matching / Assignment",
+  "Project Execution",
+  "Payment & Commission Processing",
+  "Completion & Reviews",
+] as const;
+
+export function PlatformArchitectureSection() {
+  return (
+    <section
+      id="platform-architecture"
+      aria-labelledby="platform-architecture-heading"
+      className="mx-auto max-w-7xl space-y-8 px-4 py-14 sm:px-6 lg:px-8"
+    >
+      <div className="max-w-3xl">
+        <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black">
+          Platform Architecture Highlights
+        </Badge>
+        <h2
+          id="platform-architecture-heading"
+          className="mt-2 font-heading text-2xl font-black uppercase text-black sm:text-3xl"
+        >
+          BUILT ON A STRUCTURED PROJECT AND FREELANCER ECOSYSTEM.
+        </h2>
+        <p className="mt-1.5 text-sm text-neutral-700">
+          VORKSY connects customers, skilled professionals, and project opportunities through a
+          structured digital marketplace designed to support project registration, review,
+          assignment, execution, and completion.
+        </p>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {ARCHITECTURE_HIGHLIGHTS.map((item) => (
+          <div
+            key={item.n}
+            className="rounded-2xl border-2 border-black bg-white p-4 shadow-brutal"
+          >
+            <span className="font-mono text-xs font-black text-vorksy-orange">{item.n}</span>
+            <h3 className="mt-1 font-heading text-sm font-black uppercase text-black">
+              {item.title}
+            </h3>
+            <p className="mt-1 text-xs leading-relaxed text-neutral-700">{item.body}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* 8-Stage Process Flow Diagram */}
+      <div className="rounded-2xl border-2 border-black bg-black p-6 text-white shadow-brutal">
+        <p className="font-mono text-xs font-bold uppercase tracking-wider text-vorksy-lime">
+          End-to-End Marketplace Flow
+        </p>
+        <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {ARCHITECTURE_FLOW_STAGES.map((stage, idx) => (
+            <div
+              key={stage}
+              className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-neutral-900 px-3 py-2.5 text-xs font-bold"
+            >
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-vorksy-yellow font-mono text-[11px] font-black text-black">
+                {idx + 1}
+              </span>
+              <span>{stage}</span>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
