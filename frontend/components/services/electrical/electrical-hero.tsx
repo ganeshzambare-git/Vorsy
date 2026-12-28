@@ -9,26 +9,23 @@ export function ElectricalHero() {
   return (
     <section
       aria-labelledby="electrical-hero-heading"
-      className="overflow-hidden rounded-2xl bg-brand-primary p-6 text-white shadow-elevated sm:p-10"
+      className="overflow-hidden rounded-2xl border-2 border-black bg-black p-6 text-white shadow-brutal sm:p-10"
     >
       <div className="grid items-center gap-8 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-7">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge
-              variant="info"
-              className="border-brand-accent/40 bg-brand-secondary text-brand-accent"
-            >
+            <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black">
               <Zap className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
               Electrical Engineering &amp; Field Services
             </Badge>
-            <Badge variant="neutral" className="border-white/20 bg-white/10 text-white">
+            <Badge className="border-2 border-black bg-vorksy-yellow font-bold uppercase text-black">
               Admin Moderated Intake
             </Badge>
           </div>
 
           <h1
             id="electrical-hero-heading"
-            className="font-heading text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl"
+            className="font-heading text-3xl font-black uppercase tracking-tight sm:text-4xl lg:text-5xl"
           >
             Professional Electrical Solutions for Every Space
           </h1>
@@ -39,18 +36,13 @@ export function ElectricalHero() {
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
-            <Button asChild variant="accent" size="lg" className="rounded-full font-semibold">
+            <Button asChild variant="default" size="lg">
               <a href="#electrical-project-form">
                 <span>Submit Your Project</span>
                 <ArrowDown className="h-4 w-4" aria-hidden="true" />
               </a>
             </Button>
-            <Button
-              asChild
-              variant="outline"
-              size="lg"
-              className="rounded-full border-white/30 bg-transparent text-white hover:bg-brand-secondary hover:text-white"
-            >
+            <Button asChild variant="yellow" size="lg">
               <a href="#electrical-services">
                 <span>Explore Services</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

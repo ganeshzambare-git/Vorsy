@@ -80,8 +80,8 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
 
   return (
     <header className="sticky top-0 z-30 border-b-2 border-vorksy-lime/40 bg-black text-white">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:h-20 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6 lg:px-8">
+        <div className="flex shrink-0 items-center gap-3">
           {showSidebarToggle ? (
             <button
               type="button"
@@ -106,7 +106,10 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
           </Link>
         </div>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-4 xl:gap-5 lg:flex">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden min-w-0 flex-1 items-center justify-center gap-3 overflow-x-auto lg:flex xl:gap-4"
+        >
           {navItems.map((item) => {
             const active = isRouteActive(pathname, item.href);
             return (
@@ -115,7 +118,7 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "whitespace-nowrap text-xs font-semibold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vorksy-lime",
+                  "shrink-0 whitespace-nowrap rounded px-1.5 py-1 text-[11px] font-bold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vorksy-lime xl:text-xs",
                   active
                     ? "text-vorksy-lime underline decoration-2 underline-offset-8"
                     : "text-white/90 hover:text-vorksy-yellow",

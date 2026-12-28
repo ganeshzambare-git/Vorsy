@@ -19,7 +19,7 @@ export function DashboardShell({ role, children }: DashboardShellProps) {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-brand-surface">
+    <div className="flex min-h-screen flex-col bg-vorksy-cream text-black">
       <Header role={role} showSidebarToggle />
       <div className="flex flex-1">
         <Sidebar role={role} />

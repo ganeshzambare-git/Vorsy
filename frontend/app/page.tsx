@@ -20,7 +20,7 @@ import {
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-brand-surface">
+    <div className="flex min-h-screen flex-col bg-vorksy-cream text-black">
       {/* 1. Header and navigation */}
       <Header role="public" />
       <main className="flex-1">

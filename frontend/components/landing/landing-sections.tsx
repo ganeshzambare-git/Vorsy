@@ -357,7 +357,7 @@ export function CredibilityStatsSection() {
     <section
       id="credibility"
       aria-labelledby="credibility-heading"
-      className="bg-white py-14 sm:py-16"
+      className="bg-vorksy-cream py-14 sm:py-16"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="space-y-4 lg:col-span-4">
@@ -366,40 +366,40 @@ export function CredibilityStatsSection() {
             alt="Client and specialist reviewing project requirements together"
             width={520}
             height={360}
-            className="h-56 w-full rounded-2xl border border-outline-variant object-cover"
+            className="h-56 w-full rounded-2xl border-2 border-black object-cover shadow-brutal"
           />
-          <p className="text-sm leading-relaxed text-muted-foreground">
+          <p className="text-sm leading-relaxed text-neutral-700">
             From commercial electrical installations in Pune to brand ad shoots and enterprise IT
             platforms across India, VORKSY enforces admin moderation and financial accountability.
           </p>
         </div>
 
         <div className="lg:col-span-4">
-          <div className="flex flex-col gap-5 rounded-2xl border-2 border-brand-teal bg-brand-unlocked p-7 text-center">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-brand-teal">
-              Sample Platform Targets (Demo)
+          <div className="flex flex-col gap-5 rounded-2xl border-2 border-black bg-vorksy-yellow p-7 text-center shadow-brutal">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-black">
+              Platform Architecture Highlights
             </span>
             <div>
-              <p className="font-heading text-3xl font-extrabold text-brand-primary tabular-nums sm:text-4xl">
+              <p className="font-heading text-3xl font-black text-black tabular-nums sm:text-4xl">
                 3 Verticals
               </p>
-              <p className="text-xs text-muted-foreground">
-                Electrical · Media Production · IT Solutions
+              <p className="text-xs font-semibold text-black/80">
+                Electrical · Media Production · AI &amp; IT Solutions
               </p>
             </div>
-            <div className="border-t border-outline-variant pt-4">
-              <p className="font-heading text-3xl font-extrabold text-brand-primary tabular-nums sm:text-4xl">
-                100%
+            <div className="border-t-2 border-black/15 pt-4">
+              <p className="font-heading text-3xl font-black text-black tabular-nums sm:text-4xl">
+                5% FEE
               </p>
-              <p className="text-xs text-muted-foreground">
-                Double-Entry Escrow &amp; Audit Ledger
+              <p className="text-xs font-semibold text-black/80">
+                Transparent Platform Fee &amp; Double-Entry Ledger
               </p>
             </div>
-            <div className="border-t border-outline-variant pt-4">
-              <p className="font-heading text-3xl font-extrabold text-brand-teal tabular-nums sm:text-4xl">
+            <div className="border-t-2 border-black/15 pt-4">
+              <p className="font-heading text-3xl font-black text-vorksy-orange tabular-nums sm:text-4xl">
                 BR-004
               </p>
-              <p className="text-xs text-muted-foreground">Gated Client Contact Reveal</p>
+              <p className="text-xs font-semibold text-black/80">Gated Client Contact Reveal</p>
             </div>
           </div>
         </div>
@@ -407,7 +407,7 @@ export function CredibilityStatsSection() {
         <div className="space-y-4 lg:col-span-4">
           <h2
             id="credibility-heading"
-            className="font-heading text-2xl font-bold uppercase tracking-tight text-brand-primary sm:text-3xl"
+            className="font-heading text-2xl font-black uppercase tracking-tight text-black sm:text-3xl"
           >
             Built for trust, driven by verified skill
           </h2>
@@ -416,7 +416,7 @@ export function CredibilityStatsSection() {
             alt="Field specialist inspecting work with digital checklist"
             width={520}
             height={360}
-            className="h-56 w-full rounded-2xl border border-outline-variant object-cover"
+            className="h-56 w-full rounded-2xl border-2 border-black object-cover shadow-brutal"
           />
         </div>
       </div>
@@ -437,50 +437,53 @@ export function CategoryTilesSection({
     <section
       id="categories"
       aria-labelledby="categories-heading"
-      className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"
+      className="border-y-2 border-black bg-white px-4 py-14 sm:px-6 lg:px-8"
     >
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2
-            id="categories-heading"
-            className="font-heading text-2xl font-bold text-brand-primary sm:text-3xl"
-          >
-            Core Service Categories
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            {isLiveApi
-              ? "Live marketplace service verticals synchronized with VORKSY."
-              : "Three dedicated service verticals engineered for moderated delivery."}
-          </p>
+      <div className="mx-auto max-w-7xl">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <h2
+              id="categories-heading"
+              className="font-heading text-2xl font-black uppercase text-black sm:text-3xl"
+            >
+              Core Service Categories
+            </h2>
+            <p className="mt-1 text-sm text-neutral-700">
+              {isLiveApi
+                ? "Live marketplace service verticals synchronized with VORKSY."
+                : "Three dedicated service verticals engineered for moderated delivery."}
+            </p>
+          </div>
+          <Button asChild variant="secondary" size="sm">
+            <Link href={APP_ROUTES.servicesHub}>Compare All 3 Services →</Link>
+          </Button>
         </div>
-        <Button asChild variant="outline" size="sm" className="rounded-full">
-          <Link href={APP_ROUTES.servicesHub}>Compare All 3 Services →</Link>
-        </Button>
-      </div>
 
-      <div className="relative mt-6">
-        <Image
-          src="/images/services_banner.jpg"
-          alt="Electrical engineers, media creators, and IT software specialists on VORKSY"
-          width={1200}
-          height={420}
-          className="h-52 w-full rounded-2xl border border-outline-variant object-cover sm:h-72"
-        />
-        <div className="relative z-10 -mt-10 grid gap-4 px-2 sm:px-6 md:grid-cols-3">
-          {threeVerticals.map((cat) => {
-            const Icon = CATEGORY_ICONS[cat.slug] ?? Briefcase;
-            const targetHref = cat.href ?? `${APP_ROUTES.projects}?q=${encodeURIComponent(cat.name)}`;
-            return (
-              <CategoryCard
-                key={cat.slug}
-                href={targetHref}
-                icon={<Icon className="h-5 w-5" aria-hidden="true" />}
-                title={cat.name}
-                description={cat.description}
-                badgeLabel={cat.serviceMode}
-              />
-            );
-          })}
+        <div className="relative mt-6">
+          <Image
+            src="/images/services_banner.jpg"
+            alt="Electrical engineers, media creators, and IT software specialists on VORKSY"
+            width={1200}
+            height={420}
+            className="h-52 w-full rounded-2xl border-2 border-black object-cover shadow-brutal sm:h-72"
+          />
+          <div className="relative z-10 -mt-10 grid gap-4 px-2 sm:px-6 md:grid-cols-3">
+            {threeVerticals.map((cat) => {
+              const Icon = CATEGORY_ICONS[cat.slug] ?? Briefcase;
+              const targetHref =
+                cat.href ?? `${APP_ROUTES.projects}?q=${encodeURIComponent(cat.name)}`;
+              return (
+                <CategoryCard
+                  key={cat.slug}
+                  href={targetHref}
+                  icon={<Icon className="h-5 w-5" aria-hidden="true" />}
+                  title={cat.name}
+                  description={cat.description}
+                  badgeLabel={cat.serviceMode}
+                />
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
@@ -495,16 +498,16 @@ export function ThreeServiceVerticalsSection() {
     <section
       id="three-services"
       aria-labelledby="three-services-heading"
-      className="mx-auto max-w-7xl space-y-6 px-4 pb-14 sm:px-6 lg:px-8"
+      className="mx-auto max-w-7xl space-y-6 px-4 py-14 sm:px-6 lg:px-8"
     >
       <div>
         <h2
           id="three-services-heading"
-          className="font-heading text-2xl font-bold text-brand-primary sm:text-3xl"
+          className="font-heading text-2xl font-black uppercase text-black sm:text-3xl"
         >
           Three Dedicated Marketplace Verticals
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
+        <p className="mt-1 text-sm text-neutral-700">
           Explore service scopes, deliverables, and intake hubs tailored for each vertical.
         </p>
       </div>
@@ -513,23 +516,33 @@ export function ThreeServiceVerticalsSection() {
         {THREE_SERVICE_VERTICALS.map((vertical) => {
           const Icon = CATEGORY_ICONS[vertical.key] ?? Briefcase;
           return (
-            <Card key={vertical.key} className="flex flex-col justify-between">
+            <Card
+              key={vertical.key}
+              className="flex flex-col justify-between rounded-2xl border-2 border-black bg-white shadow-brutal"
+            >
               <CardHeader>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-unlocked text-brand-teal">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-black bg-vorksy-yellow text-black">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <Badge variant="neutral">{vertical.deliveryModeLabel}</Badge>
+                  <Badge className="border-2 border-black bg-vorksy-lime text-xs font-extrabold uppercase text-black">
+                    {vertical.deliveryModeLabel}
+                  </Badge>
                 </div>
-                <CardTitle className="pt-2">{vertical.title}</CardTitle>
-                <CardDescription>{vertical.summary}</CardDescription>
+                <CardTitle className="pt-2 font-heading font-black uppercase text-black">
+                  {vertical.title}
+                </CardTitle>
+                <CardDescription className="text-neutral-700">{vertical.summary}</CardDescription>
               </CardHeader>
 
               <CardContent className="space-y-4">
-                <ul className="space-y-1.5 text-xs text-brand-secondary">
+                <ul className="space-y-1.5 text-xs font-medium text-neutral-800">
                   {vertical.deliverables.slice(0, 5).map((item) => (
                     <li key={item} className="flex items-center gap-2">
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-brand-teal" aria-hidden="true" />
+                      <CheckCircle2
+                        className="h-3.5 w-3.5 shrink-0 text-vorksy-orange"
+                        aria-hidden="true"
+                      />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -540,7 +553,7 @@ export function ThreeServiceVerticalsSection() {
               </CardContent>
 
               <CardFooter>
-                <Button asChild variant="teal" size="sm" className="w-full rounded-full">
+                <Button asChild variant="default" size="sm" className="w-full">
                   <Link href={vertical.href}>
                     <span>Explore {vertical.shortLabel}</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -560,68 +573,73 @@ export function HowItWorksSection() {
     <section
       id="workflow"
       aria-labelledby="workflow-heading"
-      className="border-y border-outline-variant bg-white px-4 py-14 sm:px-6 lg:px-8"
+      className="bg-black text-white"
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
+          <Badge className="border-2 border-black bg-vorksy-lime text-xs font-extrabold uppercase text-black">
+            Step-by-Step Workflow
+          </Badge>
           <h2
             id="workflow-heading"
-            className="font-heading text-2xl font-bold text-brand-primary sm:text-3xl"
+            className="mt-3 font-heading text-2xl font-black uppercase text-white sm:text-3xl"
           >
             How VORKSY Works
           </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
+          <p className="mt-1 text-sm text-white/80">
             Distinct, transparent milestone journeys for hiring teams and independent specialists.
           </p>
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          <div className="flex flex-col gap-4 rounded-2xl border border-outline-variant bg-brand-surface p-6 sm:p-7">
+          <div className="flex flex-col gap-4 rounded-2xl border-2 border-black bg-vorksy-yellow p-6 text-black shadow-brutal sm:p-7">
             <div className="flex items-center justify-between">
-              <h3 className="font-heading text-xl font-bold text-brand-primary">Client Journey</h3>
-              <Badge variant="neutral">Hire Talent</Badge>
+              <h3 className="font-heading text-xl font-black uppercase">Client Journey</h3>
+              <Badge className="border-2 border-black bg-black text-xs font-bold uppercase text-vorksy-yellow">
+                Hire Talent
+              </Badge>
             </div>
             <div className="space-y-3">
               {CLIENT_JOURNEY_STEPS.map((item) => (
                 <article
                   key={item.step}
-                  className="flex items-start gap-3.5 rounded-xl border border-outline-variant bg-white p-4"
+                  className="flex items-start gap-3.5 rounded-xl border-2 border-black bg-white p-4"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-primary font-mono text-xs font-bold text-white">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 border-black bg-vorksy-orange font-mono text-xs font-black text-white">
                     {item.step}
                   </span>
                   <div>
-                    <h4 className="font-heading text-sm font-semibold text-brand-primary">
+                    <h4 className="font-heading text-sm font-extrabold uppercase text-black">
                       {item.title}
                     </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.body}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-neutral-700">{item.body}</p>
                   </div>
                 </article>
               ))}
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 rounded-2xl border border-brand-teal bg-brand-unlocked p-6 sm:p-7">
+          <div className="flex flex-col gap-4 rounded-2xl border-2 border-black bg-vorksy-lime p-6 text-black shadow-brutal sm:p-7">
             <div className="flex items-center justify-between">
-              <h3 className="font-heading text-xl font-bold text-brand-primary">
-                Freelancer Journey
-              </h3>
-              <Badge variant="unlocked">Find Work</Badge>
+              <h3 className="font-heading text-xl font-black uppercase">Freelancer Journey</h3>
+              <Badge className="border-2 border-black bg-black text-xs font-bold uppercase text-vorksy-lime">
+                Find Work
+              </Badge>
             </div>
             <div className="space-y-3">
               {FREELANCER_JOURNEY_STEPS.map((item) => (
                 <article
                   key={item.step}
-                  className="flex items-start gap-3.5 rounded-xl border border-outline-variant bg-white p-4"
+                  className="flex items-start gap-3.5 rounded-xl border-2 border-black bg-white p-4"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-teal font-mono text-xs font-bold text-white">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 border-black bg-black font-mono text-xs font-black text-vorksy-lime">
                     {item.step}
                   </span>
                   <div>
-                    <h4 className="font-heading text-sm font-semibold text-brand-primary">
+                    <h4 className="font-heading text-sm font-extrabold uppercase text-black">
                       {item.title}
                     </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.body}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-neutral-700">{item.body}</p>
                   </div>
                 </article>
               ))}
@@ -629,6 +647,7 @@ export function HowItWorksSection() {
           </div>
         </div>
       </div>
+      <TornEdgeDivider fillColor="#F7F4ED" />
     </section>
   );
 }
@@ -697,33 +716,33 @@ export function ServiceDiscoverySection() {
     <section
       id="discovery"
       aria-labelledby="discovery-heading"
-      className="border-y border-outline-variant bg-white px-4 py-14 sm:px-6 lg:px-8"
+      className="border-y-2 border-black bg-white px-4 py-14 sm:px-6 lg:px-8"
     >
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2 lg:items-center">
         <div>
-          <h2 id="discovery-heading" className="font-heading text-2xl font-bold text-brand-primary">
-            Built for On-Site Electrical, Creative Production &amp; Remote IT Delivery
+          <h2 id="discovery-heading" className="font-heading text-2xl font-black uppercase text-black">
+            Built for On-Site Electrical, Creative Production &amp; Remote AI / IT Delivery
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          <p className="mt-2 text-sm leading-relaxed text-neutral-700">
             Search by keyword, city, or 6-digit Indian PIN code (`^[1-9][0-9]{5}$`) to find local
-            electrical/shoot crews or remote video editors and enterprise IT teams.
+            electrical/shoot crews or remote video editors, AI engineers, and enterprise IT teams.
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-outline-variant bg-brand-surface/70 p-5">
-            <p className="font-heading text-sm font-semibold text-brand-primary">
+          <div className="rounded-2xl border-2 border-black bg-vorksy-yellow p-5 shadow-brutal">
+            <p className="font-heading text-sm font-black uppercase text-black">
               On-Site Electrical &amp; Shoots
             </p>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="mt-1 text-xs text-black/80">
               Electrical panels, earthing, commercial ads, and event photography with city &amp; PIN scoping.
             </p>
           </div>
-          <div className="rounded-2xl border border-brand-teal/40 bg-brand-unlocked p-5">
-            <p className="font-heading text-sm font-semibold text-brand-primary">
-              Remote Media &amp; Enterprise IT
+          <div className="rounded-2xl border-2 border-black bg-vorksy-lime p-5 shadow-brutal">
+            <p className="font-heading text-sm font-black uppercase text-black">
+              Remote Media, AI &amp; Enterprise IT
             </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Remote editing, motion graphics, websites, CRM/ERP systems, cloud deployment &amp; UI/UX.
+            <p className="mt-1 text-xs text-black/80">
+              Remote editing, motion graphics, AI agents, websites, CRM/ERP systems &amp; cloud deployment.
             </p>
           </div>
         </div>
@@ -739,25 +758,25 @@ export function ClientAndFreelancerBenefitsSection() {
         <article
           id="client-benefits"
           aria-labelledby="client-benefits-heading"
-          className="rounded-2xl border border-outline-variant bg-white p-6 shadow-sm"
+          className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal"
         >
-          <div className="mb-3 inline-flex rounded-full bg-brand-surface p-2.5 text-brand-teal">
+          <div className="mb-3 inline-flex rounded-xl border-2 border-black bg-vorksy-orange p-2.5 text-white">
             <UserCheck className="h-5 w-5" aria-hidden="true" />
           </div>
-          <h2 id="client-benefits-heading" className="font-heading text-xl font-bold text-brand-primary">
+          <h2 id="client-benefits-heading" className="font-heading text-xl font-black uppercase text-black">
             For Clients
           </h2>
-          <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+          <ul className="mt-4 space-y-2.5 text-sm text-neutral-700">
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" aria-hidden="true" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-vorksy-orange" aria-hidden="true" />
               <span>Every project moderated for scope clarity before publication.</span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" aria-hidden="true" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-vorksy-orange" aria-hidden="true" />
               <span>Escrow milestone funding released only on deliverable sign-off.</span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" aria-hidden="true" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-vorksy-orange" aria-hidden="true" />
               <span>Immutable audit trail across proposals, contracts, and payments.</span>
             </li>
           </ul>
@@ -766,28 +785,28 @@ export function ClientAndFreelancerBenefitsSection() {
         <article
           id="freelancer-benefits"
           aria-labelledby="freelancer-benefits-heading"
-          className="rounded-2xl border border-outline-variant bg-white p-6 shadow-sm"
+          className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal"
         >
-          <div className="mb-3 inline-flex rounded-full bg-brand-unlocked p-2.5 text-brand-teal">
+          <div className="mb-3 inline-flex rounded-xl border-2 border-black bg-vorksy-lime p-2.5 text-black">
             <Wallet className="h-5 w-5" aria-hidden="true" />
           </div>
           <h2
             id="freelancer-benefits-heading"
-            className="font-heading text-xl font-bold text-brand-primary"
+            className="font-heading text-xl font-black uppercase text-black"
           >
             For Freelancers
           </h2>
-          <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
+          <ul className="mt-4 space-y-2.5 text-sm text-neutral-700">
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" aria-hidden="true" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" />
               <span>Verified funded milestones before work begins.</span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" aria-hidden="true" />
-              <span>Transparent platform-managed payouts and tax ledger records.</span>
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" />
+              <span>Transparent 5% platform fee policy and tax ledger records.</span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-teal" aria-hidden="true" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" />
               <span>Controlled privacy keeping phone/address safe from scraping.</span>
             </li>
           </ul>
@@ -802,17 +821,17 @@ export function TestimonialsSection() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="border-t border-outline-variant bg-brand-surface py-14 sm:py-16"
+      className="border-t-2 border-black bg-white py-14 sm:py-16"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h2
             id="testimonials-heading"
-            className="font-heading text-2xl font-bold uppercase tracking-tight text-brand-primary sm:text-3xl"
+            className="font-heading text-2xl font-black uppercase tracking-tight text-black sm:text-3xl"
           >
             What Our Community Says
           </h2>
-          <p className="mt-1 text-xs text-muted-foreground">
+          <p className="mt-1 text-xs text-neutral-600">
             Sample demo testimonials illustrating client and freelancer marketplace journeys.
           </p>
         </div>
@@ -848,19 +867,21 @@ export function TrustAndSafetySection() {
     <section
       id="trust-safety"
       aria-labelledby="trust-safety-heading"
-      className="bg-brand-secondary px-4 py-14 text-white sm:px-6 lg:px-8"
+      className="bg-black text-white"
     >
-      <div className="mx-auto max-w-7xl">
-        <div className="flex items-center gap-2 text-brand-accent">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-2 text-vorksy-lime">
           <Lock className="h-5 w-5" aria-hidden="true" />
-          <span className="font-mono text-xs uppercase tracking-wider">Security Architecture</span>
+          <span className="font-mono text-xs font-bold uppercase tracking-wider">
+            Security Architecture
+          </span>
         </div>
-        <h2 id="trust-safety-heading" className="mt-2 font-heading text-2xl font-bold">
+        <h2 id="trust-safety-heading" className="mt-2 font-heading text-2xl font-black uppercase">
           Trust, Safety &amp; Privacy by Design
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border border-white/15 bg-brand-primary/65 p-5">
-            <h3 className="font-heading text-sm font-semibold text-brand-accent">
+          <div className="rounded-2xl border-2 border-vorksy-lime/60 bg-neutral-950 p-5">
+            <h3 className="font-heading text-sm font-bold uppercase text-vorksy-lime">
               Hardened Authentication
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-white/80">
@@ -868,8 +889,8 @@ export function TrustAndSafetySection() {
               and atomic refresh-token replay protection.
             </p>
           </div>
-          <div className="rounded-2xl border border-white/15 bg-brand-primary/65 p-5">
-            <h3 className="font-heading text-sm font-semibold text-brand-accent">
+          <div className="rounded-2xl border-2 border-vorksy-yellow/60 bg-neutral-950 p-5">
+            <h3 className="font-heading text-sm font-bold uppercase text-vorksy-yellow">
               Database Row-Level Security
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-white/80">
@@ -877,8 +898,8 @@ export function TrustAndSafetySection() {
               financial and audit ledgers.
             </p>
           </div>
-          <div className="rounded-2xl border border-white/15 bg-brand-primary/65 p-5">
-            <h3 className="font-heading text-sm font-semibold text-brand-accent">
+          <div className="rounded-2xl border-2 border-vorksy-orange/70 bg-neutral-950 p-5">
+            <h3 className="font-heading text-sm font-bold uppercase text-vorksy-orange">
               5-Role Admin MFA Governance
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-white/80">
@@ -888,6 +909,7 @@ export function TrustAndSafetySection() {
           </div>
         </div>
       </div>
+      <TornEdgeDivider fillColor="#F7F4ED" />
     </section>
   );
 }
@@ -897,14 +919,14 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="bg-white px-4 py-14 sm:px-6 lg:px-8"
+      className="bg-vorksy-cream px-4 py-14 sm:px-6 lg:px-8"
     >
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <h2 id="faq-heading" className="font-heading text-2xl font-bold text-brand-primary sm:text-3xl">
+          <h2 id="faq-heading" className="font-heading text-2xl font-black uppercase text-black sm:text-3xl">
             Frequently Asked Questions
           </h2>
-          <p className="mt-2 text-sm text-muted-foreground">
+          <p className="mt-2 text-sm text-neutral-700">
             Clear answers on VORKSY&apos;s three service verticals, BR-004 contact privacy,
             milestone escrow, and role-based governance.
           </p>
@@ -922,9 +944,9 @@ export function CtaSection() {
     <section
       id="cta"
       aria-labelledby="cta-heading"
-      className="bg-white px-4 pb-16 pt-4 sm:px-6 lg:px-8"
+      className="bg-vorksy-cream px-4 pb-16 pt-4 sm:px-6 lg:px-8"
     >
-      <div className="mx-auto grid max-w-7xl items-center overflow-hidden rounded-2xl bg-brand-teal text-white lg:grid-cols-12">
+      <div className="mx-auto grid max-w-7xl items-center overflow-hidden rounded-2xl border-2 border-black bg-vorksy-orange text-white shadow-brutal lg:grid-cols-12">
         <div className="h-60 lg:col-span-5 lg:h-full">
           <Image
             src="/images/cta_talent.jpg"
@@ -935,21 +957,21 @@ export function CtaSection() {
           />
         </div>
         <div className="flex flex-col gap-5 p-8 lg:col-span-7 lg:p-12">
-          <h2 id="cta-heading" className="font-heading text-2xl font-extrabold sm:text-3xl">
+          <h2 id="cta-heading" className="font-heading text-2xl font-black uppercase sm:text-3xl">
             Ready to start on VORKSY?
           </h2>
-          <p className="max-w-xl text-sm text-white/90 sm:text-base">
+          <p className="max-w-xl text-sm text-white/95 sm:text-base">
             Register as a Client or Freelancer with 6-digit OTP verification in under two minutes,
-            or explore Electrical, Media Production, and IT projects across India.
+            or explore Electrical, Media Production, and AI &amp; IT projects across India.
           </p>
           <div className="flex flex-wrap gap-3">
-            <Button asChild variant="default" size="lg" className="rounded-full px-6">
+            <Button asChild variant="secondary" size="lg">
               <Link href={APP_ROUTES.register}>
                 <span>Create Free Account</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
-            <Button asChild variant="accent" size="lg" className="rounded-full px-6 font-semibold">
+            <Button asChild variant="yellow" size="lg">
               <Link href={APP_ROUTES.projects}>Browse Open Projects</Link>
             </Button>
           </div>

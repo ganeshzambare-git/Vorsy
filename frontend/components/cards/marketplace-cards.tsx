@@ -47,19 +47,23 @@ export function CategoryCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col justify-between gap-3 rounded-2xl border border-outline-variant bg-white p-5 shadow-sm transition-colors hover:border-brand-teal hover:bg-brand-unlocked/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+      className="group flex flex-col justify-between gap-3 rounded-2xl border-2 border-black bg-white p-5 shadow-brutal transition-all hover:-translate-y-0.5 hover:bg-vorksy-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vorksy-orange"
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-unlocked text-brand-teal">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-black bg-vorksy-orange text-white">
           {icon}
         </span>
-        {badgeLabel ? <Badge variant="neutral">{badgeLabel}</Badge> : null}
+        {badgeLabel ? (
+          <Badge className="border-2 border-black bg-vorksy-lime text-[11px] font-extrabold uppercase text-black">
+            {badgeLabel}
+          </Badge>
+        ) : null}
       </div>
       <div>
-        <h3 className="font-heading text-base font-semibold text-brand-primary group-hover:text-brand-teal">
+        <h3 className="font-heading text-base font-extrabold uppercase text-black">
           {title}
         </h3>
-        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{description}</p>
+        <p className="mt-1 text-xs leading-relaxed text-neutral-700">{description}</p>
       </div>
     </Link>
   );
@@ -225,24 +229,22 @@ export function TestimonialCard({
   return (
     <article
       className={cn(
-        "flex flex-col justify-between gap-6 rounded-2xl border p-6",
-        highlighted
-          ? "border-brand-primary bg-brand-primary text-white shadow-md"
-          : "border-outline-variant bg-white text-brand-primary shadow-sm",
+        "flex flex-col justify-between gap-6 rounded-2xl border-2 border-black p-6 shadow-brutal",
+        highlighted ? "bg-vorksy-orange text-white" : "bg-white text-black",
       )}
     >
       <div>
         <Quote
           className={cn(
             "h-7 w-7",
-            highlighted ? "text-brand-accent" : "text-muted-foreground/50",
+            highlighted ? "text-vorksy-yellow" : "text-vorksy-orange",
           )}
           aria-hidden="true"
         />
         <p
           className={cn(
             "mt-3 text-sm leading-relaxed sm:text-base",
-            highlighted ? "text-white/95" : "text-brand-primary",
+            highlighted ? "text-white" : "text-neutral-800",
           )}
         >
           {quote}
@@ -250,8 +252,8 @@ export function TestimonialCard({
       </div>
       <div
         className={cn(
-          "flex items-center gap-3 border-t pt-4",
-          highlighted ? "border-white/15" : "border-outline-variant",
+          "flex items-center gap-3 border-t-2 pt-4",
+          highlighted ? "border-white/25" : "border-black/15",
         )}
       >
         <Image
@@ -259,14 +261,14 @@ export function TestimonialCard({
           alt={name}
           width={40}
           height={40}
-          className="h-10 w-10 rounded-full object-cover"
+          className="h-10 w-10 rounded-full border-2 border-black object-cover"
         />
         <div>
-          <p className="text-sm font-semibold">{name}</p>
+          <p className="text-sm font-extrabold uppercase">{name}</p>
           <p
             className={cn(
-              "text-xs",
-              highlighted ? "text-brand-accent" : "text-muted-foreground",
+              "text-xs font-medium",
+              highlighted ? "text-vorksy-yellow" : "text-neutral-600",
             )}
           >
             {roleLabel}

@@ -15,8 +15,8 @@ export const ROLE_NAV_ITEMS: Record<UserRole, NavItem[]> = {
     { label: "Media Production", href: APP_ROUTES.serviceMediaProduction, icon: "compass" },
     { label: "AI & IT Solutions", href: APP_ROUTES.serviceItSolutions, icon: "briefcase" },
     { label: "How It Works", href: APP_ROUTES.howItWorks, icon: "file-text" },
-    { label: "Become a Freelancer", href: APP_ROUTES.becomeFreelancer, icon: "users" },
-    { label: "Referral Program", href: APP_ROUTES.referralProgram, icon: "sparkles" },
+    { label: "Freelancers", href: APP_ROUTES.becomeFreelancer, icon: "users" },
+    { label: "Referrals", href: APP_ROUTES.referralProgram, icon: "sparkles" },
   ],
   client: [
     { label: "Dashboard", href: APP_ROUTES.clientDashboard, icon: "layout-dashboard" },
