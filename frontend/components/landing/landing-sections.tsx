@@ -1400,13 +1400,14 @@ export function CtaSection() {
       className="bg-vorksy-cream px-4 pb-16 pt-4 sm:px-6 lg:px-8"
     >
       <div className="mx-auto grid max-w-7xl items-center overflow-hidden rounded-2xl border-2 border-black bg-vorksy-orange text-white shadow-brutal lg:grid-cols-12">
-        <div className="h-60 lg:col-span-5 lg:h-full">
+        <div className="h-64 lg:col-span-5 lg:h-full">
           <Image
-            src="/images/media/portrait-photography.jpg"
-            alt="Verified specialist ready to collaborate on VORKSY"
-            width={600}
-            height={420}
-            className="h-full w-full object-cover"
+            src="/images/team/ganesh-zambare-hd.jpg"
+            alt="Ganesh Zambare — Founder & CEO, VORKSY"
+            width={800}
+            height={800}
+            quality={95}
+            className="h-full w-full object-cover object-top"
           />
         </div>
         <div className="flex flex-col gap-5 p-8 lg:col-span-7 lg:p-12">
