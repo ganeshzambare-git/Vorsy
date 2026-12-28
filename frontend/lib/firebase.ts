@@ -84,8 +84,24 @@ function mapFirebaseError(err: unknown): FirebaseUiError {
     case "auth/wrong-password":
     case "auth/user-not-found":
       return new FirebaseUiError(code, "Invalid email or password.");
+    case "auth/unauthorized-domain":
+      return new FirebaseUiError(
+        code,
+        "This domain is not authorized in Firebase Console (Authentication → Settings → Authorized domains).",
+      );
+    case "auth/operation-not-allowed":
+    case "auth/configuration-not-found":
+      return new FirebaseUiError(
+        code,
+        "This sign-in provider is not enabled yet in Firebase Console (Authentication → Sign-in method).",
+      );
+    case "auth/popup-blocked":
+      return new FirebaseUiError(
+        code,
+        "Sign-in popup was blocked by your browser. Please allow popups for this site and try again.",
+      );
     default:
-      return new FirebaseUiError(code, "Authentication failed. Please try again.");
+      return new FirebaseUiError(code, `Authentication failed (${code}). Please try again.`);
   }
 }
 
