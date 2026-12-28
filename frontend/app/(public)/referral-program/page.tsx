@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Briefcase, Gift, ShieldCheck, Sparkles, Users } from "lucide-react";
 
-import { Footer } from "@/components/layout/footer";
-import { Header } from "@/components/layout/header";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { TornEdgeDivider } from "@/components/ui/torn-edge";
@@ -43,10 +41,8 @@ const REFERRAL_FAQS = [
 
 export default function ReferralProgramPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-vorksy-cream text-black">
-      <Header role="public" />
-      <main className="flex-1">
-        <section className="bg-black text-white">
+    <div className="-mx-4 -my-8 bg-vorksy-cream text-black sm:-mx-6 lg:-mx-8">
+      <section className="bg-black text-white">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
             <div className="flex flex-wrap items-center gap-3">
               <Badge className="border-2 border-black bg-vorksy-lime px-3 py-1 text-xs font-extrabold uppercase text-black">
@@ -150,8 +146,6 @@ export default function ReferralProgramPage() {
             </div>
           </div>
         </section>
-      </main>
-      <Footer />
     </div>
   );
 }

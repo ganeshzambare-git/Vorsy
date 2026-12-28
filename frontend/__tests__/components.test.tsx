@@ -44,23 +44,25 @@ describe("VORKSY Design System & Layout Components", () => {
     expect(screen.getByText("Nothing queued")).toBeInTheDocument();
   });
 
-  it("renders 3-service Header navigation and mobile toggle", () => {
+  it("renders Header navigation with Services dropdown and mobile toggle", () => {
     render(<Header role="public" />);
     expect(screen.getByText("VORKSY")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
-    expect(screen.getByRole("link", { name: "Electrical" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Login" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Services" }));
+    expect(screen.getByRole("menuitem", { name: "Electrical" })).toHaveAttribute(
       "href",
       "/services/electrical",
     );
-    expect(screen.getByRole("link", { name: "Media Production" })).toHaveAttribute(
+    expect(screen.getByRole("menuitem", { name: "Media Production" })).toHaveAttribute(
       "href",
       "/services/media-production",
     );
-    expect(screen.getByRole("link", { name: "AI & IT Solutions" })).toHaveAttribute(
+    expect(screen.getByRole("menuitem", { name: "AI & IT Solutions" })).toHaveAttribute(
       "href",
       "/services/it-solutions",
     );
-    expect(screen.getByRole("link", { name: "Login" })).toBeInTheDocument();
 
     const menuBtn = screen.getByRole("button", { name: "Open menu" });
     fireEvent.click(menuBtn);
