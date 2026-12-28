@@ -1,5 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
-import { UserRound } from "lucide-react";
+import { ExternalLink, Linkedin, UserRound } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,6 +13,7 @@ interface TeamMemberProfile {
   description: string;
   confirmed: boolean;
   photoUrl?: string;
+  linkedinUrl?: string;
 }
 
 const LEADERSHIP_TEAM: readonly TeamMemberProfile[] = [
@@ -21,6 +23,8 @@ const LEADERSHIP_TEAM: readonly TeamMemberProfile[] = [
     description:
       "Leading VORKSY's vision, product direction, business strategy, and overall platform development.",
     confirmed: true,
+    photoUrl: "/images/team/ganesh-zambare.jpg",
+    linkedinUrl: "https://www.linkedin.com/in/ganesh-zambare-10369a313/",
   },
   {
     name: "[CFO NAME — TO BE PROVIDED]",
@@ -141,15 +145,27 @@ export default function AboutPage() {
                 className="flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-black bg-white shadow-brutal"
               >
                 <div>
-                  <div className="flex aspect-[4/3] flex-col items-center justify-center border-b-2 border-black bg-vorksy-cream p-4 text-center">
-                    <UserRound
-                      className="h-14 w-14 text-neutral-500"
-                      aria-label={`${member.name} photo placeholder`}
-                    />
-                    <span className="mt-2 rounded border border-black/25 bg-white px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-neutral-700">
-                      Official Photo Pending
-                    </span>
-                  </div>
+                  {member.photoUrl ? (
+                    <div className="relative aspect-[4/3] overflow-hidden border-b-2 border-black bg-white">
+                      <Image
+                        src={member.photoUrl}
+                        alt={`${member.name} — ${member.position}`}
+                        width={480}
+                        height={360}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </div>
+                  ) : (
+                    <div className="flex aspect-[4/3] flex-col items-center justify-center border-b-2 border-black bg-vorksy-cream p-4 text-center">
+                      <UserRound
+                        className="h-14 w-14 text-neutral-500"
+                        aria-label={`${member.name} photo placeholder`}
+                      />
+                      <span className="mt-2 rounded border border-black/25 bg-white px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-neutral-700">
+                        Official Photo Pending
+                      </span>
+                    </div>
+                  )}
                   <div className="p-5">
                     <Badge
                       className={
@@ -169,6 +185,20 @@ export default function AboutPage() {
                     <p className="mt-2 text-xs leading-relaxed text-neutral-700">
                       {member.description}
                     </p>
+                    {member.linkedinUrl && (
+                      <div className="mt-4">
+                        <a
+                          href={member.linkedinUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border-2 border-black bg-vorksy-yellow px-3 py-1.5 text-xs font-extrabold uppercase text-black transition-transform hover:-translate-y-0.5"
+                        >
+                          <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>LinkedIn Profile</span>
+                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </div>
               </article>

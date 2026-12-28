@@ -212,7 +212,7 @@ export function HeroSection() {
             <div className="grid grid-cols-2 gap-3">
               <div className="relative overflow-hidden rounded-2xl border-2 border-vorksy-lime bg-neutral-900">
                 <Image
-                  src="/images/media/model-photography.jpg"
+                  src="/images/media/model-photography-editorial.jpg"
                   alt="Editorial fashion, media production, and creative services on VORKSY"
                   width={420}
                   height={320}

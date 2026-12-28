@@ -59,7 +59,7 @@ export const DEFAULT_HOMEPAGE_CMS: HomepageCmsConfig = {
     "From electrical projects and photography to AI development and enterprise IT solutions, VORKSY connects you with the right professionals to turn your ideas into reality.",
   hero_primary_cta_label: "Post Your Project",
   hero_secondary_cta_label: "Become a Freelancer",
-  hero_image_url: "/images/media/model-photography.jpg",
+  hero_image_url: "/images/media/model-photography-editorial.jpg",
   fee_announcement_title: "5% COMMISSION ON SITE REFERRALS",
   fee_announcement_description:
     "Provide working sites, electrical sites, photography shoots, or AI & IT projects to VORKSY and earn a 5% referral commission.",

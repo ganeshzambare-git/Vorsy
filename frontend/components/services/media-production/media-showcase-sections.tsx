@@ -82,7 +82,7 @@ const PHOTOGRAPHY_CARDS: readonly {
     title: "Model Photography",
     description: "Lookbooks, fashion portfolios, and studio editorial shoots.",
     presetType: "Model Shoot",
-    imageSrc: "/images/media/model-photography.jpg",
+    imageSrc: "/images/media/model-photography-editorial.jpg",
   },
   {
     title: "Product Photography",
