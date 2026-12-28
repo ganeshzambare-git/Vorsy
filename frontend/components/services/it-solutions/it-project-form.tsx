@@ -9,6 +9,7 @@ import { ConstraintChecklist } from "@/components/forms/constraint-checklist";
 import { ContactFields } from "@/components/forms/contact-fields";
 import { FormField, FormSection } from "@/components/forms/form-field";
 import { ServiceMultiFileUpload } from "@/components/forms/multi-file-upload";
+import { ServiceAuthGate } from "@/components/forms/service-auth-gate";
 import {
   SubmissionStatusBanner,
   type SubmissionBannerState,
@@ -228,6 +229,7 @@ export function ItProjectForm({
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-6">
+        <ServiceAuthGate nextPath="/services/it-solutions" />
         {/* Section A — Solution Category */}
         <FormSection
           title="Section A — Solution Category & Title"

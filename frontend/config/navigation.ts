@@ -16,17 +16,20 @@ export const ROLE_NAV_ITEMS: Record<UserRole, NavItem[]> = {
     { label: "Referrals", href: APP_ROUTES.referralProgram, icon: "sparkles" },
   ],
   client: [
+    { label: "Home", href: APP_ROUTES.home, icon: "layout-dashboard" },
     { label: "Dashboard", href: APP_ROUTES.clientDashboard, icon: "layout-dashboard" },
     { label: "New Project", href: APP_ROUTES.clientNewProject, icon: "briefcase" },
     { label: "Payments", href: APP_ROUTES.clientPayments, icon: "wallet" },
     { label: "Profile & Privacy", href: APP_ROUTES.clientProfile, icon: "settings" },
   ],
   freelancer: [
+    { label: "Home", href: APP_ROUTES.home, icon: "layout-dashboard" },
     { label: "Dashboard", href: APP_ROUTES.freelancerDashboard, icon: "layout-dashboard" },
     { label: "Profile & Portfolio", href: APP_ROUTES.freelancerProfile, icon: "users" },
     { label: "Find Work", href: APP_ROUTES.projects, icon: "compass" },
   ],
   admin: [
+    { label: "Home", href: APP_ROUTES.home, icon: "layout-dashboard" },
     { label: "Overview", href: APP_ROUTES.adminOverview, icon: "layout-dashboard" },
     { label: "Homepage CMS", href: APP_ROUTES.adminCms, icon: "settings" },
     { label: "Products", href: APP_ROUTES.adminProducts, icon: "briefcase" },

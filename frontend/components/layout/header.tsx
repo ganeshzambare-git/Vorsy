@@ -11,6 +11,7 @@ import { ROLE_NAV_ITEMS } from "@/config/navigation";
 import { logoutSession } from "@/lib/apiclient";
 import { APP_ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
+import { useAuthStore } from "@/stores/use-auth-store";
 import { useUiStore } from "@/stores/use-ui-store";
 import type { UserRole } from "@/types";
 
@@ -67,6 +68,19 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
   const mobileToggleRef = React.useRef<HTMLButtonElement | null>(null);
   const servicesMenuRef = React.useRef<HTMLDivElement | null>(null);
   const navItems = ROLE_NAV_ITEMS[role];
+  const authUser = useAuthStore((s) => s.user);
+  const dashboardHref =
+    authUser?.account_type === "admin"
+      ? APP_ROUTES.adminOverview
+      : authUser?.account_type === "freelancer"
+        ? APP_ROUTES.freelancerDashboard
+        : APP_ROUTES.clientDashboard;
+  const roleDisplayLabel =
+    authUser?.account_type === "admin"
+      ? "Admin"
+      : authUser?.account_type === "freelancer"
+        ? "Worker"
+        : "Customer";
 
   const serviceDropdownLinks = [
     { label: "All Services", href: APP_ROUTES.servicesHub },
@@ -213,28 +227,42 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
           })}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           {role === "public" ? (
             <>
-              <Button
-                asChild
-                variant="ghost"
-                size="sm"
-                className="hidden rounded-lg border border-white/25 bg-white/10 px-3.5 text-white hover:bg-vorksy-yellow hover:text-black sm:inline-flex"
-              >
-                <Link href={APP_ROUTES.login}>Login</Link>
-              </Button>
-              <Button
-                asChild
-                variant="default"
-                size="sm"
-                className="rounded-lg border-white px-3.5 font-bold shadow-none sm:px-4"
-              >
-                <Link href={APP_ROUTES.register}>
-                  <span>Register</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </Button>
+              {authUser ? (
+                <>
+                  <span className="hidden rounded-full border border-vorksy-lime/60 bg-white/10 px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-vorksy-lime sm:inline-flex">
+                    {roleDisplayLabel}
+                  </span>
+                  <Button asChild variant="yellow" size="sm">
+                    <Link href={dashboardHref}>Dashboard</Link>
+                  </Button>
+                  <SignOutButton />
+                </>
+              ) : (
+                <>
+                  <Button
+                    asChild
+                    variant="ghost"
+                    size="sm"
+                    className="hidden rounded-lg border border-white/25 bg-white/10 px-3.5 text-white hover:bg-vorksy-yellow hover:text-black sm:inline-flex"
+                  >
+                    <Link href={APP_ROUTES.login}>Login</Link>
+                  </Button>
+                  <Button
+                    asChild
+                    variant="default"
+                    size="sm"
+                    className="rounded-lg border-white px-3.5 font-bold shadow-none sm:px-4"
+                  >
+                    <Link href={APP_ROUTES.register}>
+                      <span>Register</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </Link>
+                  </Button>
+                </>
+              )}
               <button
                 ref={mobileToggleRef}
                 type="button"

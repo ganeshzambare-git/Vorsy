@@ -39,29 +39,46 @@ interface AuthState {
   clearSession: () => void;
 }
 
+function syncUiRoleCookies(accountType: string | null) {
+  if (typeof document === "undefined") return;
+  const secure = typeof window !== "undefined" && window.location.protocol === "https:" ? "; Secure" : "";
+  if (accountType) {
+    document.cookie = `vorksy_session=1; Path=/; SameSite=Lax${secure}`;
+    document.cookie = `vorksy_role=${encodeURIComponent(accountType)}; Path=/; SameSite=Lax${secure}`;
+  } else {
+    document.cookie = `vorksy_session=; Path=/; Max-Age=0; SameSite=Lax${secure}`;
+    document.cookie = `vorksy_role=; Path=/; Max-Age=0; SameSite=Lax${secure}`;
+  }
+}
+
 /**
  * Purely in-memory authentication store.
  * Refresh tokens remain in HttpOnly cookies; access tokens are never persisted to localStorage or sessionStorage.
+ * Only non-secret UI routing role cookies (`vorksy_session=1`, `vorksy_role`) are synced for Next.js middleware.
  */
 export const useAuthStore = create<AuthState>((set) => ({
   accessToken: null,
   csrfToken: null,
   user: null,
   sessionInitialized: false,
-  setSession: (payload) =>
+  setSession: (payload) => {
+    syncUiRoleCookies(payload.user.account_type);
     set({
       accessToken: payload.access_token,
       csrfToken: payload.csrf_token,
       user: payload.user,
       sessionInitialized: true,
-    }),
+    });
+  },
   setCsrfToken: (csrfToken) => set({ csrfToken }),
   setSessionInitialized: (sessionInitialized) => set({ sessionInitialized }),
-  clearSession: () =>
+  clearSession: () => {
+    syncUiRoleCookies(null);
     set({
       accessToken: null,
       csrfToken: null,
       user: null,
       sessionInitialized: true,
-    }),
+    });
+  },
 }));

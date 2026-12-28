@@ -10,6 +10,7 @@ import { ContactFields } from "@/components/forms/contact-fields";
 import { DatePicker } from "@/components/forms/date-picker";
 import { FormField, FormSection } from "@/components/forms/form-field";
 import { ServiceMultiFileUpload } from "@/components/forms/multi-file-upload";
+import { ServiceAuthGate } from "@/components/forms/service-auth-gate";
 import {
   SubmissionStatusBanner,
   type SubmissionBannerState,
@@ -196,6 +197,7 @@ export function CreativeProjectForm({
       </div>
 
       <form onSubmit={handleSubmit} noValidate className="space-y-6">
+        <ServiceAuthGate nextPath="/services/media-production" />
         {/* Section A — Project Type Selector */}
         <FormSection
           title="Section A — Creative Project Type"
