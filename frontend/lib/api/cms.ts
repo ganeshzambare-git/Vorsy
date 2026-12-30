@@ -52,8 +52,8 @@ export interface PublicServiceReview {
 export const DEFAULT_HOMEPAGE_CMS: HomepageCmsConfig = {
   status: "published",
   version: 1,
-  platform_fee_percent: 5,
-  platform_fee_bps: 500,
+  platform_fee_percent: 10,
+  platform_fee_bps: 1000,
   hero_headline: "YOUR IDEAS. OUR TALENT. LIMITLESS POSSIBILITIES.",
   hero_subheadline:
     "From electrical projects and photography to AI development and enterprise IT solutions, VORKSY connects you with the right professionals to turn your ideas into reality.",

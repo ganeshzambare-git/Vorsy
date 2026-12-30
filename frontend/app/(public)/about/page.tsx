@@ -103,7 +103,7 @@ export default function AboutPage() {
             VORKSY focuses on three core service categories—<strong>Electrical Services</strong>,{" "}
             <strong>Media Production &amp; Photography</strong>, and{" "}
             <strong>IT, Software &amp; AI Solutions</strong>—with moderated project intake,
-            structured working guidelines, and transparent 5% platform commission rules.
+            structured working guidelines, and transparent 10% platform commission rules.
           </p>
           <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             {[
@@ -211,7 +211,7 @@ export default function AboutPage() {
             <Link href={APP_ROUTES.workingGuidelines}>Read Working Guidelines</Link>
           </Button>
           <Button asChild variant="secondary">
-            <Link href={APP_ROUTES.commissionStructure}>View 5% Commission Structure</Link>
+            <Link href={APP_ROUTES.commissionStructure}>View 10% Commission Structure</Link>
           </Button>
         </div>
       </section>

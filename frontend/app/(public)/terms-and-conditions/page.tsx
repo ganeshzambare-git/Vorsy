@@ -64,7 +64,7 @@ const TERMS_CLAUSES = [
   {
     n: "12",
     title: "Platform Commission",
-    body: "VORKSY applies a 5% platform commission to eligible projects across all three service categories according to the approved fee policy.",
+    body: "VORKSY applies a 10% platform commission to eligible projects across all three service categories according to the approved fee policy.",
   },
   {
     n: "13",
@@ -149,7 +149,7 @@ export default function TermsAndConditionsPage() {
               <Link href={APP_ROUTES.privacyPolicy}>Privacy &amp; Policies</Link>
             </Button>
             <Button asChild variant="yellow" size="sm">
-              <Link href={APP_ROUTES.commissionStructure}>5% Commission Structure</Link>
+              <Link href={APP_ROUTES.commissionStructure}>10% Commission Structure</Link>
             </Button>
           </div>
         </div>

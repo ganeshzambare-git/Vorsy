@@ -10,7 +10,7 @@ const COMMISSION_CARDS = [
   {
     title: "CARD 1 — ELECTRICAL PROJECTS",
     category: "Electrical Services",
-    rate: "5%",
+    rate: "10%",
     icon: Zap,
     bg: "bg-white",
     description:
@@ -19,7 +19,7 @@ const COMMISSION_CARDS = [
   {
     title: "CARD 2 — MEDIA PRODUCTION PROJECTS",
     category: "Photography and Media Production",
-    rate: "5%",
+    rate: "10%",
     icon: Camera,
     bg: "bg-vorksy-yellow",
     description:
@@ -28,7 +28,7 @@ const COMMISSION_CARDS = [
   {
     title: "CARD 3 — IT AND AI PROJECTS",
     category: "IT, Software and AI Solutions",
-    rate: "5%",
+    rate: "10%",
     icon: Cpu,
     bg: "bg-vorksy-lime",
     description:
@@ -45,13 +45,13 @@ export default function CommissionStructurePage() {
             Commission Structure &amp; Breakdown
           </Badge>
           <h1 className="mt-4 max-w-4xl font-heading text-3xl font-black uppercase tracking-tight sm:text-5xl">
-            A CLEAR 5% PLATFORM COMMISSION.{" "}
+            A CLEAR 10% PLATFORM COMMISSION.{" "}
             <span className="text-vorksy-lime">ACROSS ALL THREE SERVICE CATEGORIES.</span>
           </h1>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-white/85 sm:text-base">
-            VORKSY applies a 5% platform commission to eligible projects across Electrical Services,
+            VORKSY applies a 10% platform commission to eligible projects across Electrical Services,
             Media Production, and IT &amp; AI Solutions, according to the approved platform fee
-            policy (`platform_fee_bps = 500`).
+            policy (`platform_fee_bps = 1000`).
           </p>
         </div>
         <TornEdgeDivider fillColor="#F7F4ED" />
@@ -99,7 +99,7 @@ export default function CommissionStructurePage() {
             </h2>
             <p className="mt-2 text-xs leading-relaxed text-neutral-700 sm:text-sm">
               For a hypothetical eligible project value of ₹10,000,{" "}
-              <strong>5% of ₹10,000 = ₹500</strong>. Here, ₹500 represents the platform
+              <strong>10% of ₹10,000 = ₹1,000</strong>. Here, ₹1,000 represents the platform
               commission amount itself—not necessarily the final customer charge or freelancer
               deduction, as applicable taxes (such as GST/TDS metadata) and payment gateway charges
               are governed separately by the backend fee engine.
@@ -113,7 +113,7 @@ export default function CommissionStructurePage() {
                       Example Value
                     </th>
                     <th className="p-3 text-right font-heading font-black uppercase">
-                      5% Commission
+                      10% Commission
                     </th>
                   </tr>
                 </thead>
@@ -121,17 +121,17 @@ export default function CommissionStructurePage() {
                   <tr className="border-b border-black/15">
                     <td className="p-3 font-semibold">Electrical</td>
                     <td className="p-3 text-right font-mono">₹10,000</td>
-                    <td className="p-3 text-right font-mono font-bold text-vorksy-orange">₹500</td>
+                    <td className="p-3 text-right font-mono font-bold text-vorksy-orange">₹1,000</td>
                   </tr>
                   <tr className="border-b border-black/15">
                     <td className="p-3 font-semibold">Media Production</td>
                     <td className="p-3 text-right font-mono">₹10,000</td>
-                    <td className="p-3 text-right font-mono font-bold text-vorksy-orange">₹500</td>
+                    <td className="p-3 text-right font-mono font-bold text-vorksy-orange">₹1,000</td>
                   </tr>
                   <tr>
                     <td className="p-3 font-semibold">IT &amp; AI</td>
                     <td className="p-3 text-right font-mono">₹10,000</td>
-                    <td className="p-3 text-right font-mono font-bold text-vorksy-orange">₹500</td>
+                    <td className="p-3 text-right font-mono font-bold text-vorksy-orange">₹1,000</td>
                   </tr>
                 </tbody>
               </table>
@@ -144,7 +144,7 @@ export default function CommissionStructurePage() {
                 6.3 Authoritative Backend Formula
               </Badge>
               <p className="mt-4 rounded-xl border border-white/20 bg-neutral-900 p-4 font-mono text-xs text-vorksy-yellow sm:text-sm">
-                Platform Commission = Eligible Commissionable Project Amount × 0.05
+                Platform Commission = Eligible Commissionable Project Amount × 0.10
               </p>
               <ul className="mt-4 list-disc space-y-1.5 pl-4 text-xs text-white/85">
                 <li>Calculated in backend `FeeCalculatorService` using `Decimal` arithmetic (`ROUND_HALF_UP`).</li>

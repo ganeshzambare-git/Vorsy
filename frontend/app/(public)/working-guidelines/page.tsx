@@ -165,7 +165,7 @@ export default function WorkingGuidelinesPage() {
 
         <div className="flex flex-wrap gap-3">
           <Button asChild>
-            <Link href={APP_ROUTES.commissionStructure}>View 5% Commission Structure</Link>
+            <Link href={APP_ROUTES.commissionStructure}>View 10% Commission Structure</Link>
           </Button>
           <Button asChild variant="secondary">
             <Link href={APP_ROUTES.privacyPolicy}>Read Privacy &amp; Policies</Link>

@@ -184,9 +184,9 @@ describe("VORKSY UI/UX Redesign, 5% Fee Parity, Referral Program & Admin CMS", (
     u3();
 
     const { unmount: u4 } = render(<CommissionStructurePage />);
-    expect(screen.getByText(/A CLEAR 5% PLATFORM COMMISSION\./i)).toBeInTheDocument();
+    expect(screen.getByText(/A CLEAR 10% PLATFORM COMMISSION\./i)).toBeInTheDocument();
     expect(screen.getByText(/10% SITE OR PROJECT REFERRAL COMMISSION\./i)).toBeInTheDocument();
-    expect(screen.getAllByText(/₹500/).length).toBeGreaterThanOrEqual(3);
+    expect(screen.getAllByText(/₹1,000/).length).toBeGreaterThanOrEqual(3);
     expect(screen.getByText(/REFERRAL REWARD AMOUNT — DISCLOSED SOON/i)).toBeInTheDocument();
     u4();
 
@@ -202,7 +202,7 @@ describe("VORKSY UI/UX Redesign, 5% Fee Parity, Referral Program & Admin CMS", (
         <PlatformArchitectureSection />
       </div>,
     );
-    expect(screen.getByText(/A CLEAR 5% PLATFORM COMMISSION\./i)).toBeInTheDocument();
+    expect(screen.getByText(/A CLEAR 10% PLATFORM COMMISSION\./i)).toBeInTheDocument();
     expect(
       screen.getByText(/BUILT ON A STRUCTURED PROJECT AND FREELANCER ECOSYSTEM\./i),
     ).toBeInTheDocument();
