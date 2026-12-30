@@ -27,7 +27,7 @@ export const APP_ROUTES = {
   howItWorks: "/#how-it-works",
   becomeFreelancer: "/register?portal=worker",
   about: "/about",
-  contact: "/contact",
+  contact: "/#faq",
   privacyPolicy: "/privacy-policy",
   termsAndConditions: "/terms-and-conditions",
   workingGuidelines: "/working-guidelines",
