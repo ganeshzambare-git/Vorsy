@@ -193,7 +193,7 @@ export function AdminCmsView() {
             aria-label="Select CMS Document"
             value={activeSlug}
             onChange={(e) => setActiveSlug(e.target.value as CmsDocumentSlug)}
-            className="h-9 rounded-md border border-input bg-white px-2.5 text-xs font-semibold text-brand-primary"
+            className="h-9 rounded-md border border-input glass-panel-3d px-2.5 text-xs font-semibold text-brand-primary"
           >
             {CMS_DOCUMENT_OPTIONS.map((opt) => (
               <option key={opt.slug} value={opt.slug}>
@@ -222,7 +222,7 @@ export function AdminCmsView() {
       <div className="grid gap-6 lg:grid-cols-12">
         <form
           onSubmit={handleSaveDraft}
-          className="space-y-4 rounded-xl border border-border bg-white p-5 shadow-sm lg:col-span-8"
+          className="space-y-4 rounded-xl border border-border glass-panel-3d p-5 shadow-sm lg:col-span-8"
         >
           <div className="space-y-1">
             <Label htmlFor="cms-hero-h">Hero Headline</Label>
@@ -388,7 +388,7 @@ export function AdminCmsView() {
           </div>
         </form>
 
-        <div className="space-y-3 rounded-xl border border-border bg-white p-5 shadow-sm lg:col-span-4">
+        <div className="space-y-3 rounded-xl border border-border glass-panel-3d p-5 shadow-sm lg:col-span-4">
           <div className="flex items-center gap-2">
             <History className="h-4 w-4 text-brand-teal" />
             <h2 className="font-heading text-base font-bold text-brand-primary">

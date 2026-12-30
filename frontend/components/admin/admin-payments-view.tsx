@@ -213,7 +213,7 @@ export function AdminPaymentsView() {
         </div>
       ) : null}
 
-      <div className="grid gap-3 rounded-xl border border-border bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-3 rounded-xl border border-border glass-panel-3d p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
         <div className="space-y-1">
           <Label htmlFor="admin-pay-search">Search Reference</Label>
           <div className="relative">
@@ -300,7 +300,7 @@ export function AdminPaymentsView() {
           description="Adjust filters or date range to inspect payment records."
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-border bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-xl border border-border glass-panel-3d shadow-sm">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-border bg-brand-surface text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               <tr>

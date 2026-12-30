@@ -12,7 +12,7 @@ const COMMISSION_CARDS = [
     category: "Electrical Services",
     rate: "5%",
     icon: Zap,
-    bg: "bg-white",
+    bg: "glass-panel-3d",
     description:
       "Applies to eligible approved electrical projects, including residential, commercial, and industrial work, according to the applicable fee policy.",
   },
@@ -38,10 +38,10 @@ const COMMISSION_CARDS = [
 
 export default function CommissionStructurePage() {
   return (
-    <div className="-mx-4 -my-8 bg-vorksy-cream text-black sm:-mx-6 lg:-mx-8">
-      <section className="bg-black text-white">
+    <div className="-mx-4 -my-8 bg-spatial-blue/55 text-spatial-text backdrop-blur-sm sm:-mx-6 lg:-mx-8">
+      <section className="bg-spatial-navy/45 text-spatial-text backdrop-blur-[2px]">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <Badge className="border-2 border-black bg-vorksy-yellow font-extrabold uppercase text-black">
+          <Badge className="border border-spatial-cyan/25 bg-vorksy-yellow font-extrabold uppercase text-spatial-text">
             Commission Structure &amp; Breakdown
           </Badge>
           <h1 className="mt-4 max-w-4xl font-heading text-3xl font-black uppercase tracking-tight sm:text-5xl">
@@ -65,24 +65,24 @@ export default function CommissionStructurePage() {
             return (
               <article
                 key={card.title}
-                className={`flex flex-col justify-between rounded-2xl border-2 border-black p-6 shadow-brutal ${card.bg}`}
+                className={`flex flex-col justify-between rounded-2xl border border-spatial-cyan/25 p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1 ${card.bg}`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-black bg-black text-white">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-spatial-cyan/25 bg-spatial-navy/45 text-spatial-text backdrop-blur-[2px]">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span className="font-heading text-4xl font-black text-vorksy-orange">
                       {card.rate}
                     </span>
                   </div>
-                  <p className="mt-3 font-mono text-[11px] font-bold uppercase text-black/75">
+                  <p className="mt-3 font-mono text-[11px] font-bold uppercase text-spatial-text/75">
                     {card.title}
                   </p>
-                  <h2 className="mt-1 font-heading text-xl font-black uppercase text-black">
+                  <h2 className="mt-1 font-heading text-xl font-black uppercase text-spatial-text">
                     {card.category}
                   </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-black/85 sm:text-sm">
+                  <p className="mt-2 text-xs leading-relaxed text-spatial-text/85 sm:text-sm">
                     {card.description}
                   </p>
                 </div>
@@ -93,11 +93,11 @@ export default function CommissionStructurePage() {
 
         {/* 6.2 & 6.3 Calculation Example & Formula */}
         <div className="grid gap-6 lg:grid-cols-12">
-          <div className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal lg:col-span-7">
-            <h2 className="font-heading text-xl font-black uppercase text-black">
+          <div className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1 lg:col-span-7">
+            <h2 className="font-heading text-xl font-black uppercase text-spatial-text">
               6.2 Illustrative Commission Calculation (₹10,000 Example)
             </h2>
-            <p className="mt-2 text-xs leading-relaxed text-neutral-700 sm:text-sm">
+            <p className="mt-2 text-xs leading-relaxed text-spatial-secondary sm:text-sm">
               For a hypothetical eligible project value of ₹10,000,{" "}
               <strong>5% of ₹10,000 = ₹500</strong>. Here, ₹500 represents the platform
               commission amount itself—not necessarily the final customer charge or freelancer
@@ -107,7 +107,7 @@ export default function CommissionStructurePage() {
             <div className="mt-4 overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs sm:text-sm">
                 <thead>
-                  <tr className="border-b-2 border-black bg-vorksy-cream">
+                  <tr className="border-b-2 border-spatial-cyan/30 bg-spatial-blue/55">
                     <th className="p-3 font-heading font-black uppercase">Service Category</th>
                     <th className="p-3 text-right font-heading font-black uppercase">
                       Example Value
@@ -118,12 +118,12 @@ export default function CommissionStructurePage() {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b border-black/15">
+                  <tr className="border-b border-spatial-cyan/20">
                     <td className="p-3 font-semibold">Electrical</td>
                     <td className="p-3 text-right font-mono">₹10,000</td>
                     <td className="p-3 text-right font-mono font-bold text-vorksy-orange">₹500</td>
                   </tr>
-                  <tr className="border-b border-black/15">
+                  <tr className="border-b border-spatial-cyan/20">
                     <td className="p-3 font-semibold">Media Production</td>
                     <td className="p-3 text-right font-mono">₹10,000</td>
                     <td className="p-3 text-right font-mono font-bold text-vorksy-orange">₹500</td>
@@ -138,12 +138,12 @@ export default function CommissionStructurePage() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between rounded-2xl border-2 border-black bg-black p-6 text-white shadow-brutal lg:col-span-5">
+          <div className="flex flex-col justify-between rounded-2xl border border-spatial-cyan/25 bg-black p-6 text-white shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1 lg:col-span-5">
             <div>
-              <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black">
+              <Badge className="border border-spatial-cyan/25 bg-vorksy-lime font-extrabold uppercase text-spatial-text">
                 6.3 Authoritative Backend Formula
               </Badge>
-              <p className="mt-4 rounded-xl border border-white/20 bg-neutral-900 p-4 font-mono text-xs text-vorksy-yellow sm:text-sm">
+              <p className="mt-4 rounded-xl border border-white/20 bg-spatial-surface/80 p-4 font-mono text-xs text-vorksy-yellow sm:text-sm">
                 Platform Commission = Eligible Commissionable Project Amount × 0.05
               </p>
               <ul className="mt-4 list-disc space-y-1.5 pl-4 text-xs text-white/85">
@@ -156,15 +156,15 @@ export default function CommissionStructurePage() {
         </div>
 
         {/* 6.4 Referral Commission & Rewards (Separate from 5% Platform Commission) */}
-        <div className="rounded-2xl border-2 border-black bg-vorksy-orange p-6 text-white shadow-brutal sm:p-8">
+        <div className="rounded-2xl border border-spatial-cyan/25 bg-vorksy-orange p-6 text-white shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1 sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <Gift className="h-6 w-6 text-vorksy-yellow" aria-hidden="true" />
-              <Badge className="border-2 border-black bg-vorksy-yellow font-extrabold uppercase text-black">
+              <Badge className="border border-spatial-cyan/25 bg-vorksy-yellow font-extrabold uppercase text-spatial-text">
                 REFERRAL REWARD AMOUNT — DISCLOSED SOON
               </Badge>
             </div>
-            <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black">
+            <Badge className="border border-spatial-cyan/25 bg-vorksy-lime font-extrabold uppercase text-spatial-text">
               COMING SOON
             </Badge>
           </div>

@@ -165,7 +165,7 @@ export function ClientApplicantsView({ projectId }: { projectId: string }) {
         ]}
       />
 
-      <div className="rounded-lg border border-border bg-white p-6 shadow-sm">
+      <div className="rounded-lg border border-border glass-panel-3d p-6 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex flex-wrap items-center gap-2">
@@ -221,7 +221,7 @@ export function ClientApplicantsView({ projectId }: { projectId: string }) {
         <div
           role="dialog"
           aria-label="Confirm hire and freeze contract"
-          className="space-y-3 rounded-lg border-2 border-brand-teal bg-white p-5 shadow-md"
+          className="space-y-3 rounded-lg border-2 border-brand-teal glass-panel-3d p-5 shadow-md"
         >
           <h2 className="font-heading text-lg font-semibold text-brand-primary">
             Hire {acceptTarget.freelancer_name} & Create Immutable Contract
@@ -266,7 +266,7 @@ export function ClientApplicantsView({ projectId }: { projectId: string }) {
         <div
           role="dialog"
           aria-label="Confirm applicant rejection"
-          className="space-y-3 rounded-lg border border-red-300 bg-white p-5 shadow-md"
+          className="space-y-3 rounded-lg border border-red-300 glass-panel-3d p-5 shadow-md"
         >
           <h2 className="font-heading text-lg font-semibold text-brand-primary">
             Reject {rejectTarget.freelancer_name}
@@ -320,7 +320,7 @@ export function ClientApplicantsView({ projectId }: { projectId: string }) {
             return (
               <article
                 key={app.id}
-                className="flex flex-col justify-between rounded-lg border border-border bg-white p-5 shadow-sm"
+                className="flex flex-col justify-between rounded-lg border border-border glass-panel-3d p-5 shadow-sm"
               >
                 <div className="space-y-3">
                   <div className="flex flex-wrap items-start justify-between gap-2">

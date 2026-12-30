@@ -13,7 +13,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       ref={ref}
       aria-invalid={hasError || undefined}
       className={cn(
-        "flex h-10 w-full rounded-md border bg-white px-3 py-2 text-sm text-brand-primary placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-60",
+        "flex h-10 w-full rounded-xl border bg-spatial-blue/90 px-3 py-2 text-sm text-spatial-text placeholder:text-spatial-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spatial-cyan focus-visible:ring-offset-1 focus-visible:ring-offset-spatial-navy disabled:cursor-not-allowed disabled:bg-spatial-surface/50 disabled:opacity-60",
         hasError ? "border-destructive focus-visible:ring-destructive" : "border-input",
         className,
       )}

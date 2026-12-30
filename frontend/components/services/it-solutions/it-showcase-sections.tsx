@@ -390,18 +390,18 @@ export function ItShowcaseSections({
       {/* AI Services Section (Part G 8.1) */}
       <section
         aria-labelledby="it-ai-heading"
-        className="rounded-3xl border-2 border-black bg-vorksy-yellow p-6 text-black shadow-brutal sm:p-8"
+        className="rounded-3xl border border-spatial-cyan/25 bg-vorksy-yellow p-6 text-spatial-text shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1 sm:p-8"
       >
         <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
           <div className="space-y-3 lg:col-span-5">
-            <Badge className="border-2 border-black bg-black text-vorksy-lime">
+            <Badge className="border border-spatial-cyan/25 bg-black text-vorksy-lime">
               <Cpu className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
               AI Development &amp; Automation
             </Badge>
             <h2 id="it-ai-heading" className="font-heading text-2xl font-black uppercase sm:text-3xl">
               AI Applications, LLM Agents &amp; Data Intelligence
             </h2>
-            <p className="text-sm leading-relaxed text-black/85">
+            <p className="text-sm leading-relaxed text-spatial-text/85">
               Submit custom AI engineering briefs for chatbots, RAG pipelines, workflow automation,
               and machine learning applications built by vetted specialists.
             </p>
@@ -429,7 +429,7 @@ export function ItShowcaseSections({
             ].map((aiItem) => (
               <div
                 key={aiItem}
-                className="flex items-center gap-2 rounded-xl border-2 border-black bg-white px-3.5 py-2.5 text-xs font-bold text-black"
+                className="flex items-center gap-2 rounded-xl border border-spatial-cyan/25 glass-panel-3d px-3.5 py-2.5 text-xs font-bold text-spatial-text"
               >
                 <span className="h-2.5 w-2.5 rounded-full bg-vorksy-orange" aria-hidden="true" />
                 <span>{aiItem}</span>

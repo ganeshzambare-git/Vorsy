@@ -195,7 +195,7 @@ export function ClientDashboardView() {
         <MetricCard label="Closed" value={String(closedCount)} />
       </div>
 
-      <div className="flex flex-col gap-3 rounded-2xl border border-outline-variant bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-2xl border border-outline-variant glass-panel-3d p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter projects by status">
           {STATUS_FILTERS.map((item) => (
             <Button

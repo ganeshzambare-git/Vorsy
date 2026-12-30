@@ -1,3 +1,4 @@
+import { OrbitContainer, OrbitSectionTransition } from "@/components/3d";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { FeaturedProductsSection } from "@/components/products/featured-products-section";
@@ -22,44 +23,80 @@ import {
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-vorksy-cream text-black">
+    <div className="relative flex min-h-screen flex-col text-spatial-text">
       {/* 1. Header and navigation */}
       <Header role="public" />
       <main className="flex-1">
-        {/* 2. Hero section */}
-        <HeroSection />
-        {/* 3. Keyword and location search */}
-        <SearchSection />
-        {/* 4. Asymmetric credibility & sample targets */}
-        <CredibilityStatsSection />
-        {/* 5. Three official service cards (Electrical, Media Production, IT Solutions) */}
-        <CategoryTilesSection />
-        {/* 6. Three dedicated service sections & deliverables */}
-        <ThreeServiceVerticalsSection />
-        {/* 6b. 5% Commission Structure across all 3 categories */}
-        <CommissionStructureSection />
-        {/* 6c. Platform Architecture Highlights */}
-        <PlatformArchitectureSection />
-        {/* 7. How VORKSY works */}
-        <HowItWorksSection />
-        {/* 8. Featured projects */}
-        <FeaturedProjectsSection />
-        {/* Featured showcase products (live published only) */}
-        <FeaturedProductsSection />
-        {/* 9. Featured freelancers */}
-        <FeaturedFreelancersSection />
-        {/* 10. Service discovery section */}
-        <ServiceDiscoverySection />
-        {/* 11. Client benefits & Freelancer benefits */}
-        <ClientAndFreelancerBenefitsSection />
-        {/* 12. Sample community testimonials */}
-        <TestimonialsSection />
-        {/* 13. Trust and safety section */}
-        <TrustAndSafetySection />
-        {/* 14. Frequently asked questions */}
-        <FaqSection />
-        {/* 15. Call-to-action section */}
-        <CtaSection />
+        <OrbitContainer>
+          {/* 2. Hero section */}
+          <OrbitSectionTransition sectionId="hero">
+            <HeroSection />
+          </OrbitSectionTransition>
+          {/* 3. Keyword and location search */}
+          <OrbitSectionTransition sectionId="search">
+            <SearchSection />
+          </OrbitSectionTransition>
+          {/* 4. Asymmetric credibility & sample targets */}
+          <OrbitSectionTransition sectionId="about">
+            <CredibilityStatsSection />
+          </OrbitSectionTransition>
+          {/* 5. Three official service cards */}
+          <OrbitSectionTransition sectionId="categories">
+            <CategoryTilesSection />
+          </OrbitSectionTransition>
+          {/* 6. Three dedicated service sections & deliverables */}
+          <OrbitSectionTransition sectionId="verticals">
+            <ThreeServiceVerticalsSection />
+          </OrbitSectionTransition>
+          {/* 6b. 5% Commission Structure */}
+          <OrbitSectionTransition sectionId="commission">
+            <CommissionStructureSection />
+          </OrbitSectionTransition>
+          {/* 6c. Platform Architecture Highlights */}
+          <OrbitSectionTransition sectionId="architecture">
+            <PlatformArchitectureSection />
+          </OrbitSectionTransition>
+          {/* 7. How VORKSY works */}
+          <OrbitSectionTransition sectionId="how-it-works">
+            <HowItWorksSection />
+          </OrbitSectionTransition>
+          {/* 8. Featured projects */}
+          <OrbitSectionTransition sectionId="projects">
+            <FeaturedProjectsSection />
+          </OrbitSectionTransition>
+          {/* Featured showcase products */}
+          <OrbitSectionTransition sectionId="products">
+            <FeaturedProductsSection />
+          </OrbitSectionTransition>
+          {/* 9. Featured freelancers */}
+          <OrbitSectionTransition sectionId="talent">
+            <FeaturedFreelancersSection />
+          </OrbitSectionTransition>
+          {/* 10. Service discovery section */}
+          <OrbitSectionTransition sectionId="discovery">
+            <ServiceDiscoverySection />
+          </OrbitSectionTransition>
+          {/* 11. Client & Freelancer benefits */}
+          <OrbitSectionTransition sectionId="benefits">
+            <ClientAndFreelancerBenefitsSection />
+          </OrbitSectionTransition>
+          {/* 12. Community testimonials */}
+          <OrbitSectionTransition sectionId="testimonials">
+            <TestimonialsSection />
+          </OrbitSectionTransition>
+          {/* 13. Trust and safety */}
+          <OrbitSectionTransition sectionId="trust">
+            <TrustAndSafetySection />
+          </OrbitSectionTransition>
+          {/* 14. Frequently asked questions */}
+          <OrbitSectionTransition sectionId="faq">
+            <FaqSection />
+          </OrbitSectionTransition>
+          {/* 15. Call-to-action */}
+          <OrbitSectionTransition sectionId="cta">
+            <CtaSection />
+          </OrbitSectionTransition>
+        </OrbitContainer>
       </main>
       {/* 16. Footer */}
       <Footer />

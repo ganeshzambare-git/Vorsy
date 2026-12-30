@@ -3,6 +3,7 @@ import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { headers } from "next/headers";
 import type * as React from "react";
 
+import { CameraScene, OrbitController } from "@/components/3d";
 import { Toaster } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -52,11 +53,14 @@ export default async function RootLayout({
       data-csp-nonce={nonce ? "active" : "none"}
       className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-brand-surface font-sans text-brand-primary antialiased">
-        <TooltipProvider>
-          {children}
-          <Toaster />
-        </TooltipProvider>
+      <body className="min-h-screen bg-spatial-navy font-sans text-spatial-text antialiased">
+        <OrbitController>
+          <CameraScene />
+          <TooltipProvider>
+            {children}
+            <Toaster />
+          </TooltipProvider>
+        </OrbitController>
       </body>
     </html>
   );

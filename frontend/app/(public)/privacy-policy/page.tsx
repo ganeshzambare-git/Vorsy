@@ -22,14 +22,14 @@ const POLICY_SECTIONS = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="-mx-4 -my-8 bg-vorksy-cream text-black sm:-mx-6 lg:-mx-8">
-      <section className="bg-black text-white">
+    <div className="-mx-4 -my-8 bg-spatial-blue/55 text-spatial-text backdrop-blur-sm sm:-mx-6 lg:-mx-8">
+      <section className="bg-spatial-navy/45 text-spatial-text backdrop-blur-[2px]">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black">
+            <Badge className="border border-spatial-cyan/25 bg-vorksy-lime font-extrabold uppercase text-spatial-text">
               PRIVACY &amp; POLICIES
             </Badge>
-            <Badge className="border-2 border-black bg-vorksy-yellow font-bold uppercase text-black">
+            <Badge className="border border-spatial-cyan/25 bg-vorksy-yellow font-bold uppercase text-spatial-text">
               Last Updated: December 28, 2026 · Draft Pending Legal Counsel Sign-Off
             </Badge>
           </div>
@@ -58,8 +58,8 @@ export default function PrivacyPolicyPage() {
 
       <section className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8">
         <aside className="lg:col-span-4">
-          <div className="sticky top-24 rounded-2xl border-2 border-black bg-white p-5 shadow-brutal">
-            <h2 className="font-heading text-sm font-black uppercase text-black">
+          <div className="sticky top-24 rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-5 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
+            <h2 className="font-heading text-sm font-black uppercase text-spatial-text">
               Policy Contents
             </h2>
             <nav aria-label="Privacy policy sections" className="mt-3 space-y-1.5">
@@ -67,7 +67,7 @@ export default function PrivacyPolicyPage() {
                 <a
                   key={sec.id}
                   href={`#${sec.id}`}
-                  className="block rounded-lg px-2.5 py-1.5 text-xs font-semibold text-neutral-800 transition-colors hover:bg-vorksy-yellow"
+                  className="block rounded-lg px-2.5 py-1.5 text-xs font-semibold text-spatial-secondary transition-colors hover:bg-vorksy-yellow"
                 >
                   {sec.label}
                 </a>
@@ -77,50 +77,50 @@ export default function PrivacyPolicyPage() {
         </aside>
 
         <div className="space-y-6 lg:col-span-8">
-          <article id="info-collect" className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal">
-            <h2 className="font-heading text-xl font-black uppercase text-black">
+          <article id="info-collect" className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
+            <h2 className="font-heading text-xl font-black uppercase text-spatial-text">
               3.1 Information We Collect
             </h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-black/15 bg-vorksy-cream p-4">
+              <div className="rounded-xl border border-spatial-cyan/20 bg-spatial-blue/55 p-4">
                 <h3 className="font-heading text-sm font-bold uppercase">A. Account Information</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-neutral-800">
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-spatial-secondary">
                   <li>Full name, email address, and mobile number (E.164 / +91).</li>
                   <li>Account portal role (Customer, Worker, or Administrator).</li>
                   <li>Firebase authentication UID (for Email, Google, or GitHub SSO) and verification timestamps.</li>
                 </ul>
               </div>
-              <div className="rounded-xl border border-black/15 bg-vorksy-cream p-4">
+              <div className="rounded-xl border border-spatial-cyan/20 bg-spatial-blue/55 p-4">
                 <h3 className="font-heading text-sm font-bold uppercase">B. Customer Information</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-neutral-800">
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-spatial-secondary">
                   <li>Display/company name, optional GSTIN, and contact privacy preferences (`share_phone_on_apply`, `share_address_on_apply`).</li>
                   <li>Project briefs, site addresses/PIN codes, reference files, and milestone approvals.</li>
                 </ul>
               </div>
-              <div className="rounded-xl border border-black/15 bg-vorksy-cream p-4">
+              <div className="rounded-xl border border-spatial-cyan/20 bg-spatial-blue/55 p-4">
                 <h3 className="font-heading text-sm font-bold uppercase">C. Freelancer Information</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-neutral-800">
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-spatial-secondary">
                   <li>Locked professional specialization (`electrical`, `media_production`, or `it_solutions`).</li>
                   <li>Skills, portfolio items, service locations, applications, and milestone submissions.</li>
                 </ul>
               </div>
-              <div className="rounded-xl border border-black/15 bg-vorksy-cream p-4">
+              <div className="rounded-xl border border-spatial-cyan/20 bg-spatial-blue/55 p-4">
                 <h3 className="font-heading text-sm font-bold uppercase">D. Project Information</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-neutral-800">
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-spatial-secondary">
                   <li><strong>Electrical:</strong> Site scale, point counts, site address, and wiring/panel drawings.</li>
                   <li><strong>Media Production:</strong> Project format, aspect ratio, duration, shoot vs remote-editing mode, and HTTPS footage links.</li>
                   <li><strong>IT &amp; AI:</strong> Solution category, target users, delivery mode, integrations, and technical specs.</li>
                 </ul>
               </div>
-              <div className="rounded-xl border border-black/15 bg-vorksy-cream p-4">
+              <div className="rounded-xl border border-spatial-cyan/20 bg-spatial-blue/55 p-4">
                 <h3 className="font-heading text-sm font-bold uppercase">E. Technical Information</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-neutral-800">
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-spatial-secondary">
                   <li>Request IP address, browser User-Agent, active session metadata, and security audit events (`security_events`, `audit_logs`).</li>
                 </ul>
               </div>
-              <div className="rounded-xl border border-black/15 bg-vorksy-cream p-4">
+              <div className="rounded-xl border border-spatial-cyan/20 bg-spatial-blue/55 p-4">
                 <h3 className="font-heading text-sm font-bold uppercase">F. Payment Information</h3>
-                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-neutral-800">
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-spatial-secondary">
                   <li>Payments are processed via authorized providers such as Razorpay.</li>
                   <li>VORKSY retains order IDs, payment IDs, payment method type, and status—never UPI PINs, banking passwords, or full card credentials.</li>
                 </ul>
@@ -128,11 +128,11 @@ export default function PrivacyPolicyPage() {
             </div>
           </article>
 
-          <article id="info-use" className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal">
-            <h2 className="font-heading text-xl font-black uppercase text-black">
+          <article id="info-use" className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
+            <h2 className="font-heading text-xl font-black uppercase text-spatial-text">
               3.2 How Information Is Used
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-800">
+            <p className="mt-2 text-sm leading-relaxed text-spatial-secondary">
               Information is processed strictly for legitimate marketplace operations: account
               registration, OTP/MFA/SSO verification, project moderation, freelancer matching and
               assignment, milestone communication, payment and commission processing, dispute
@@ -141,45 +141,45 @@ export default function PrivacyPolicyPage() {
             </p>
           </article>
 
-          <article id="public-vs-private" className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal">
-            <h2 className="font-heading text-xl font-black uppercase text-black">
+          <article id="public-vs-private" className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
+            <h2 className="font-heading text-xl font-black uppercase text-spatial-text">
               3.3 Public Data vs Private Data
             </h2>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border-2 border-black bg-vorksy-lime p-4">
+              <div className="rounded-xl border border-spatial-cyan/25 bg-vorksy-lime p-4">
                 <div className="flex items-center gap-2">
                   <FileCheck2 className="h-4 w-4" aria-hidden="true" />
                   <h3 className="font-heading text-sm font-black uppercase">Public Information</h3>
                 </div>
-                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs font-medium text-black">
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs font-medium text-spatial-text">
                   <li>Approved public project scopes (zero private contact PII).</li>
                   <li>Public service listings &amp; published showcase products.</li>
                   <li>Approved freelancer portfolios and published community reviews.</li>
                 </ul>
               </div>
-              <div className="rounded-xl border-2 border-black bg-vorksy-yellow p-4">
+              <div className="rounded-xl border border-spatial-cyan/25 bg-vorksy-yellow p-4">
                 <div className="flex items-center gap-2">
                   <Lock className="h-4 w-4" aria-hidden="true" />
                   <h3 className="font-heading text-sm font-black uppercase">Private Information</h3>
                 </div>
-                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs font-medium text-black">
+                <ul className="mt-2 list-disc space-y-1 pl-4 text-xs font-medium text-spatial-text">
                   <li>Passwords, Argon2id hashes, TOTP secrets, and session tokens.</li>
                   <li>Customer phone numbers &amp; street addresses (revealed strictly under BR-004 application rules).</li>
                   <li>Private project attachments, payment credentials, and admin audit records.</li>
                 </ul>
               </div>
             </div>
-            <p className="mt-3 text-xs font-semibold text-neutral-800">
+            <p className="mt-3 text-xs font-semibold text-spatial-secondary">
               Uploading a file to VORKSY does not automatically grant permission to publish it
               publicly. Public display requires explicit approval and visibility consent.
             </p>
           </article>
 
-          <article id="uploaded-data" className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal">
-            <h2 className="font-heading text-xl font-black uppercase text-black">
+          <article id="uploaded-data" className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
+            <h2 className="font-heading text-xl font-black uppercase text-spatial-text">
               3.4 Uploaded Data &amp; Document Usage
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-800">
+            <p className="mt-2 text-sm leading-relaxed text-spatial-secondary">
               Uploaded site drawings, reference photos, and deliverables enter private quarantine
               storage (`quarantine/`) and are scanned before clean-object access (`clean/`). Only the
               uploading owner, authorized Project Reviewers during moderation, and assigned
@@ -188,11 +188,11 @@ export default function PrivacyPolicyPage() {
             </p>
           </article>
 
-          <article id="reviews-policy" className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal">
-            <h2 className="font-heading text-xl font-black uppercase text-black">
+          <article id="reviews-policy" className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
+            <h2 className="font-heading text-xl font-black uppercase text-spatial-text">
               3.5 Reviews, Ratings &amp; Testimonials
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-800">
+            <p className="mt-2 text-sm leading-relaxed text-spatial-secondary">
               Contract parties can submit 5-dimension mutual reviews under a 14-day blind-reveal
               window, and visitors/clients may post public service feedback on the landing page.
               Fake, misleading, abusive, or defamatory reviews are prohibited, and personal contact
@@ -201,11 +201,11 @@ export default function PrivacyPolicyPage() {
             </p>
           </article>
 
-          <article id="data-sharing" className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal">
-            <h2 className="font-heading text-xl font-black uppercase text-black">
+          <article id="data-sharing" className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
+            <h2 className="font-heading text-xl font-black uppercase text-spatial-text">
               3.6 Data Sharing
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-800">
+            <p className="mt-2 text-sm leading-relaxed text-spatial-secondary">
               VORKSY shares necessary project information only with assigned freelancers/clients,
               authorized administrators, payment processors (such as Razorpay), hosting/cloud
               infrastructure providers (Vercel, Render, Neon, AWS), and legal authorities when
@@ -213,14 +213,14 @@ export default function PrivacyPolicyPage() {
             </p>
           </article>
 
-          <article id="data-security" className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal">
+          <article id="data-security" className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-5 w-5 text-vorksy-orange" aria-hidden="true" />
-              <h2 className="font-heading text-xl font-black uppercase text-black">
+              <h2 className="font-heading text-xl font-black uppercase text-spatial-text">
                 3.7 Data Security
               </h2>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-800">
+            <p className="mt-2 text-sm leading-relaxed text-spatial-secondary">
               Implemented safeguards include Argon2id password hashing, RS256 JWT access tokens with
               `HttpOnly` refresh rotation, PostgreSQL Row-Level Security (`vorksy_app_rw` with
               `NOBYPASSRLS`), append-only audit triggers, TLS encryption in transit, PyOTP Admin MFA,
@@ -229,11 +229,11 @@ export default function PrivacyPolicyPage() {
             </p>
           </article>
 
-          <article id="retention-deletion" className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal">
-            <h2 className="font-heading text-xl font-black uppercase text-black">
+          <article id="retention-deletion" className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
+            <h2 className="font-heading text-xl font-black uppercase text-spatial-text">
               3.8 Data Retention &amp; Deletion
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-800">
+            <p className="mt-2 text-sm leading-relaxed text-spatial-secondary">
               Account, project, payment, security log, and uploaded file records are retained while
               your account is active and as required for financial accounting, dispute resolution,
               and legal compliance. Users may request data correction, access, or account deletion
@@ -242,11 +242,11 @@ export default function PrivacyPolicyPage() {
             </p>
           </article>
 
-          <article id="cookies" className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal">
-            <h2 className="font-heading text-xl font-black uppercase text-black">
+          <article id="cookies" className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
+            <h2 className="font-heading text-xl font-black uppercase text-spatial-text">
               3.9 Cookies &amp; Session Technologies
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-800">
+            <p className="mt-2 text-sm leading-relaxed text-spatial-secondary">
               VORKSY uses strictly necessary cookies for authentication refresh (`HttpOnly`), CSRF
               double-submit protection (`vorksy_csrf_token`), and non-secret UI role routing
               (`vorksy_session`, `vorksy_role`). VORKSY does not deploy third-party advertising
@@ -254,27 +254,27 @@ export default function PrivacyPolicyPage() {
             </p>
           </article>
 
-          <article id="privacy-contact" className="rounded-2xl border-2 border-black bg-vorksy-yellow p-6 shadow-brutal">
-            <h2 className="font-heading text-xl font-black uppercase text-black">
+          <article id="privacy-contact" className="rounded-2xl border border-spatial-cyan/25 bg-vorksy-yellow p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
+            <h2 className="font-heading text-xl font-black uppercase text-spatial-text">
               3.10 Privacy &amp; Grievance Contact
             </h2>
-            <p className="mt-2 text-sm text-black/90">
+            <p className="mt-2 text-sm text-spatial-secondary">
               For privacy inquiries, data access/correction requests, or grievance escalation,
               contact our administrator-managed support desk:
             </p>
-            <p className="mt-2 font-mono text-sm font-bold text-black">
+            <p className="mt-2 font-mono text-sm font-bold text-spatial-text">
               support@vorksy.com (Administrator-Configurable Support Contact)
             </p>
           </article>
 
-          <article id="applicable-law" className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal">
+          <article id="applicable-law" className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
             <div className="flex items-center gap-2">
               <Scale className="h-5 w-5 text-vorksy-orange" aria-hidden="true" />
-              <h2 className="font-heading text-xl font-black uppercase text-black">
+              <h2 className="font-heading text-xl font-black uppercase text-spatial-text">
                 3.11 Applicable Law &amp; Legal Review Notice
               </h2>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-neutral-800">
+            <p className="mt-2 text-sm leading-relaxed text-spatial-secondary">
               VORKSY initially serves users in India and is structured with reference to the Digital
               Personal Data Protection Act, 2023 (DPDPA) and the Information Technology Act, 2000.
               Publication of this policy document does not itself constitute legal certification;

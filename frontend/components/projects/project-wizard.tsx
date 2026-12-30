@@ -461,7 +461,7 @@ export function ProjectWizard({ initialProjectId }: { initialProjectId?: string 
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-white p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border glass-panel-3d p-4 shadow-sm">
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="font-heading text-xl font-bold text-brand-primary">
@@ -526,7 +526,7 @@ export function ProjectWizard({ initialProjectId }: { initialProjectId?: string 
                   ? "border-brand-primary bg-brand-primary text-white"
                   : completed
                     ? "border-brand-teal/40 bg-brand-teal/10 text-brand-primary"
-                    : "border-border bg-white text-brand-secondary hover:bg-brand-surface",
+                    : "border-border glass-panel-3d text-brand-secondary hover:bg-brand-surface",
               )}
             >
               <span className="truncate">
@@ -539,7 +539,7 @@ export function ProjectWizard({ initialProjectId }: { initialProjectId?: string 
       </nav>
 
       {/* Active Step Form */}
-      <div className="rounded-lg border border-border bg-white p-6 shadow-sm space-y-6">
+      <div className="rounded-lg border border-border glass-panel-3d p-6 shadow-sm space-y-6">
         <div className="border-b border-border pb-3">
           <h2 className="font-heading text-lg font-semibold text-brand-primary">
             Step {activeStep} of 8 — {PROJECT_WIZARD_STEPS[activeStep - 1]?.title}

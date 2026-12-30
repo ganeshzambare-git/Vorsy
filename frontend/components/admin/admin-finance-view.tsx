@@ -141,7 +141,7 @@ export function AdminFinanceView() {
             disputes (5-minute MFA step-up enforced server-side).
           </p>
         </div>
-        <div className="rounded-md border border-border bg-white px-4 py-2 text-right shadow-sm">
+        <div className="rounded-md border border-border glass-panel-3d px-4 py-2 text-right shadow-sm">
           <p className="text-[11px] uppercase tracking-wider text-muted-foreground">
             Ledger Integrity
           </p>
@@ -182,7 +182,7 @@ export function AdminFinanceView() {
       {resolveTarget ? (
         <form
           onSubmit={handleResolveDispute}
-          className="space-y-4 rounded-lg border-2 border-brand-teal bg-white p-5 shadow-md"
+          className="space-y-4 rounded-lg border-2 border-brand-teal glass-panel-3d p-5 shadow-md"
         >
           <h2 className="font-heading text-lg font-semibold text-brand-primary">
             Resolve Dispute ({resolveTarget.reason_code})
@@ -202,7 +202,7 @@ export function AdminFinanceView() {
                       | "closed",
                   )
                 }
-                className="mt-1 h-10 w-full rounded-md border border-input bg-white px-3 text-sm"
+                className="mt-1 h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm"
               >
                 <option value="resolved_freelancer">Release Escrow to Freelancer</option>
                 <option value="resolved_client">Refund Client</option>
@@ -274,7 +274,7 @@ export function AdminFinanceView() {
             summary.recent_payouts.map((pout) => (
               <div
                 key={pout.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-white p-4 shadow-sm"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border glass-panel-3d p-4 shadow-sm"
               >
                 <div>
                   <div className="flex items-center gap-2">
@@ -311,7 +311,7 @@ export function AdminFinanceView() {
             disputes.map((d) => (
               <div
                 key={d.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-white p-4 shadow-sm"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border glass-panel-3d p-4 shadow-sm"
               >
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
@@ -346,7 +346,7 @@ export function AdminFinanceView() {
             summary.recent_payments.map((pay) => (
               <div
                 key={pay.id}
-                className="flex items-center justify-between rounded-lg border border-border bg-white p-4 shadow-sm"
+                className="flex items-center justify-between rounded-lg border border-border glass-panel-3d p-4 shadow-sm"
               >
                 <div>
                   <span className="font-mono text-xs font-semibold text-brand-primary">

@@ -70,7 +70,7 @@ export function OtpInput({
             }
           }}
           className={cn(
-            "h-11 w-10 rounded-md border bg-white text-center font-mono text-base font-semibold text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent disabled:opacity-50",
+            "h-11 w-10 rounded-md border glass-panel-3d text-center font-mono text-base font-semibold text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent disabled:opacity-50",
             hasError ? "border-destructive" : "border-input",
           )}
         />

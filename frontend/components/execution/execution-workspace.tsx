@@ -166,7 +166,7 @@ function MilestoneCard({
   };
 
   return (
-    <div className="space-y-4 rounded-lg border border-border bg-white p-5 shadow-sm">
+    <div className="space-y-4 rounded-lg border border-border glass-panel-3d p-5 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -220,7 +220,7 @@ function MilestoneCard({
                   {sub.evidence_attachments.map((att) => (
                     <div
                       key={att.id}
-                      className="flex items-center gap-2 rounded border border-border bg-white px-2.5 py-1 text-xs"
+                      className="flex items-center gap-2 rounded border border-border glass-panel-3d px-2.5 py-1 text-xs"
                     >
                       <FileCheck2 className="h-3.5 w-3.5 text-brand-teal" aria-hidden="true" />
                       <span>{att.original_filename}</span>
@@ -255,7 +255,7 @@ function MilestoneCard({
             value={summary}
             onChange={(e) => setSummary(e.target.value)}
             placeholder="Summarize completed work, test readings, site sign-offs, and deliverable files..."
-            className="w-full rounded-md border border-input bg-white p-3 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+            className="w-full rounded-md border border-input glass-panel-3d p-3 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
           />
 
           <QuarantineUploader
@@ -442,7 +442,7 @@ export function ExecutionWorkspace({ mode, resourceId }: ExecutionWorkspaceProps
 
       {bundles.map((bundle) => (
         <section key={bundle.assignment_id} className="space-y-4">
-          <div className="rounded-lg border border-border bg-white p-6 shadow-sm">
+          <div className="rounded-lg border border-border glass-panel-3d p-6 shadow-sm">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -499,8 +499,8 @@ export function ExecutionWorkspace({ mode, resourceId }: ExecutionWorkspaceProps
                       isDone
                         ? "rounded-xl border-2 border-brand-teal bg-brand-unlocked p-3.5"
                         : isActive
-                          ? "rounded-xl border-2 border-brand-primary bg-white p-3.5 shadow-sm"
-                          : "rounded-xl border border-outline-variant bg-white p-3.5"
+                          ? "rounded-xl border-2 border-brand-primary glass-panel-3d p-3.5 shadow-sm"
+                          : "rounded-xl border border-outline-variant glass-panel-3d p-3.5"
                     }
                   >
                     <div className="flex items-center justify-between gap-2">

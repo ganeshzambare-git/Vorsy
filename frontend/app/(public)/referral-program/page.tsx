@@ -41,14 +41,14 @@ const REFERRAL_FAQS = [
 
 export default function ReferralProgramPage() {
   return (
-    <div className="-mx-4 -my-8 bg-vorksy-cream text-black sm:-mx-6 lg:-mx-8">
-      <section className="bg-black text-white">
+    <div className="-mx-4 -my-8 bg-spatial-blue/55 text-spatial-text backdrop-blur-sm sm:-mx-6 lg:-mx-8">
+      <section className="bg-spatial-navy/45 text-spatial-text backdrop-blur-[2px]">
           <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
             <div className="flex flex-wrap items-center gap-3">
-              <Badge className="border-2 border-black bg-vorksy-lime px-3 py-1 text-xs font-extrabold uppercase text-black">
+              <Badge className="border border-spatial-cyan/25 bg-vorksy-lime px-3 py-1 text-xs font-extrabold uppercase text-spatial-text">
                 COMING SOON
               </Badge>
-              <Badge className="border-2 border-black bg-vorksy-yellow px-3 py-1 text-xs font-extrabold uppercase text-black">
+              <Badge className="border border-spatial-cyan/25 bg-vorksy-yellow px-3 py-1 text-xs font-extrabold uppercase text-spatial-text">
                 REWARD AMOUNT — DISCLOSED SOON
               </Badge>
             </div>
@@ -78,30 +78,30 @@ export default function ReferralProgramPage() {
         </section>
 
         <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="mb-8 rounded-2xl border-2 border-black bg-vorksy-yellow p-6 shadow-brutal">
+          <div className="mb-8 rounded-2xl border border-spatial-cyan/25 bg-vorksy-yellow p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-start gap-3">
-                <Gift className="mt-1 h-7 w-7 shrink-0 text-black" aria-hidden="true" />
+                <Gift className="mt-1 h-7 w-7 shrink-0 text-spatial-text" aria-hidden="true" />
                 <div>
-                  <p className="text-xs font-extrabold uppercase tracking-wider text-black">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-spatial-text">
                     Program Status: Pre-Launch Announcement
                   </p>
-                  <h2 className="mt-1 font-heading text-2xl font-black text-black">
+                  <h2 className="mt-1 font-heading text-2xl font-black text-spatial-text">
                     REWARD AMOUNT — DISCLOSED SOON
                   </h2>
-                  <p className="mt-1 text-sm text-black/85">
+                  <p className="mt-1 text-sm text-spatial-text/85">
                     Referral rewards are configurable by VORKSY administrators and will only become
                     claimable after official activation and policy publication.
                   </p>
                 </div>
               </div>
-              <span className="rounded-lg border-2 border-black bg-vorksy-lime px-4 py-2 font-heading text-sm font-black uppercase text-black">
+              <span className="rounded-lg border border-spatial-cyan/25 bg-vorksy-lime px-4 py-2 font-heading text-sm font-black uppercase text-spatial-text">
                 COMING SOON
               </span>
             </div>
           </div>
 
-          <h2 className="font-heading text-2xl font-black uppercase text-black sm:text-3xl">
+          <h2 className="font-heading text-2xl font-black uppercase text-spatial-text sm:text-3xl">
             Who Can Participate &amp; How Referrals Work
           </h2>
           <div className="mt-6 grid gap-6 md:grid-cols-3">
@@ -110,15 +110,15 @@ export default function ReferralProgramPage() {
               return (
                 <div
                   key={item.title}
-                  className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal"
+                  className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1"
                 >
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border-2 border-black bg-vorksy-lime text-black">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-spatial-cyan/25 bg-vorksy-lime text-slate-950">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </div>
-                  <h3 className="mt-4 font-heading text-lg font-extrabold text-black">
+                  <h3 className="mt-4 font-heading text-lg font-extrabold text-spatial-text">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-neutral-700">{item.body}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-spatial-secondary">{item.body}</p>
                 </div>
               );
             })}
@@ -126,10 +126,10 @@ export default function ReferralProgramPage() {
         </section>
 
         <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal sm:p-8">
+          <div className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1 sm:p-8">
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-5 w-5 text-vorksy-orange" aria-hidden="true" />
-              <h2 className="font-heading text-xl font-black uppercase text-black">
+              <h2 className="font-heading text-xl font-black uppercase text-spatial-text">
                 Referral Program FAQ
               </h2>
             </div>
@@ -137,10 +137,10 @@ export default function ReferralProgramPage() {
               {REFERRAL_FAQS.map((faq) => (
                 <div
                   key={faq.q}
-                  className="rounded-xl border border-black/15 bg-vorksy-cream p-4"
+                  className="rounded-xl border border-spatial-cyan/20 bg-spatial-blue/55 p-4"
                 >
-                  <h3 className="font-heading text-sm font-bold text-black">{faq.q}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-neutral-700">{faq.a}</p>
+                  <h3 className="font-heading text-sm font-bold text-spatial-text">{faq.q}</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-spatial-secondary">{faq.a}</p>
                 </div>
               ))}
             </div>

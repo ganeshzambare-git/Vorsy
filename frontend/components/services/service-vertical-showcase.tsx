@@ -67,7 +67,7 @@ export function ServiceVerticalShowcase({ verticalKey }: { verticalKey: ServiceV
                 <Icon className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
                 {vertical.deliveryModeLabel}
               </Badge>
-              <Badge variant="neutral" className="border-white/20 bg-white/10 text-white">
+              <Badge variant="neutral" className="border-white/20 glass-panel-3d/10 text-white">
                 5-Constraint Verified Intake
               </Badge>
             </div>

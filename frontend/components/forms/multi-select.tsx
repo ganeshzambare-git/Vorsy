@@ -39,7 +39,7 @@ export function MultiSelect({
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="flex h-10 w-full items-center justify-between rounded-md border border-input bg-white px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+        className="flex h-10 w-full items-center justify-between rounded-md border border-input glass-panel-3d px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
       >
         <span className={cn(!selected.length && "text-muted-foreground")}>
           {selected.length ? `${selected.length} selected` : placeholder}
@@ -72,7 +72,7 @@ export function MultiSelect({
         <div
           role="listbox"
           aria-multiselectable="true"
-          className="absolute z-40 mt-1 max-h-56 w-full overflow-auto rounded-md border border-border bg-white p-2 shadow-lg"
+          className="absolute z-40 mt-1 max-h-56 w-full overflow-auto rounded-md border border-border glass-panel-3d p-2 shadow-lg"
         >
           {options.map((opt) => {
             const checked = selected.includes(opt.value);

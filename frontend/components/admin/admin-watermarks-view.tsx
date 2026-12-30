@@ -266,7 +266,7 @@ export function AdminWatermarksView() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <div className="space-y-4 rounded-xl border border-border bg-white p-5 shadow-sm lg:col-span-6">
+        <div className="space-y-4 rounded-xl border border-border glass-panel-3d p-5 shadow-sm lg:col-span-6">
           <h2 className="font-heading text-base font-bold text-brand-primary">
             {selectedId ? "Edit Watermark Configuration" : "Create Watermark Configuration"}
           </h2>
@@ -292,7 +292,7 @@ export function AdminWatermarksView() {
                       e.target.value as "text" | "logo" | "sponsor" | "combined",
                     )
                   }
-                  className="flex h-10 w-full rounded-md border border-input bg-white px-3 text-sm"
+                  className="flex h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm"
                 >
                   <option value="combined">Combined (Logo + Text + Sponsor)</option>
                   <option value="logo">Logo Only</option>
@@ -318,7 +318,7 @@ export function AdminWatermarksView() {
                         | "center",
                     )
                   }
-                  className="flex h-10 w-full rounded-md border border-input bg-white px-3 text-sm"
+                  className="flex h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm"
                 >
                   <option value="bottom-right">Bottom Right</option>
                   <option value="bottom-left">Bottom Left</option>
@@ -335,7 +335,7 @@ export function AdminWatermarksView() {
                   onChange={(e) =>
                     setScope(e.target.value as "product" | "service" | "showcase")
                   }
-                  className="flex h-10 w-full rounded-md border border-input bg-white px-3 text-sm"
+                  className="flex h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm"
                 >
                   <option value="product">Product Images</option>
                   <option value="service">Service Images</option>
@@ -356,7 +356,7 @@ export function AdminWatermarksView() {
                         | "it-solutions",
                     )
                   }
-                  className="flex h-10 w-full rounded-md border border-input bg-white px-3 text-sm"
+                  className="flex h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm"
                 >
                   <option value="">Global (All Services)</option>
                   <option value="electrical">Electrical Services (Sponsor Eligible)</option>
@@ -518,7 +518,7 @@ export function AdminWatermarksView() {
           ) : null}
         </div>
 
-        <div className="space-y-4 rounded-xl border border-border bg-white p-5 shadow-sm lg:col-span-6">
+        <div className="space-y-4 rounded-xl border border-border glass-panel-3d p-5 shadow-sm lg:col-span-6">
           <div className="flex items-center justify-between">
             <h2 className="font-heading text-base font-bold text-brand-primary">
               Authentic Server-Rendered Comparison

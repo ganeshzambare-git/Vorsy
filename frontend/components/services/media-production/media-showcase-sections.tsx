@@ -240,7 +240,7 @@ export function MediaShowcaseSections({
           {PHOTOGRAPHY_CARDS.map((card) => (
             <Card
               key={card.title}
-              className="flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-black bg-white shadow-brutal"
+              className="flex flex-col justify-between overflow-hidden rounded-2xl border border-spatial-cyan/25 glass-panel-3d shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1"
             >
               <div>
                 <div className="p-4 pb-0">
@@ -249,14 +249,14 @@ export function MediaShowcaseSections({
                 <CardHeader>
                   <div className="flex items-center gap-2">
                     <Camera className="h-4 w-4 text-vorksy-orange" aria-hidden="true" />
-                    <Badge className="border-2 border-black bg-vorksy-yellow text-xs font-extrabold uppercase text-black">
+                    <Badge className="border border-spatial-cyan/25 bg-vorksy-yellow text-xs font-extrabold uppercase text-spatial-text">
                       {card.presetType}
                     </Badge>
                   </div>
-                  <CardTitle className="pt-1 font-heading text-base font-black uppercase text-black">
+                  <CardTitle className="pt-1 font-heading text-base font-black uppercase text-spatial-text">
                     {card.title}
                   </CardTitle>
-                  <CardDescription className="text-neutral-700">{card.description}</CardDescription>
+                  <CardDescription className="text-spatial-secondary">{card.description}</CardDescription>
                 </CardHeader>
               </div>
               <CardFooter>
@@ -275,13 +275,13 @@ export function MediaShowcaseSections({
         </div>
 
         {/* Model Photoshoot Reference Gallery */}
-        <div className="rounded-2xl border-2 border-black bg-vorksy-yellow p-5 shadow-brutal sm:p-6">
+        <div className="rounded-2xl border border-spatial-cyan/25 bg-vorksy-yellow p-5 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1 sm:p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-heading text-lg font-black uppercase text-black">
+              <h3 className="font-heading text-lg font-black uppercase text-spatial-text">
                 Model Photoshoot Reference Gallery
               </h3>
-              <p className="text-xs font-medium text-black/80">
+              <p className="text-xs font-medium text-spatial-secondary">
                 Editorial, studio, and campaign lookbook photography styles available on VORKSY.
               </p>
             </div>
@@ -298,10 +298,10 @@ export function MediaShowcaseSections({
             {MODEL_PHOTOSHOOT_GALLERY.map((shot) => (
               <figure
                 key={shot.src}
-                className="overflow-hidden rounded-xl border-2 border-black bg-white shadow-brutal"
+                className="overflow-hidden rounded-xl border border-spatial-cyan/25 glass-panel-3d shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1"
               >
                 <ResponsiveImage src={shot.src} alt={shot.alt} aspectRatio="4/3" />
-                <figcaption className="border-t-2 border-black bg-white px-3 py-2 text-xs font-bold uppercase text-black">
+                <figcaption className="border-t-2 border-spatial-cyan/30 glass-panel-3d px-3 py-2 text-xs font-bold uppercase text-spatial-text">
                   {shot.caption}
                 </figcaption>
               </figure>
@@ -313,7 +313,7 @@ export function MediaShowcaseSections({
       {/* 5.5 Post-Production & Editing-Only Distinction */}
       <section
         aria-labelledby="post-production-heading"
-        className="rounded-2xl border border-brand-teal/30 bg-white p-6 shadow-subtle sm:p-8"
+        className="rounded-2xl border border-brand-teal/30 glass-panel-3d p-6 shadow-subtle sm:p-8"
       >
         <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
           <div className="space-y-3 lg:col-span-5">

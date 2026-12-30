@@ -134,7 +134,7 @@ export function AdminDisputesView() {
       {resolveTarget ? (
         <form
           onSubmit={handleResolve}
-          className="space-y-3 rounded-lg border border-teal-300 bg-white p-5 shadow-md"
+          className="space-y-3 rounded-lg border border-teal-300 glass-panel-3d p-5 shadow-md"
         >
           <h2 className="font-heading text-base font-bold text-brand-primary">
             Resolve Dispute ({resolveTarget.reason_code.replace(/_/g, " ")})
@@ -153,7 +153,7 @@ export function AdminDisputesView() {
                     | "closed",
                 )
               }
-              className="mt-1 w-full rounded-md border border-border bg-white px-3 py-2 text-sm"
+              className="mt-1 w-full rounded-md border border-border glass-panel-3d px-3 py-2 text-sm"
             >
               <option value="resolved_freelancer">Award Freelancer (Release Payout)</option>
               <option value="resolved_client">Refund Client (Escrow Reversal)</option>
@@ -215,7 +215,7 @@ export function AdminDisputesView() {
           {disputes.map((d) => (
             <div
               key={d.id}
-              className="space-y-3 rounded-lg border border-border bg-white p-4 shadow-sm"
+              className="space-y-3 rounded-lg border border-border glass-panel-3d p-4 shadow-sm"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">

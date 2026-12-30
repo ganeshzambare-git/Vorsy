@@ -183,7 +183,7 @@ export function PublicProjectDetailView({ projectId }: { projectId: string }) {
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: Full Approved Public Brief */}
         <div className="space-y-6 lg:col-span-7">
-          <div className="rounded-lg border border-border bg-white p-6 shadow-sm">
+          <div className="rounded-lg border border-border glass-panel-3d p-6 shadow-sm">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="rounded bg-brand-surface px-2.5 py-1 font-mono text-xs font-semibold text-brand-teal">
@@ -319,7 +319,7 @@ export function PublicProjectDetailView({ projectId }: { projectId: string }) {
           </div>
 
           {project.attachments.length > 0 ? (
-            <div className="rounded-lg border border-border bg-white p-6 shadow-sm">
+            <div className="rounded-lg border border-border glass-panel-3d p-6 shadow-sm">
               <h2 className="font-heading text-base font-semibold text-brand-primary">
                 Verified Project Attachments
               </h2>
@@ -360,7 +360,7 @@ export function PublicProjectDetailView({ projectId }: { projectId: string }) {
 
         {/* Right: Application Submission & BR-004 Immediate Contact Reveal */}
         <div className="space-y-6 lg:col-span-5">
-          <div className="rounded-lg border border-border bg-white p-6 shadow-sm">
+          <div className="rounded-lg border border-border glass-panel-3d p-6 shadow-sm">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-heading text-lg font-semibold text-brand-primary">
                 Client Summary
@@ -379,7 +379,7 @@ export function PublicProjectDetailView({ projectId }: { projectId: string }) {
           </div>
 
           {user === null ? (
-            <div className="rounded-lg border border-border bg-white p-6 shadow-sm">
+            <div className="rounded-lg border border-border glass-panel-3d p-6 shadow-sm">
               <h2 className="font-heading text-lg font-semibold text-brand-primary">
                 Apply to This Project
               </h2>
@@ -399,7 +399,7 @@ export function PublicProjectDetailView({ projectId }: { projectId: string }) {
               </div>
             </div>
           ) : user.account_type !== "freelancer" ? (
-            <div className="rounded-lg border border-border bg-white p-6 shadow-sm">
+            <div className="rounded-lg border border-border glass-panel-3d p-6 shadow-sm">
               <h2 className="font-heading text-lg font-semibold text-brand-primary">
                 Freelancer Proposals Only
               </h2>
@@ -418,7 +418,7 @@ export function PublicProjectDetailView({ projectId }: { projectId: string }) {
             </div>
           ) : myApplication ? (
             <div className="space-y-4">
-              <div className="rounded-lg border border-border bg-white p-6 shadow-sm">
+              <div className="rounded-lg border border-border glass-panel-3d p-6 shadow-sm">
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="font-heading text-lg font-semibold text-brand-primary">
                     Your Submitted Proposal
@@ -444,7 +444,7 @@ export function PublicProjectDetailView({ projectId }: { projectId: string }) {
                 ) : null}
               </div>
 
-              <div className="rounded-lg border border-border bg-white p-6 shadow-sm">
+              <div className="rounded-lg border border-border glass-panel-3d p-6 shadow-sm">
                 <div className="flex items-center justify-between gap-2">
                   <div>
                     <h3 className="font-heading text-base font-semibold text-brand-primary">
@@ -493,7 +493,7 @@ export function PublicProjectDetailView({ projectId }: { projectId: string }) {
             <form
               onSubmit={form.handleSubmit(handleApply)}
               noValidate
-              className="space-y-4 rounded-lg border border-border bg-white p-6 shadow-sm"
+              className="space-y-4 rounded-lg border border-border glass-panel-3d p-6 shadow-sm"
             >
               <div>
                 <h2 className="font-heading text-lg font-semibold text-brand-primary">
@@ -512,7 +512,7 @@ export function PublicProjectDetailView({ projectId }: { projectId: string }) {
                   rows={5}
                   {...form.register("cover_letter")}
                   placeholder="Describe your relevant work history, certifications, site readiness, and execution approach..."
-                  className="mt-1 w-full rounded-md border border-input bg-white p-3 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                  className="mt-1 w-full rounded-md border border-input glass-panel-3d p-3 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
                 />
                 {form.formState.errors.cover_letter ? (
                   <p role="alert" className="mt-1 text-xs text-red-700">

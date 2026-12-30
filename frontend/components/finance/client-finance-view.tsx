@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 
 export function ClientFinanceView() {
   return (
-    <div className="rounded-xl border border-border bg-white p-6 text-center shadow-sm">
+    <div className="rounded-xl border border-border glass-panel-3d p-6 text-center shadow-sm">
       <Lock className="mx-auto h-8 w-8 text-brand-primary" aria-hidden="true" />
       <h2 className="mt-3 font-heading text-lg font-bold text-brand-primary">
         Financial Details Restricted

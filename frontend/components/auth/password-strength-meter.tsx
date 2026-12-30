@@ -15,7 +15,7 @@ export function PasswordStrengthMeter({ password }: { password: string }) {
   const pct = (passed / RULES.length) * 100;
 
   return (
-    <div className="space-y-2 rounded-md border border-border bg-brand-surface/60 p-3">
+    <div className="space-y-2 rounded-md border border-border bg-spatial-navy/45/60 p-3">
       <div className="flex items-center justify-between text-xs">
         <span className="font-medium text-brand-primary">Password strength</span>
         <span className="font-mono text-muted-foreground">

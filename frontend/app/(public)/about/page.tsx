@@ -58,10 +58,10 @@ const LEADERSHIP_TEAM: readonly TeamMemberProfile[] = [
 
 export default function AboutPage() {
   return (
-    <div className="-mx-4 -my-8 bg-vorksy-cream text-black sm:-mx-6 lg:-mx-8">
-      <section className="bg-black text-white">
+    <div className="-mx-4 -my-8 bg-spatial-blue/55 text-spatial-text backdrop-blur-sm sm:-mx-6 lg:-mx-8">
+      <section className="bg-spatial-navy/45 text-spatial-text backdrop-blur-[2px]">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-          <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black">
+          <Badge className="border border-spatial-cyan/25 bg-vorksy-lime font-extrabold uppercase text-spatial-text">
             About VORKSY
           </Badge>
           <h1 className="mt-4 max-w-4xl font-heading text-3xl font-black uppercase tracking-tight sm:text-5xl">
@@ -79,17 +79,17 @@ export default function AboutPage() {
       <section className="mx-auto max-w-6xl space-y-12 px-4 py-12 sm:px-6 lg:px-8">
         {/* Mission & Vision */}
         <div className="grid gap-6 md:grid-cols-2">
-          <article className="rounded-2xl border-2 border-black bg-vorksy-yellow p-6 shadow-brutal">
-            <h2 className="font-heading text-xl font-black uppercase text-black">Our Mission</h2>
-            <p className="mt-2 text-sm leading-relaxed text-black/90">
+          <article className="rounded-2xl border border-spatial-cyan/25 bg-vorksy-yellow p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
+            <h2 className="font-heading text-xl font-black uppercase text-spatial-text">Our Mission</h2>
+            <p className="mt-2 text-sm leading-relaxed text-spatial-secondary">
               To make professional services and project opportunities more accessible by connecting
               customers and skilled talent through a structured and trustworthy digital platform.
             </p>
           </article>
 
-          <article className="rounded-2xl border-2 border-black bg-vorksy-lime p-6 shadow-brutal">
-            <h2 className="font-heading text-xl font-black uppercase text-black">Our Vision</h2>
-            <p className="mt-2 text-sm leading-relaxed text-black/90">
+          <article className="rounded-2xl border border-spatial-cyan/25 bg-vorksy-lime p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
+            <h2 className="font-heading text-xl font-black uppercase text-spatial-text">Our Vision</h2>
+            <p className="mt-2 text-sm leading-relaxed text-spatial-secondary">
               To build a scalable ecosystem where creativity, technology, professional services, and
               opportunities come together.
             </p>
@@ -97,9 +97,9 @@ export default function AboutPage() {
         </div>
 
         {/* What We Do */}
-        <div className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal sm:p-8">
-          <h2 className="font-heading text-2xl font-black uppercase text-black">What We Do</h2>
-          <p className="mt-2 text-sm leading-relaxed text-neutral-700">
+        <div className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1 sm:p-8">
+          <h2 className="font-heading text-2xl font-black uppercase text-spatial-text">What We Do</h2>
+          <p className="mt-2 text-sm leading-relaxed text-spatial-secondary">
             VORKSY focuses on three core service categories—<strong>Electrical Services</strong>,{" "}
             <strong>Media Production &amp; Photography</strong>, and{" "}
             <strong>IT, Software &amp; AI Solutions</strong>—with moderated project intake,
@@ -115,7 +115,7 @@ export default function AboutPage() {
             ].map((step, i) => (
               <div
                 key={step}
-                className="rounded-xl border-2 border-black bg-vorksy-cream p-3 text-xs font-bold text-black"
+                className="rounded-xl border border-spatial-cyan/25 bg-spatial-blue/55 p-3 text-xs font-bold text-spatial-text"
               >
                 <span className="font-mono text-vorksy-orange">0{i + 1}.</span> {step}
               </div>
@@ -126,13 +126,13 @@ export default function AboutPage() {
         {/* Five-Member Leadership Team */}
         <div id="our-team" className="space-y-5">
           <div>
-            <Badge className="border-2 border-black bg-vorksy-orange font-extrabold uppercase text-white">
+            <Badge className="border border-spatial-cyan/25 bg-vorksy-orange font-extrabold uppercase text-white">
               Leadership Team
             </Badge>
-            <h2 className="mt-2 font-heading text-2xl font-black uppercase text-black sm:text-3xl">
+            <h2 className="mt-2 font-heading text-2xl font-black uppercase text-spatial-text sm:text-3xl">
               MEET THE PEOPLE BEHIND VORKSY.
             </h2>
-            <p className="mt-1 text-xs text-neutral-700">
+            <p className="mt-1 text-xs text-spatial-secondary">
               Confirmed founder leadership and leadership seats awaiting final member details and
               official photographs.
             </p>
@@ -142,11 +142,11 @@ export default function AboutPage() {
             {LEADERSHIP_TEAM.map((member) => (
               <article
                 key={member.position}
-                className="flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-black bg-white shadow-brutal"
+                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-spatial-cyan/25 glass-panel-3d shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1"
               >
                 <div>
                   {member.photoUrl ? (
-                    <div className="relative aspect-[4/3] overflow-hidden border-b-2 border-black bg-white">
+                    <div className="relative aspect-[4/3] overflow-hidden border-b-2 border-spatial-cyan/30 glass-panel-3d">
                       <Image
                         src={member.photoUrl}
                         alt={`${member.name} — ${member.position}`}
@@ -156,12 +156,12 @@ export default function AboutPage() {
                       />
                     </div>
                   ) : (
-                    <div className="flex aspect-[4/3] flex-col items-center justify-center border-b-2 border-black bg-vorksy-cream p-4 text-center">
+                    <div className="flex aspect-[4/3] flex-col items-center justify-center border-b-2 border-spatial-cyan/30 bg-spatial-blue/55 p-4 text-center">
                       <UserRound
-                        className="h-14 w-14 text-neutral-500"
+                        className="h-14 w-14 text-spatial-muted"
                         aria-label={`${member.name} photo placeholder`}
                       />
-                      <span className="mt-2 rounded border border-black/25 bg-white px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-neutral-700">
+                      <span className="mt-2 rounded border border-spatial-cyan/30 glass-panel-3d px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-spatial-secondary">
                         Official Photo Pending
                       </span>
                     </div>
@@ -170,19 +170,19 @@ export default function AboutPage() {
                     <Badge
                       className={
                         member.confirmed
-                          ? "border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black"
-                          : "border-2 border-black bg-vorksy-yellow font-bold uppercase text-black"
+                          ? "border border-spatial-cyan/25 bg-vorksy-lime font-extrabold uppercase text-spatial-text"
+                          : "border border-spatial-cyan/25 bg-vorksy-yellow font-bold uppercase text-spatial-text"
                       }
                     >
                       {member.confirmed ? "Confirmed Leadership" : "Placeholder"}
                     </Badge>
-                    <h3 className="mt-2.5 font-heading text-lg font-black uppercase text-black">
+                    <h3 className="mt-2.5 font-heading text-lg font-black uppercase text-spatial-text">
                       {member.name}
                     </h3>
                     <p className="text-xs font-bold uppercase text-vorksy-orange">
                       {member.position}
                     </p>
-                    <p className="mt-2 text-xs leading-relaxed text-neutral-700">
+                    <p className="mt-2 text-xs leading-relaxed text-spatial-secondary">
                       {member.description}
                     </p>
                     {member.linkedinUrl && (
@@ -191,7 +191,7 @@ export default function AboutPage() {
                           href={member.linkedinUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 rounded-lg border-2 border-black bg-vorksy-yellow px-3 py-1.5 text-xs font-extrabold uppercase text-black transition-transform hover:-translate-y-0.5"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-spatial-cyan/25 bg-vorksy-yellow px-3 py-1.5 text-xs font-extrabold uppercase text-spatial-text transition-transform hover:-translate-y-0.5"
                         >
                           <Linkedin className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>LinkedIn Profile</span>

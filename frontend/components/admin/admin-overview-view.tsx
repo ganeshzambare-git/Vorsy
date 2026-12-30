@@ -128,7 +128,7 @@ export function AdminOverviewView() {
         />
       </div>
 
-      <div className="rounded-lg border border-border bg-white p-5 shadow-sm space-y-4">
+      <div className="rounded-lg border border-border glass-panel-3d p-5 shadow-sm space-y-4">
         <div className="flex items-center justify-between">
           <h2 className="font-heading text-base font-semibold text-brand-primary">
             Oldest Projects Awaiting Review

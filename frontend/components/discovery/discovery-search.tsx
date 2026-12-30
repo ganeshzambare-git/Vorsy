@@ -73,7 +73,7 @@ export function DiscoverySearch({
       noValidate
       aria-label="Service and project discovery search"
       className={cn(
-        "rounded-lg border border-border bg-white p-4 shadow-sm",
+        "rounded-lg border border-border glass-panel-3d p-4 shadow-sm",
         className,
       )}
     >

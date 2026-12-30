@@ -96,7 +96,7 @@ export function ClientPaymentsHistoryView() {
           description="Once you fund an approved project milestone via Razorpay, your receipts will appear here."
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-border bg-white shadow-sm">
+        <div className="overflow-x-auto rounded-xl border border-border glass-panel-3d shadow-sm">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-border bg-brand-surface text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               <tr>

@@ -88,7 +88,7 @@ export function FileUploader({
           {files.map((file, idx) => (
             <li
               key={`${file.name}-${idx}`}
-              className="flex items-center justify-between rounded-md border border-border bg-white px-3 py-2 text-xs"
+              className="flex items-center justify-between rounded-md border border-border glass-panel-3d px-3 py-2 text-xs"
             >
               <span className="truncate font-mono text-brand-primary">
                 {file.name} ({Math.ceil(file.size / 1024)} KB)

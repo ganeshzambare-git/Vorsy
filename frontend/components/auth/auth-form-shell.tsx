@@ -25,7 +25,7 @@ export function AuthFormShell({
       {serverError ? (
         <div
           role="alert"
-          className="rounded-xl border border-destructive/30 bg-destructive/10 px-3.5 py-2.5 text-xs font-medium text-destructive"
+          className="rounded-xl border border-red-400/40 bg-red-500/15 px-3.5 py-2.5 text-xs font-medium text-red-200"
         >
           {serverError}
         </div>
@@ -34,7 +34,7 @@ export function AuthFormShell({
       {serverSuccess ? (
         <div
           role="status"
-          className="rounded-xl border border-brand-teal/40 bg-brand-unlocked px-3.5 py-2.5 text-xs font-medium text-brand-teal"
+          className="rounded-xl border border-spatial-teal/50 bg-spatial-teal/15 px-3.5 py-2.5 text-xs font-medium text-spatial-teal-light"
         >
           {serverSuccess}
         </div>

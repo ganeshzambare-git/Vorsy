@@ -16,15 +16,15 @@ export function ServiceAuthGate({ nextPath }: { nextPath: string }) {
     <div
       role="region"
       aria-label="Sign in required to submit project"
-      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-black bg-vorksy-yellow p-4 text-black shadow-brutal"
+      className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-spatial-cyan/25 bg-vorksy-yellow p-4 text-spatial-text shadow-elevated"
     >
       <div className="flex items-start gap-2.5">
-        <Lock className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" />
+        <Lock className="mt-0.5 h-4 w-4 shrink-0 text-spatial-text" aria-hidden="true" />
         <div>
           <p className="font-heading text-sm font-black uppercase">
             Sign In or Register Required to Submit a Project
           </p>
-          <p className="text-xs font-medium text-black/80">
+          <p className="text-xs font-medium text-spatial-text/80">
             Create an account or sign in as a Customer before submitting your project brief.
           </p>
         </div>

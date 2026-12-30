@@ -111,7 +111,7 @@ export function ContractOperationsPanel({
   };
 
   return (
-    <div className="space-y-4 rounded-lg border border-border bg-white p-5 shadow-sm">
+    <div className="space-y-4 rounded-lg border border-border glass-panel-3d p-5 shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h3 className="font-heading text-base font-semibold text-brand-primary">
           Disputes &amp; Mutual Reviews
@@ -138,7 +138,7 @@ export function ContractOperationsPanel({
                 id={`disp-code-${bundle.contract_id}`}
                 value={disputeReasonCode}
                 onChange={(e) => setDisputeReasonCode(e.target.value)}
-                className="mt-1 h-10 w-full rounded-md border border-input bg-white px-3 text-sm"
+                className="mt-1 h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm"
               >
                 <option value="quality_deficiency">Quality Deficiency</option>
                 <option value="missed_deadline">Missed Deadline</option>
@@ -198,7 +198,7 @@ export function ContractOperationsPanel({
                 id={`rev-rating-${bundle.contract_id}`}
                 value={rating}
                 onChange={(e) => setRating(e.target.value)}
-                className="mt-1 h-10 w-full rounded-md border border-input bg-white px-3 text-sm"
+                className="mt-1 h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm"
               >
                 <option value="5">5 - Excellent</option>
                 <option value="4">4 - Good</option>
