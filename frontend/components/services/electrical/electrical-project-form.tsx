@@ -21,6 +21,9 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Textarea } from "@/components/ui/textarea";
 import { submitServiceVerticalProject } from "@/lib/api/service-intake";
 import {
+  ELECTRICAL_PROJECT_TYPES_BY_SCALE,
+} from "@/lib/validation/electrical/electrical-project.schema";
+import {
   ELECTRICAL_SCALES,
   evaluateElectricalForm,
   MIN_PROJECT_DESCRIPTION_CHARS,
@@ -39,6 +42,7 @@ export function ElectricalProjectForm({
   onSelectedScaleChange,
 }: ElectricalProjectFormProps) {
   const [title, setTitle] = React.useState("");
+  const [electricalProjectType, setElectricalProjectType] = React.useState("");
   const [electricalPoints, setElectricalPoints] = React.useState("");
   const [description, setDescription] = React.useState("");
   const [address, setAddress] = React.useState({
@@ -60,6 +64,7 @@ export function ElectricalProjectForm({
   const values: ElectricalFormValues = {
     title,
     siteScale: selectedScale,
+    projectType: electricalProjectType,
     electricalPoints,
     description,
     address,
@@ -99,9 +104,13 @@ export function ElectricalProjectForm({
         title: title.trim(),
         serviceMode: "onsite",
         description: description.trim(),
-        scopeOfWork: `${selectedScale} electrical project (${electricalPoints.trim()} electrical points). ${description.trim()}`,
-        additionalRequirements: `Site scale: ${selectedScale}; Electrical points: ${electricalPoints.trim()}`,
-        requiredSkills: ["Electrical Wiring", `${selectedScale} Electrical`],
+        scopeOfWork: `${selectedScale}${electricalProjectType ? ` — ${electricalProjectType}` : ""} electrical project (${electricalPoints.trim()} electrical points). ${description.trim()}`,
+        additionalRequirements: `Site scale: ${selectedScale}${electricalProjectType ? `; Electrical project type: ${electricalProjectType}` : ""}; Electrical points: ${electricalPoints.trim()}`,
+        requiredSkills: [
+          "Electrical Wiring",
+          `${selectedScale} Electrical`,
+          ...(electricalProjectType ? [electricalProjectType] : []),
+        ],
         address,
         files,
         onFilesUpdate: setFiles,
@@ -204,6 +213,47 @@ export function ElectricalProjectForm({
               />
             </FormField>
           </div>
+
+          <FormField
+            label="Electrical Project Type (Residential, Commercial & Industrial)"
+            htmlFor="electrical-project-type"
+            hint="Select the specific residential, commercial, or industrial scope for your project"
+          >
+            <div id="electrical-project-type" className="grid gap-3 md:grid-cols-3">
+              {ELECTRICAL_SCALES.map((scale) => (
+                <div
+                  key={scale}
+                  className="space-y-2 rounded-xl border border-outline-variant bg-brand-surface/40 p-3"
+                >
+                  <p className="font-mono text-[11px] font-bold uppercase text-brand-teal">
+                    {scale}
+                  </p>
+                  <div className="space-y-1.5">
+                    {ELECTRICAL_PROJECT_TYPES_BY_SCALE[scale].map((typeLabel) => {
+                      const active = electricalProjectType === typeLabel;
+                      return (
+                        <button
+                          key={typeLabel}
+                          type="button"
+                          onClick={() => {
+                            setElectricalProjectType(typeLabel);
+                            onSelectedScaleChange(scale);
+                          }}
+                          className={`w-full rounded-lg border px-2.5 py-2 text-left text-xs font-medium transition-colors ${
+                            active
+                              ? "border-brand-teal bg-brand-unlocked text-brand-primary font-semibold"
+                              : "border-outline-variant bg-white text-brand-primary hover:border-brand-teal"
+                          }`}
+                        >
+                          {typeLabel}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </FormField>
 
           <FormField
             label="Detailed Site Description"

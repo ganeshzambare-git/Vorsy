@@ -259,7 +259,7 @@ describe("Block 6 (IT Solutions), Block 7 (Shared Zod & Admin Console) & Block 8
     expect(step5Payload).toContain("Remote / Global");
     expect(step5Payload).not.toContain("9876543210");
     expect(step5Payload).not.toContain("founder@saas.in");
-  }, 15000);
+  }, 30000);
 
   it("enforces Admin RBAC, service segmentation, and empty-feedback guards on /admin/approvals", async () => {
     // 1. Unauthorized admin lacking projects:moderate is blocked

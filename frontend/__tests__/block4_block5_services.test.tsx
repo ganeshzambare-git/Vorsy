@@ -107,9 +107,24 @@ describe("Block 4 (Electrical Services) & Block 5 (Media Production)", () => {
       screen.getByRole("heading", { name: /Professional Electrical Solutions for Every Space/i }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Vinay Electrical Parts Provider/i)).toBeInTheDocument();
-    expect(screen.getByText(/Residential Electrical Services/i)).toBeInTheDocument();
-    expect(screen.getByText(/Commercial Electrical Services/i)).toBeInTheDocument();
-    expect(screen.getByText(/Industrial Electrical Services/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /Residential Electrical Services/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /Commercial Electrical Services/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: /Industrial Electrical Services/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /3BHK Full Conduit Rewiring & MCB Upgrade/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /12,000 sq\. ft\. Retail Showroom Distribution Board/i }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: /CNC 3-Phase Workspace Control Panel & Earthing Project/i }),
+    ).toBeInTheDocument();
 
     const submitBtn = screen.getByRole("button", {
       name: /Submit Electrical Project for Approval/i,

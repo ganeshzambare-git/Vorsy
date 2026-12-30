@@ -25,6 +25,14 @@ export const MEDIA_PROJECT_TYPES = [
   "Wedding Photography",
   "Pre-Wedding Shoot",
   "Raw Editing Only",
+  "Video Production",
+  "Advertising Production",
+  "Video Editing",
+  "Model Photography",
+  "Product Photography",
+  "Pre-Wedding Photography",
+  "Event Branding & Photography",
+  "Professional Portrait Photography",
 ] as const;
 export type MediaProjectType = (typeof MEDIA_PROJECT_TYPES)[number];
 
@@ -63,7 +71,7 @@ export const mediaParametersSchema = z
   .object({
     title: z.string().trim().min(5, "Project title must be at least 5 characters.").max(200),
     projectType: z.enum(MEDIA_PROJECT_TYPES, {
-      message: "Select one of the eight creative project types.",
+      message: "Select one of the creative project types.",
     }),
     duration: z.string().trim().min(1, "Select or specify the expected duration."),
     aspectRatio: z.string().trim().min(1, "Select a target aspect ratio."),

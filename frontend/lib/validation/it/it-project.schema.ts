@@ -22,6 +22,16 @@ export const IT_SOLUTION_CATEGORIES = [
   "Enterprise App",
   "Custom Application",
   "Branding & Logo Design",
+  "AI Application Development",
+  "AI Chatbot Development",
+  "AI Workflow Automation",
+  "Generative AI Applications",
+  "LLM & API Integrations",
+  "RAG Knowledge Systems",
+  "Autonomous AI Agents",
+  "Data Analytics & BI",
+  "Machine Learning Models",
+  "Enterprise AI Copilots",
 ] as const;
 export type ItSolutionCategory = (typeof IT_SOLUTION_CATEGORIES)[number];
 
@@ -69,7 +79,7 @@ export const itParametersSchema = z
   .object({
     title: z.string().trim().min(5, "Project title must be at least 5 characters.").max(200),
     solutionCategory: z.enum(IT_SOLUTION_CATEGORIES, {
-      message: "Select one of the seven approved IT solution categories.",
+      message: "Select an approved IT or AI solution category.",
     }),
     targetUsers: z
       .string()

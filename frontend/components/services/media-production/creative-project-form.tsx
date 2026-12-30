@@ -201,7 +201,7 @@ export function CreativeProjectForm({
         {/* Section A — Project Type Selector */}
         <FormSection
           title="Section A — Creative Project Type"
-          description="Select one of the eight official media formats and enter a working brief title."
+          description="Select your video production, editing, or photography service type and enter a working brief title."
         >
           <FormField
             label="Project Title"

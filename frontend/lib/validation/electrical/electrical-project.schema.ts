@@ -18,9 +18,25 @@ import {
 export const ELECTRICAL_SCALES = ["Residential", "Commercial", "Industrial"] as const;
 export type ElectricalScale = (typeof ELECTRICAL_SCALES)[number];
 
+export const ELECTRICAL_PROJECT_TYPES_BY_SCALE: Record<ElectricalScale, readonly string[]> = {
+  Residential: [
+    "3BHK Full Conduit Rewiring & MCB Upgrade",
+    "Residential Electrical Services (Safe Wiring Layouts & Distribution)",
+  ],
+  Commercial: [
+    "12,000 sq. ft. Retail Showroom Distribution Board",
+    "Commercial Electrical Services (3-Phase Load & Office Fit-outs)",
+  ],
+  Industrial: [
+    "CNC 3-Phase Workspace Control Panel & Earthing Project",
+    "Industrial Electrical Services (Switchgear & Heavy Panels)",
+  ],
+};
+
 export interface ElectricalFormValues {
   title: string;
   siteScale: ElectricalScale | "";
+  projectType?: string;
   electricalPoints: string;
   description: string;
   address: AddressInputValues;

@@ -59,6 +59,16 @@ const CATEGORY_HINTS: Record<ItSolutionCategory, string> = {
   "Enterprise App": "Detail multi-role RBAC rules, audit logs, and enterprise SSO/compliance.",
   "Custom Application": "Specify API workflows, automation triggers, and expected concurrent usage.",
   "Branding & Logo Design": "Describe visual direction, color constraints, and deliverable formats.",
+  "AI Application Development": "Describe AI user workflows, model latency/accuracy targets, and integrations.",
+  "AI Chatbot Development": "Specify support channels, knowledge sources, and human-handoff rules.",
+  "AI Workflow Automation": "Outline manual triggers, connected SaaS/DB tools, and approval steps.",
+  "Generative AI Applications": "Detail content formats, prompt guardrails, and output review flows.",
+  "LLM & API Integrations": "Specify LLM providers, token/rate limits, and backend API endpoints.",
+  "RAG Knowledge Systems": "Describe document types, vector indexing, and citation/access rules.",
+  "Autonomous AI Agents": "Define tool permissions, multi-step planning scope, and safety limits.",
+  "Data Analytics & BI": "List data sources, KPI dashboards, and scheduled reporting cadence.",
+  "Machine Learning Models": "Outline training datasets, prediction targets, and evaluation metrics.",
+  "Enterprise AI Copilots": "Detail internal team roles, RBAC data scoping, and audit requirements.",
 };
 
 export interface ItProjectFormProps {
@@ -233,7 +243,7 @@ export function ItProjectForm({
         {/* Section A — Solution Category */}
         <FormSection
           title="Section A — Solution Category & Title"
-          description="Select one of the seven approved IT solution categories and give your brief a clear title."
+          description="Select an IT, Enterprise, or AI & Data Intelligence solution category and give your brief a clear title."
         >
           <FormField
             label="Project Title"
