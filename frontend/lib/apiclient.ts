@@ -99,7 +99,15 @@ function buildUrl(path: string): string {
   if (path.startsWith("http")) {
     return path;
   }
-  return `${SITE_CONFIG.apiBaseUrl}${path.startsWith("/") ? path : `/${path}`}`;
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  if (
+    typeof window !== "undefined" &&
+    window.location.hostname !== "localhost" &&
+    window.location.hostname !== "127.0.0.1"
+  ) {
+    return `/api/v1${normalized}`;
+  }
+  return `${SITE_CONFIG.apiBaseUrl}${normalized}`;
 }
 
 async function fetchWithTimeout(

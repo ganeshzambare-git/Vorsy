@@ -6,6 +6,16 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async rewrites() {
+    const backendBase =
+      process.env.BACKEND_PROXY_TARGET ?? "https://vorsy.onrender.com";
+    return [
+      {
+        source: "/api/v1/:path*",
+        destination: `${backendBase.replace(/\/+$/, "")}/api/v1/:path*`,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
