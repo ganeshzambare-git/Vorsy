@@ -120,7 +120,7 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
   }, [publicMenuOpen]);
 
   return (
-    <header className="glass-panel-3d sticky top-0 z-40 border-b border-spatial-teal-light/20 bg-spatial-navy/85 text-spatial-text backdrop-blur-xl">
+    <header className="sticky top-0 z-30 border-b-2 border-vorksy-lime/40 bg-black text-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:h-20 sm:px-6 lg:px-8">
         <div className="flex shrink-0 items-center gap-3">
           {showSidebarToggle ? (
@@ -169,10 +169,10 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
                     aria-haspopup="menu"
                     onClick={() => setServicesOpen((prev) => !prev)}
                     className={cn(
-                      "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-bold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spatial-cyan",
+                      "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded px-2 py-1.5 text-xs font-bold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vorksy-lime",
                       serviceActive
-                        ? "text-spatial-cyan underline decoration-spatial-cyan decoration-2 underline-offset-8"
-                        : "text-spatial-secondary hover:text-spatial-teal-light",
+                        ? "text-vorksy-lime underline decoration-2 underline-offset-8"
+                        : "text-white/95 hover:text-vorksy-yellow",
                     )}
                   >
                     <span>{item.label}</span>
@@ -186,7 +186,7 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
                     <div
                       role="menu"
                       aria-label="Services submenu"
-                      className="glass-panel-3d absolute left-0 top-full z-50 mt-2 w-60 rounded-2xl border border-spatial-cyan/35 bg-spatial-surface/95 p-2 text-spatial-text shadow-elevated"
+                      className="absolute left-0 top-full z-50 mt-1 w-56 rounded-xl border-2 border-black bg-white p-1.5 text-black shadow-brutal"
                     >
                       {serviceDropdownLinks.map((sub) => (
                         <Link
@@ -195,10 +195,10 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
                           href={sub.href}
                           onClick={() => setServicesOpen(false)}
                           className={cn(
-                            "block rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-wide transition-colors",
+                            "block rounded-lg px-3 py-2 text-xs font-extrabold uppercase tracking-wide transition-colors",
                             isRouteActive(pathname, sub.href)
-                              ? "bg-spatial-cyan/20 text-spatial-cyan"
-                              : "text-spatial-secondary hover:bg-spatial-teal/15 hover:text-spatial-teal-light",
+                              ? "bg-vorksy-yellow text-black"
+                              : "text-black hover:bg-vorksy-lime",
                           )}
                         >
                           {sub.label}
@@ -215,10 +215,10 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-bold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spatial-cyan",
+                  "shrink-0 whitespace-nowrap rounded px-2 py-1.5 text-xs font-bold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vorksy-lime",
                   active
-                    ? "text-spatial-cyan underline decoration-spatial-cyan decoration-2 underline-offset-8"
-                    : "text-spatial-secondary hover:text-spatial-teal-light",
+                    ? "text-vorksy-lime underline decoration-2 underline-offset-8"
+                    : "text-white/95 hover:text-vorksy-yellow",
                 )}
               >
                 {item.label}
@@ -232,7 +232,7 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
             <>
               {authUser ? (
                 <>
-                  <span className="hidden rounded-full border border-spatial-teal-light/45 bg-spatial-surface/80 px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-spatial-teal-light sm:inline-flex">
+                  <span className="hidden rounded-full border border-vorksy-lime/60 bg-white/10 px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-vorksy-lime sm:inline-flex">
                     {roleDisplayLabel}
                   </span>
                   <Button asChild variant="yellow" size="sm">
@@ -244,9 +244,9 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
                 <>
                   <Button
                     asChild
-                    variant="secondary"
+                    variant="ghost"
                     size="sm"
-                    className="hidden px-3.5 sm:inline-flex"
+                    className="hidden rounded-lg border border-white/25 bg-white/10 px-3.5 text-white hover:bg-vorksy-yellow hover:text-black sm:inline-flex"
                   >
                     <Link href={APP_ROUTES.login}>Login</Link>
                   </Button>
@@ -254,7 +254,7 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
                     asChild
                     variant="default"
                     size="sm"
-                    className="px-3.5 font-bold sm:px-4"
+                    className="rounded-lg border-white px-3.5 font-bold shadow-none sm:px-4"
                   >
                     <Link href={APP_ROUTES.register}>
                       <span>Register</span>
@@ -290,7 +290,7 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
       </div>
 
       {role === "public" && publicMenuOpen ? (
-        <div className="border-t border-spatial-teal-light/15 bg-spatial-navy/95 px-4 py-4 backdrop-blur-xl lg:hidden">
+        <div className="border-t border-white/15 bg-black px-4 py-4 lg:hidden">
           <nav aria-label="Mobile public navigation" className="flex flex-col gap-1.5">
             {navItems.map((item) => {
               const active = isRouteActive(pathname, item.href);
@@ -300,17 +300,17 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
                     <Link
                       href={item.href}
                       onClick={() => setPublicMenuOpen(false)}
-                      className="block rounded-lg px-3 py-2 text-sm font-bold uppercase text-spatial-cyan"
+                      className="block rounded-md px-3 py-2 text-sm font-bold uppercase text-vorksy-yellow"
                     >
                       {item.label}
                     </Link>
-                    <div className="ml-3 flex flex-col gap-1 border-l-2 border-spatial-teal/50 pl-3">
+                    <div className="ml-3 flex flex-col gap-1 border-l-2 border-vorksy-lime/50 pl-3">
                       {serviceDropdownLinks.slice(1).map((sub) => (
                         <Link
                           key={sub.href}
                           href={sub.href}
                           onClick={() => setPublicMenuOpen(false)}
-                          className="rounded-md px-2 py-1.5 text-xs font-semibold uppercase text-spatial-secondary hover:text-spatial-teal-light"
+                          className="rounded-md px-2 py-1.5 text-xs font-semibold uppercase text-white/90 hover:text-vorksy-lime"
                         >
                           {sub.label}
                         </Link>
@@ -326,17 +326,15 @@ export function Header({ role = "public", showSidebarToggle = false }: HeaderPro
                   aria-current={active ? "page" : undefined}
                   onClick={() => setPublicMenuOpen(false)}
                   className={cn(
-                    "rounded-lg px-3 py-2 text-sm font-semibold uppercase transition-colors",
-                    active
-                      ? "bg-spatial-cyan/20 text-spatial-cyan"
-                      : "text-spatial-text hover:bg-spatial-surface/80",
+                    "rounded-md px-3 py-2 text-sm font-semibold uppercase transition-colors",
+                    active ? "bg-vorksy-yellow text-black" : "text-white hover:bg-white/10",
                   )}
                 >
                   {item.label}
                 </Link>
               );
             })}
-            <div className="mt-2 flex gap-2 border-t border-spatial-teal-light/15 pt-3">
+            <div className="mt-2 flex gap-2 border-t border-white/15 pt-3">
               <Button asChild variant="outline" size="sm" className="flex-1">
                 <Link href={APP_ROUTES.login} onClick={() => setPublicMenuOpen(false)}>
                   Login

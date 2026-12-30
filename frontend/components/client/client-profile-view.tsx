@@ -205,7 +205,7 @@ export function ClientProfileView() {
           <span className="font-mono text-xs font-bold text-brand-accent">01</span>
           <span className="text-xs font-semibold">Organization &amp; City</span>
         </div>
-        <div className="flex items-center gap-2.5 rounded-xl border border-outline-variant glass-panel-3d px-4 py-3 text-brand-primary">
+        <div className="flex items-center gap-2.5 rounded-xl border border-outline-variant bg-white px-4 py-3 text-brand-primary">
           <span className="font-mono text-xs font-bold text-brand-teal">02</span>
           <span className="text-xs font-semibold">GSTIN &amp; Tax Metadata</span>
         </div>
@@ -218,7 +218,7 @@ export function ClientProfileView() {
       <div className="grid gap-6 lg:grid-cols-3">
       <form
         onSubmit={form.handleSubmit(onSubmitProfile)}
-        className="space-y-5 rounded-2xl border border-outline-variant glass-panel-3d p-6 shadow-sm lg:col-span-2"
+        className="space-y-5 rounded-2xl border border-outline-variant bg-white p-6 shadow-sm lg:col-span-2"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
           <div>
@@ -353,7 +353,7 @@ export function ClientProfileView() {
         </div>
       </form>
 
-      <aside className="space-y-4 rounded-lg border border-border glass-panel-3d p-6 shadow-sm">
+      <aside className="space-y-4 rounded-lg border border-border bg-white p-6 shadow-sm">
         <div className="flex items-start gap-3 border-b border-border pb-4">
           <div className="rounded-md bg-brand-teal/10 p-2 text-brand-teal">
             <Lock className="h-5 w-5" aria-hidden="true" />

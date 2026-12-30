@@ -9,7 +9,7 @@ export interface MetricCardProps {
 
 export function MetricCard({ label, value, hint, icon }: MetricCardProps) {
   return (
-    <div className="rounded-2xl border border-outline-variant glass-panel-3d p-5 shadow-sm">
+    <div className="rounded-2xl border border-outline-variant bg-white p-5 shadow-sm">
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
         {icon ? <span className="text-brand-teal">{icon}</span> : null}

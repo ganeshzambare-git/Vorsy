@@ -32,7 +32,7 @@ export function ConstraintChecklist({
               "flex items-start gap-2 rounded-xl border p-3 text-xs",
               item.complete
                 ? "border-brand-teal/40 bg-brand-unlocked text-brand-primary"
-                : "border-outline-variant glass-panel-3d text-muted-foreground",
+                : "border-outline-variant bg-white text-muted-foreground",
             )}
           >
             {item.complete ? (

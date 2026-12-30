@@ -169,18 +169,18 @@ export function HeroSection() {
     <section
       id="hero"
       aria-labelledby="hero-heading"
-      className="relative overflow-hidden bg-spatial-navy/45 text-spatial-text backdrop-blur-[2px]"
+      className="relative overflow-hidden bg-black text-white"
     >
       <div className="mx-auto max-w-7xl px-4 pt-8 pb-6 sm:px-6 lg:px-8 lg:pt-10">
         {/* Hero Grid: Bold Headline + Collage Visuals */}
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <div className="z-10 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge className="border border-spatial-cyan/25 bg-vorksy-lime text-slate-950 px-3 py-1 text-xs font-extrabold uppercase text-spatial-text">
+              <Badge className="border-2 border-black bg-vorksy-lime px-3 py-1 text-xs font-extrabold uppercase text-black">
                 VORKSY · Where Ideas Meet Talent
               </Badge>
-              <Badge className="border border-spatial-cyan/25 bg-vorksy-yellow text-slate-950 px-3 py-1 text-xs font-extrabold uppercase text-spatial-text">
-                {cms.platform_fee_percent}% Site Referral Commission
+              <Badge className="border-2 border-black bg-vorksy-yellow px-3 py-1 text-xs font-extrabold uppercase text-black">
+                10% Site or Project Referral Commission
               </Badge>
             </div>
             <h1
@@ -210,7 +210,7 @@ export function HeroSection() {
 
           <div className="relative lg:col-span-5">
             <div className="grid grid-cols-2 gap-3">
-              <div className="relative overflow-hidden rounded-2xl border-2 border-vorksy-lime bg-spatial-surface/80">
+              <div className="relative overflow-hidden rounded-2xl border-2 border-vorksy-lime bg-neutral-900">
                 <Image
                   src="/images/media/model-photography-editorial.jpg"
                   alt="Editorial fashion, media production, and creative services on VORKSY"
@@ -219,11 +219,11 @@ export function HeroSection() {
                   priority
                   className="h-44 w-full object-cover object-top sm:h-52"
                 />
-                <span className="absolute bottom-2 left-2 rounded border border-spatial-cyan/30 bg-vorksy-yellow text-slate-950 px-2 py-0.5 text-[10px] font-black uppercase text-spatial-text">
+                <span className="absolute bottom-2 left-2 rounded border border-black bg-vorksy-yellow px-2 py-0.5 text-[10px] font-black uppercase text-black">
                   Electrical · Media
                 </span>
               </div>
-              <div className="relative mt-4 overflow-hidden rounded-2xl border-2 border-vorksy-orange bg-spatial-surface/80">
+              <div className="relative mt-4 overflow-hidden rounded-2xl border-2 border-vorksy-orange bg-neutral-900">
                 <Image
                   src="/images/it/it-hero.jpg"
                   alt="AI development, software engineering, and enterprise IT solutions on VORKSY"
@@ -231,7 +231,7 @@ export function HeroSection() {
                   height={320}
                   className="h-44 w-full object-cover sm:h-52"
                 />
-                <span className="absolute bottom-2 left-2 rounded border border-spatial-cyan/30 bg-vorksy-lime text-slate-950 px-2 py-0.5 text-[10px] font-black uppercase text-spatial-text">
+                <span className="absolute bottom-2 left-2 rounded border border-black bg-vorksy-lime px-2 py-0.5 text-[10px] font-black uppercase text-black">
                   AI &amp; IT Solutions
                 </span>
               </div>
@@ -240,21 +240,21 @@ export function HeroSection() {
         </div>
 
         {/* Mandatory First-Screen Business Announcement Panel */}
-        <div className="mt-8 rounded-2xl border-2 border-white/20 glass-panel-3d bg-spatial-surface/80 p-4 sm:p-5">
+        <div className="mt-8 rounded-2xl border-2 border-white/20 bg-neutral-950 p-4 sm:p-5">
           <p className="font-heading text-xs font-black uppercase tracking-widest text-vorksy-lime">
             MORE THAN A MARKETPLACE. A NEW WAY TO EARN.
           </p>
           <div className="mt-3 grid gap-4 md:grid-cols-3">
             {/* CARD 1: PROJECT REGISTRATION */}
-            <div className="flex flex-col justify-between rounded-xl border border-spatial-cyan/25 glass-panel-3d p-4 text-spatial-text shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
+            <div className="flex flex-col justify-between rounded-xl border-2 border-black bg-white p-4 text-black shadow-brutal">
               <div>
-                <span className="inline-block rounded bg-vorksy-orange text-slate-950 px-2 py-0.5 text-[10px] font-extrabold uppercase text-white">
+                <span className="inline-block rounded bg-vorksy-orange px-2 py-0.5 text-[10px] font-extrabold uppercase text-white">
                   Project Registration
                 </span>
                 <h2 className="mt-2 font-heading text-base font-black uppercase">
                   {projectCardTitle}
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-spatial-secondary">
+                <p className="mt-1 text-xs leading-relaxed text-neutral-700">
                   Register Electrical, Photography &amp; Media, AI Development, AI Automation, or IT
                   software projects with verified specialists.
                 </p>
@@ -262,7 +262,7 @@ export function HeroSection() {
                   {FIRST_SCREEN_CATEGORIES.map((cat) => (
                     <span
                       key={cat}
-                      className="rounded border border-spatial-cyan/25 bg-spatial-blue/55 px-1.5 py-0.5 text-[10px] font-semibold text-spatial-text"
+                      className="rounded border border-black/20 bg-vorksy-cream px-1.5 py-0.5 text-[10px] font-semibold text-black"
                     >
                       {cat}
                     </span>
@@ -274,21 +274,21 @@ export function HeroSection() {
               </Button>
             </div>
 
-            {/* CARD 2: 5% SITE REFERRAL COMMISSION */}
-            <div className="flex flex-col justify-between rounded-xl border border-spatial-cyan/25 bg-vorksy-yellow p-4 text-spatial-text shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
+            {/* CARD 2: 10% SITE OR PROJECT REFERRAL COMMISSION */}
+            <div className="flex flex-col justify-between rounded-xl border-2 border-black bg-vorksy-yellow p-4 text-black shadow-brutal">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-block rounded bg-black px-2 py-0.5 text-[10px] font-extrabold uppercase text-vorksy-yellow">
-                    Site Referral Commission
+                    Site &amp; Project Referral Commission
                   </span>
                   <span className="font-heading text-3xl font-black leading-none text-vorksy-orange sm:text-4xl">
-                    {cms.platform_fee_percent}%
+                    10%
                   </span>
                 </div>
                 <h2 className="mt-2 font-heading text-base font-black uppercase">
                   {cms.fee_announcement_title}
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-spatial-text/85">
+                <p className="mt-1 text-xs leading-relaxed text-black/85">
                   {cms.fee_announcement_description}
                 </p>
               </div>
@@ -298,23 +298,23 @@ export function HeroSection() {
             </div>
 
             {/* CARD 3: REFERRAL EARNING PROGRAM */}
-            <div className="flex flex-col justify-between rounded-xl border border-spatial-cyan/25 bg-vorksy-lime p-4 text-spatial-text shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
+            <div className="flex flex-col justify-between rounded-xl border-2 border-black bg-vorksy-lime p-4 text-black shadow-brutal">
               <div>
                 <div className="flex items-center justify-between gap-2">
                   <span className="inline-block rounded bg-black px-2 py-0.5 text-[10px] font-extrabold uppercase text-vorksy-lime">
                     Referral Program
                   </span>
-                  <span className="rounded border border-spatial-cyan/30 bg-vorksy-orange text-slate-950 px-2 py-0.5 text-[10px] font-black uppercase text-white">
+                  <span className="rounded border border-black bg-vorksy-orange px-2 py-0.5 text-[10px] font-black uppercase text-white">
                     {cms.referral_badge_text}
                   </span>
                 </div>
                 <h2 className="mt-2 font-heading text-base font-black uppercase">
                   {cms.referral_title}
                 </h2>
-                <p className="mt-1 text-xs leading-relaxed text-spatial-text/85">
+                <p className="mt-1 text-xs leading-relaxed text-black/85">
                   {cms.referral_description}
                 </p>
-                <p className="mt-2 font-mono text-xs font-bold text-spatial-text">
+                <p className="mt-2 font-mono text-xs font-bold text-black">
                   {referralDisclosure}
                 </p>
               </div>
@@ -328,10 +328,10 @@ export function HeroSection() {
         {/* Upcoming Offers Strip */}
         <div
           id="offers-upcoming"
-          className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-spatial-cyan/25 bg-vorksy-orange text-slate-950 px-4 py-3 text-white shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1"
+          className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 border-black bg-vorksy-orange px-4 py-3 text-white shadow-brutal"
         >
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="rounded bg-vorksy-lime text-slate-950 px-2 py-0.5 text-[11px] font-black uppercase text-spatial-text">
+            <span className="rounded bg-vorksy-lime px-2 py-0.5 text-[11px] font-black uppercase text-black">
               {cms.offers_badge_text}
             </span>
             <p className="font-heading text-sm font-black uppercase tracking-wide sm:text-base">
@@ -366,7 +366,7 @@ export function CredibilityStatsSection() {
     <section
       id="credibility"
       aria-labelledby="credibility-heading"
-      className="bg-spatial-blue/55 py-14 sm:py-16"
+      className="bg-vorksy-cream py-14 sm:py-16"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="space-y-4 lg:col-span-4">
@@ -375,40 +375,40 @@ export function CredibilityStatsSection() {
             alt="Commercial media production and client project review"
             width={520}
             height={360}
-            className="h-56 w-full rounded-2xl border border-spatial-cyan/25 object-cover shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1"
+            className="h-56 w-full rounded-2xl border-2 border-black object-cover shadow-brutal"
           />
-          <p className="text-sm leading-relaxed text-spatial-secondary">
+          <p className="text-sm leading-relaxed text-neutral-700">
             From commercial electrical installations in Pune to brand ad shoots and enterprise IT
             platforms across India, VORKSY enforces admin moderation and financial accountability.
           </p>
         </div>
 
         <div className="lg:col-span-4">
-          <div className="flex flex-col gap-5 rounded-2xl border border-spatial-cyan/25 bg-vorksy-yellow p-7 text-center shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-spatial-text">
+          <div className="flex flex-col gap-5 rounded-2xl border-2 border-black bg-vorksy-yellow p-7 text-center shadow-brutal">
+            <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-black">
               Platform Architecture Highlights
             </span>
             <div>
-              <p className="font-heading text-3xl font-black text-spatial-text tabular-nums sm:text-4xl">
+              <p className="font-heading text-3xl font-black text-black tabular-nums sm:text-4xl">
                 3 Verticals
               </p>
-              <p className="text-xs font-semibold text-spatial-secondary">
+              <p className="text-xs font-semibold text-black/80">
                 Electrical · Media Production · AI &amp; IT Solutions
               </p>
             </div>
-            <div className="border-t-2 border-spatial-cyan/20 pt-4">
-              <p className="font-heading text-3xl font-black text-spatial-text tabular-nums sm:text-4xl">
+            <div className="border-t-2 border-black/15 pt-4">
+              <p className="font-heading text-3xl font-black text-black tabular-nums sm:text-4xl">
                 5% COMMISSION
               </p>
-              <p className="text-xs font-semibold text-spatial-secondary">
+              <p className="text-xs font-semibold text-black/80">
                 For Referring Working &amp; Electrical Sites
               </p>
             </div>
-            <div className="border-t-2 border-spatial-cyan/20 pt-4">
+            <div className="border-t-2 border-black/15 pt-4">
               <p className="font-heading text-3xl font-black text-vorksy-orange tabular-nums sm:text-4xl">
                 BR-004
               </p>
-              <p className="text-xs font-semibold text-spatial-secondary">Gated Client Contact Reveal</p>
+              <p className="text-xs font-semibold text-black/80">Gated Client Contact Reveal</p>
             </div>
           </div>
         </div>
@@ -416,7 +416,7 @@ export function CredibilityStatsSection() {
         <div className="space-y-4 lg:col-span-4">
           <h2
             id="credibility-heading"
-            className="font-heading text-2xl font-black uppercase tracking-tight text-spatial-text sm:text-3xl"
+            className="font-heading text-2xl font-black uppercase tracking-tight text-black sm:text-3xl"
           >
             Built for trust, driven by verified skill
           </h2>
@@ -425,7 +425,7 @@ export function CredibilityStatsSection() {
             alt="Modern web engineering and AI/IT workstation"
             width={520}
             height={360}
-            className="h-56 w-full rounded-2xl border border-spatial-cyan/25 object-cover shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1"
+            className="h-56 w-full rounded-2xl border-2 border-black object-cover shadow-brutal"
           />
         </div>
       </div>
@@ -446,18 +446,18 @@ export function CategoryTilesSection({
     <section
       id="categories"
       aria-labelledby="categories-heading"
-      className="border-y-2 border-spatial-cyan/30 glass-panel-3d px-4 py-14 sm:px-6 lg:px-8"
+      className="border-y-2 border-black bg-white px-4 py-14 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-7xl">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h2
               id="categories-heading"
-              className="font-heading text-2xl font-black uppercase text-spatial-text sm:text-3xl"
+              className="font-heading text-2xl font-black uppercase text-black sm:text-3xl"
             >
               Core Service Categories
             </h2>
-            <p className="mt-1 text-sm text-spatial-secondary">
+            <p className="mt-1 text-sm text-neutral-700">
               {isLiveApi
                 ? "Live marketplace service verticals synchronized with VORKSY."
                 : "Three dedicated service verticals engineered for moderated delivery."}
@@ -474,7 +474,7 @@ export function CategoryTilesSection({
             alt="Electrical, media production, and AI & IT specialists on VORKSY"
             width={1200}
             height={420}
-            className="h-52 w-full rounded-2xl border border-spatial-cyan/25 object-cover shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1 sm:h-72"
+            className="h-52 w-full rounded-2xl border-2 border-black object-cover shadow-brutal sm:h-72"
           />
           <div className="relative z-10 -mt-10 grid gap-4 px-2 sm:px-6 md:grid-cols-3">
             {threeVerticals.map((cat) => {
@@ -512,11 +512,11 @@ export function ThreeServiceVerticalsSection() {
       <div>
         <h2
           id="three-services-heading"
-          className="font-heading text-2xl font-black uppercase text-spatial-text sm:text-3xl"
+          className="font-heading text-2xl font-black uppercase text-black sm:text-3xl"
         >
           Three Dedicated Marketplace Verticals
         </h2>
-        <p className="mt-1 text-sm text-spatial-secondary">
+        <p className="mt-1 text-sm text-neutral-700">
           Explore service scopes, deliverables, and intake hubs tailored for each vertical.
         </p>
       </div>
@@ -527,25 +527,25 @@ export function ThreeServiceVerticalsSection() {
           return (
             <Card
               key={vertical.key}
-              className="flex flex-col justify-between rounded-2xl border border-spatial-cyan/25 glass-panel-3d shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1"
+              className="flex flex-col justify-between rounded-2xl border-2 border-black bg-white shadow-brutal"
             >
               <CardHeader>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-spatial-cyan/25 bg-vorksy-yellow text-slate-950">
+                  <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-black bg-vorksy-yellow text-black">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <Badge className="border border-spatial-cyan/25 bg-vorksy-lime text-xs font-extrabold uppercase text-spatial-text">
+                  <Badge className="border-2 border-black bg-vorksy-lime text-xs font-extrabold uppercase text-black">
                     {vertical.deliveryModeLabel}
                   </Badge>
                 </div>
-                <CardTitle className="pt-2 font-heading font-black uppercase text-spatial-text">
+                <CardTitle className="pt-2 font-heading font-black uppercase text-black">
                   {vertical.title}
                 </CardTitle>
-                <CardDescription className="text-spatial-secondary">{vertical.summary}</CardDescription>
+                <CardDescription className="text-neutral-700">{vertical.summary}</CardDescription>
               </CardHeader>
 
               <CardContent className="space-y-4">
-                <ul className="space-y-1.5 text-xs font-medium text-spatial-secondary">
+                <ul className="space-y-1.5 text-xs font-medium text-neutral-800">
                   {vertical.deliverables.slice(0, 5).map((item) => (
                     <li key={item} className="flex items-center gap-2">
                       <CheckCircle2
@@ -582,7 +582,7 @@ const HOMEPAGE_COMMISSION_CARDS = [
     label: "Electrical Projects",
     category: "Electrical Services",
     desc: "Applies to eligible approved residential, commercial, and industrial electrical projects.",
-    bg: "glass-panel-3d",
+    bg: "bg-white",
     icon: Zap,
   },
   {
@@ -606,24 +606,25 @@ export function CommissionStructureSection() {
     <section
       id="commission-structure"
       aria-labelledby="commission-structure-heading"
-      className="border-y-2 border-spatial-cyan/30 glass-panel-3d px-4 py-14 sm:px-6 lg:px-8"
+      className="border-y-2 border-black bg-white px-4 py-14 sm:px-6 lg:px-8"
     >
       <div className="mx-auto max-w-7xl space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="max-w-3xl">
-            <Badge className="border border-spatial-cyan/25 bg-vorksy-yellow font-extrabold uppercase text-spatial-text">
+            <Badge className="border-2 border-black bg-vorksy-yellow font-extrabold uppercase text-black">
               Transparent Commission Policy
             </Badge>
             <h2
               id="commission-structure-heading"
-              className="mt-2 font-heading text-2xl font-black uppercase text-spatial-text sm:text-3xl"
+              className="mt-2 font-heading text-2xl font-black uppercase text-black sm:text-3xl"
             >
               A CLEAR 5% PLATFORM COMMISSION. ACROSS ALL THREE SERVICE CATEGORIES.
             </h2>
-            <p className="mt-1.5 text-sm text-spatial-secondary">
+            <p className="mt-1.5 text-sm text-neutral-700">
               VORKSY applies a 5% platform commission to eligible projects across Electrical
               Services, Media Production, and IT &amp; AI Solutions (for ₹10,000 eligible value,
-              5% = ₹500). Referral rewards are a separate upcoming program.
+              5% = ₹500), plus a 10% site or project referral commission for bringing working sites
+              and projects to VORKSY.
             </p>
           </div>
           <Button asChild variant="secondary" size="sm">
@@ -637,24 +638,24 @@ export function CommissionStructureSection() {
             return (
               <article
                 key={card.label}
-                className={`flex flex-col justify-between rounded-2xl border border-spatial-cyan/25 p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1 ${card.bg}`}
+                className={`flex flex-col justify-between rounded-2xl border-2 border-black p-6 shadow-brutal ${card.bg}`}
               >
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-spatial-cyan/25 bg-spatial-navy/45 text-spatial-text backdrop-blur-[2px]">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-black bg-black text-white">
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <span className="font-heading text-4xl font-black text-vorksy-orange">5%</span>
                   </div>
-                  <p className="mt-3 font-mono text-[11px] font-bold uppercase text-spatial-text/75">
+                  <p className="mt-3 font-mono text-[11px] font-bold uppercase text-black/75">
                     {card.label}
                   </p>
-                  <h3 className="mt-1 font-heading text-lg font-black uppercase text-spatial-text">
+                  <h3 className="mt-1 font-heading text-lg font-black uppercase text-black">
                     {card.category}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-spatial-text/85">{card.desc}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-black/85">{card.desc}</p>
                 </div>
-                <p className="mt-4 border-t border-spatial-cyan/20 pt-3 font-mono text-xs font-bold text-spatial-text">
+                <p className="mt-4 border-t border-black/15 pt-3 font-mono text-xs font-bold text-black">
                   Example: ₹10,000 → ₹500 commission
                 </p>
               </article>
@@ -697,16 +698,16 @@ export function PlatformArchitectureSection() {
       className="mx-auto max-w-7xl space-y-8 px-4 py-14 sm:px-6 lg:px-8"
     >
       <div className="max-w-3xl">
-        <Badge className="border border-spatial-cyan/25 bg-vorksy-lime font-extrabold uppercase text-spatial-text">
+        <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black">
           Platform Architecture Highlights
         </Badge>
         <h2
           id="platform-architecture-heading"
-          className="mt-2 font-heading text-2xl font-black uppercase text-spatial-text sm:text-3xl"
+          className="mt-2 font-heading text-2xl font-black uppercase text-black sm:text-3xl"
         >
           BUILT ON A STRUCTURED PROJECT AND FREELANCER ECOSYSTEM.
         </h2>
-        <p className="mt-1.5 text-sm text-spatial-secondary">
+        <p className="mt-1.5 text-sm text-neutral-700">
           VORKSY connects customers, skilled professionals, and project opportunities through a
           structured digital marketplace designed to support project registration, review,
           assignment, execution, and completion.
@@ -717,19 +718,19 @@ export function PlatformArchitectureSection() {
         {ARCHITECTURE_HIGHLIGHTS.map((item) => (
           <div
             key={item.n}
-            className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-4 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1"
+            className="rounded-2xl border-2 border-black bg-white p-4 shadow-brutal"
           >
             <span className="font-mono text-xs font-black text-vorksy-orange">{item.n}</span>
-            <h3 className="mt-1 font-heading text-sm font-black uppercase text-spatial-text">
+            <h3 className="mt-1 font-heading text-sm font-black uppercase text-black">
               {item.title}
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-spatial-secondary">{item.body}</p>
+            <p className="mt-1 text-xs leading-relaxed text-neutral-700">{item.body}</p>
           </div>
         ))}
       </div>
 
       {/* 8-Stage Process Flow Diagram */}
-      <div className="rounded-2xl border border-spatial-cyan/25 bg-black p-6 text-white shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
+      <div className="rounded-2xl border-2 border-black bg-black p-6 text-white shadow-brutal">
         <p className="font-mono text-xs font-bold uppercase tracking-wider text-vorksy-lime">
           End-to-End Marketplace Flow
         </p>
@@ -737,9 +738,9 @@ export function PlatformArchitectureSection() {
           {ARCHITECTURE_FLOW_STAGES.map((stage, idx) => (
             <div
               key={stage}
-              className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-spatial-surface/80 px-3 py-2.5 text-xs font-bold"
+              className="flex items-center gap-2.5 rounded-xl border border-white/20 bg-neutral-900 px-3 py-2.5 text-xs font-bold"
             >
-              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-vorksy-yellow font-mono text-[11px] font-black text-spatial-text">
+              <span className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded bg-vorksy-yellow font-mono text-[11px] font-black text-black">
                 {idx + 1}
               </span>
               <span>{stage}</span>
@@ -756,11 +757,11 @@ export function HowItWorksSection() {
     <section
       id="workflow"
       aria-labelledby="workflow-heading"
-      className="bg-spatial-navy/45 text-spatial-text backdrop-blur-[2px]"
+      className="bg-black text-white"
     >
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <Badge className="border border-spatial-cyan/25 bg-vorksy-lime text-xs font-extrabold uppercase text-spatial-text">
+          <Badge className="border-2 border-black bg-vorksy-lime text-xs font-extrabold uppercase text-black">
             Step-by-Step Workflow
           </Badge>
           <h2
@@ -775,10 +776,10 @@ export function HowItWorksSection() {
         </div>
 
         <div className="mt-8 grid gap-6 lg:grid-cols-2">
-          <div className="flex flex-col gap-4 rounded-2xl border border-spatial-cyan/25 bg-vorksy-yellow p-6 text-spatial-text shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1 sm:p-7">
+          <div className="flex flex-col gap-4 rounded-2xl border-2 border-black bg-vorksy-yellow p-6 text-black shadow-brutal sm:p-7">
             <div className="flex items-center justify-between">
               <h3 className="font-heading text-xl font-black uppercase">Client Journey</h3>
-              <Badge className="border border-spatial-cyan/25 bg-black text-xs font-bold uppercase text-vorksy-yellow">
+              <Badge className="border-2 border-black bg-black text-xs font-bold uppercase text-vorksy-yellow">
                 Hire Talent
               </Badge>
             </div>
@@ -786,26 +787,26 @@ export function HowItWorksSection() {
               {CLIENT_JOURNEY_STEPS.map((item) => (
                 <article
                   key={item.step}
-                  className="flex items-start gap-3.5 rounded-xl border border-spatial-cyan/25 glass-panel-3d p-4"
+                  className="flex items-start gap-3.5 rounded-xl border-2 border-black bg-white p-4"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-spatial-cyan/25 bg-vorksy-orange font-mono text-xs font-black text-white">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 border-black bg-vorksy-orange font-mono text-xs font-black text-white">
                     {item.step}
                   </span>
                   <div>
-                    <h4 className="font-heading text-sm font-extrabold uppercase text-spatial-text">
+                    <h4 className="font-heading text-sm font-extrabold uppercase text-black">
                       {item.title}
                     </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-spatial-secondary">{item.body}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-neutral-700">{item.body}</p>
                   </div>
                 </article>
               ))}
             </div>
           </div>
 
-          <div className="flex flex-col gap-4 rounded-2xl border border-spatial-cyan/25 bg-vorksy-lime p-6 text-spatial-text shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1 sm:p-7">
+          <div className="flex flex-col gap-4 rounded-2xl border-2 border-black bg-vorksy-lime p-6 text-black shadow-brutal sm:p-7">
             <div className="flex items-center justify-between">
               <h3 className="font-heading text-xl font-black uppercase">Freelancer Journey</h3>
-              <Badge className="border border-spatial-cyan/25 bg-black text-xs font-bold uppercase text-vorksy-lime">
+              <Badge className="border-2 border-black bg-black text-xs font-bold uppercase text-vorksy-lime">
                 Find Work
               </Badge>
             </div>
@@ -813,16 +814,16 @@ export function HowItWorksSection() {
               {FREELANCER_JOURNEY_STEPS.map((item) => (
                 <article
                   key={item.step}
-                  className="flex items-start gap-3.5 rounded-xl border border-spatial-cyan/25 glass-panel-3d p-4"
+                  className="flex items-start gap-3.5 rounded-xl border-2 border-black bg-white p-4"
                 >
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-spatial-cyan/25 bg-black font-mono text-xs font-black text-vorksy-lime">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border-2 border-black bg-black font-mono text-xs font-black text-vorksy-lime">
                     {item.step}
                   </span>
                   <div>
-                    <h4 className="font-heading text-sm font-extrabold uppercase text-spatial-text">
+                    <h4 className="font-heading text-sm font-extrabold uppercase text-black">
                       {item.title}
                     </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-spatial-secondary">{item.body}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-neutral-700">{item.body}</p>
                   </div>
                 </article>
               ))}
@@ -899,32 +900,32 @@ export function ServiceDiscoverySection() {
     <section
       id="discovery"
       aria-labelledby="discovery-heading"
-      className="border-y-2 border-spatial-cyan/30 glass-panel-3d px-4 py-14 sm:px-6 lg:px-8"
+      className="border-y-2 border-black bg-white px-4 py-14 sm:px-6 lg:px-8"
     >
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2 lg:items-center">
         <div>
-          <h2 id="discovery-heading" className="font-heading text-2xl font-black uppercase text-spatial-text">
+          <h2 id="discovery-heading" className="font-heading text-2xl font-black uppercase text-black">
             Built for On-Site Electrical, Creative Production &amp; Remote AI / IT Delivery
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-spatial-secondary">
+          <p className="mt-2 text-sm leading-relaxed text-neutral-700">
             Search by keyword, city, or 6-digit Indian PIN code (`^[1-9][0-9]{5}$`) to find local
             electrical/shoot crews or remote video editors, AI engineers, and enterprise IT teams.
           </p>
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          <div className="rounded-2xl border border-spatial-cyan/25 bg-vorksy-yellow p-5 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
-            <p className="font-heading text-sm font-black uppercase text-spatial-text">
+          <div className="rounded-2xl border-2 border-black bg-vorksy-yellow p-5 shadow-brutal">
+            <p className="font-heading text-sm font-black uppercase text-black">
               On-Site Electrical &amp; Shoots
             </p>
-            <p className="mt-1 text-xs text-spatial-secondary">
+            <p className="mt-1 text-xs text-black/80">
               Electrical panels, earthing, commercial ads, and event photography with city &amp; PIN scoping.
             </p>
           </div>
-          <div className="rounded-2xl border border-spatial-cyan/25 bg-vorksy-lime p-5 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1">
-            <p className="font-heading text-sm font-black uppercase text-spatial-text">
+          <div className="rounded-2xl border-2 border-black bg-vorksy-lime p-5 shadow-brutal">
+            <p className="font-heading text-sm font-black uppercase text-black">
               Remote Media, AI &amp; Enterprise IT
             </p>
-            <p className="mt-1 text-xs text-spatial-secondary">
+            <p className="mt-1 text-xs text-black/80">
               Remote editing, motion graphics, AI agents, websites, CRM/ERP systems &amp; cloud deployment.
             </p>
           </div>
@@ -941,15 +942,15 @@ export function ClientAndFreelancerBenefitsSection() {
         <article
           id="client-benefits"
           aria-labelledby="client-benefits-heading"
-          className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1"
+          className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal"
         >
-          <div className="mb-3 inline-flex rounded-xl border border-spatial-cyan/25 bg-vorksy-orange p-2.5 text-white">
+          <div className="mb-3 inline-flex rounded-xl border-2 border-black bg-vorksy-orange p-2.5 text-white">
             <UserCheck className="h-5 w-5" aria-hidden="true" />
           </div>
-          <h2 id="client-benefits-heading" className="font-heading text-xl font-black uppercase text-spatial-text">
+          <h2 id="client-benefits-heading" className="font-heading text-xl font-black uppercase text-black">
             For Clients
           </h2>
-          <ul className="mt-4 space-y-2.5 text-sm text-spatial-secondary">
+          <ul className="mt-4 space-y-2.5 text-sm text-neutral-700">
             <li className="flex items-start gap-2">
               <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-vorksy-orange" aria-hidden="true" />
               <span>Every project moderated for scope clarity before publication.</span>
@@ -968,28 +969,28 @@ export function ClientAndFreelancerBenefitsSection() {
         <article
           id="freelancer-benefits"
           aria-labelledby="freelancer-benefits-heading"
-          className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1"
+          className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal"
         >
-          <div className="mb-3 inline-flex rounded-xl border border-spatial-cyan/25 bg-vorksy-lime p-2.5 text-spatial-text">
+          <div className="mb-3 inline-flex rounded-xl border-2 border-black bg-vorksy-lime p-2.5 text-black">
             <Wallet className="h-5 w-5" aria-hidden="true" />
           </div>
           <h2
             id="freelancer-benefits-heading"
-            className="font-heading text-xl font-black uppercase text-spatial-text"
+            className="font-heading text-xl font-black uppercase text-black"
           >
             For Freelancers
           </h2>
-          <ul className="mt-4 space-y-2.5 text-sm text-spatial-secondary">
+          <ul className="mt-4 space-y-2.5 text-sm text-neutral-700">
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-spatial-text" aria-hidden="true" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" />
               <span>Verified funded milestones before work begins.</span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-spatial-text" aria-hidden="true" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" />
               <span>Transparent payouts, milestone tracking, and tax ledger records.</span>
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-spatial-text" aria-hidden="true" />
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" />
               <span>Controlled privacy keeping phone/address safe from scraping.</span>
             </li>
           </ul>
@@ -1162,7 +1163,7 @@ export function TestimonialsSection() {
     <section
       id="testimonials"
       aria-labelledby="testimonials-heading"
-      className="border-t-2 border-spatial-cyan/30 glass-panel-3d py-14 sm:py-16"
+      className="border-t-2 border-black bg-white py-14 sm:py-16"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
@@ -1171,11 +1172,11 @@ export function TestimonialsSection() {
           <div>
             <h2
               id="testimonials-heading"
-              className="font-heading text-2xl font-black uppercase tracking-tight text-spatial-text sm:text-3xl"
+              className="font-heading text-2xl font-black uppercase tracking-tight text-black sm:text-3xl"
             >
               What Our Community Says
             </h2>
-            <p className="mt-1 text-xs font-medium text-spatial-muted">
+            <p className="mt-1 text-xs font-medium text-neutral-600">
               Real client &amp; specialist feedback across Electrical Services, Media Production, and AI &amp; IT Solutions.
             </p>
           </div>
@@ -1186,7 +1187,7 @@ export function TestimonialsSection() {
               onClick={() =>
                 setActiveIndex((prev) => (prev - 1 + reviews.length) % reviews.length)
               }
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-spatial-cyan/25 bg-spatial-blue/55 text-spatial-text backdrop-blur-sm hover:bg-vorksy-yellow"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-black bg-vorksy-cream text-black hover:bg-vorksy-yellow"
             >
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -1194,7 +1195,7 @@ export function TestimonialsSection() {
               type="button"
               aria-label="Next review"
               onClick={() => setActiveIndex((prev) => (prev + 1) % reviews.length)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-spatial-cyan/25 bg-spatial-blue/55 text-spatial-text backdrop-blur-sm hover:bg-vorksy-yellow"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border-2 border-black bg-vorksy-cream text-black hover:bg-vorksy-yellow"
             >
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -1217,14 +1218,14 @@ export function TestimonialsSection() {
         {/* Public Service Review Submission Box */}
         <form
           onSubmit={(e) => void handleSubmitReview(e)}
-          className="mt-10 rounded-2xl border border-spatial-cyan/25 bg-spatial-blue/55 p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1"
+          className="mt-10 rounded-2xl border-2 border-black bg-vorksy-cream p-6 shadow-brutal"
         >
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="font-heading text-lg font-black uppercase text-spatial-text">
+              <h3 className="font-heading text-lg font-black uppercase text-black">
                 Share Your Experience with VORKSY
               </h3>
-              <p className="text-xs text-spatial-secondary">
+              <p className="text-xs text-neutral-700">
                 Post a review of our Electrical, Media Production, or AI &amp; IT services.
               </p>
             </div>
@@ -1257,7 +1258,7 @@ export function TestimonialsSection() {
               aria-label="Reviewer Name"
               value={reviewerName}
               onChange={(e) => setReviewerName(e.target.value)}
-              className="h-10 rounded-lg border border-spatial-cyan/25 glass-panel-3d px-3 text-sm text-spatial-text placeholder:text-spatial-muted"
+              className="h-10 rounded-lg border-2 border-black bg-white px-3 text-sm text-black placeholder:text-neutral-500"
             />
             <input
               type="text"
@@ -1265,7 +1266,7 @@ export function TestimonialsSection() {
               aria-label="Role and City"
               value={roleLabel}
               onChange={(e) => setRoleLabel(e.target.value)}
-              className="h-10 rounded-lg border border-spatial-cyan/25 glass-panel-3d px-3 text-sm text-spatial-text placeholder:text-spatial-muted"
+              className="h-10 rounded-lg border-2 border-black bg-white px-3 text-sm text-black placeholder:text-neutral-500"
             />
             <select
               aria-label="Service Category"
@@ -1275,7 +1276,7 @@ export function TestimonialsSection() {
                   e.target.value as "electrical" | "media_production" | "it_solutions",
                 )
               }
-              className="h-10 rounded-lg border border-spatial-cyan/25 glass-panel-3d px-3 text-sm font-medium text-spatial-text"
+              className="h-10 rounded-lg border-2 border-black bg-white px-3 text-sm font-medium text-black"
             >
               <option value="electrical">Electrical Services</option>
               <option value="media_production">Media Production</option>
@@ -1292,7 +1293,7 @@ export function TestimonialsSection() {
               aria-label="Review Message"
               value={quote}
               onChange={(e) => setQuote(e.target.value)}
-              className="h-10 flex-1 rounded-lg border border-spatial-cyan/25 glass-panel-3d px-3 text-sm text-spatial-text placeholder:text-spatial-muted"
+              className="h-10 flex-1 rounded-lg border-2 border-black bg-white px-3 text-sm text-black placeholder:text-neutral-500"
             />
             <Button type="submit" disabled={submitting} size="default">
               {submitting ? "Posting..." : "Post Review"}
@@ -1320,7 +1321,7 @@ export function TrustAndSafetySection() {
     <section
       id="trust-safety"
       aria-labelledby="trust-safety-heading"
-      className="bg-spatial-navy/45 text-spatial-text backdrop-blur-[2px]"
+      className="bg-black text-white"
     >
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="flex items-center gap-2 text-vorksy-lime">
@@ -1333,7 +1334,7 @@ export function TrustAndSafetySection() {
           Trust, Safety &amp; Privacy by Design
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-3">
-          <div className="rounded-2xl border-2 border-vorksy-lime/60 glass-panel-3d bg-spatial-surface/80 p-5">
+          <div className="rounded-2xl border-2 border-vorksy-lime/60 bg-neutral-950 p-5">
             <h3 className="font-heading text-sm font-bold uppercase text-vorksy-lime">
               Hardened Authentication
             </h3>
@@ -1342,7 +1343,7 @@ export function TrustAndSafetySection() {
               and atomic refresh-token replay protection.
             </p>
           </div>
-          <div className="rounded-2xl border-2 border-vorksy-yellow/60 glass-panel-3d bg-spatial-surface/80 p-5">
+          <div className="rounded-2xl border-2 border-vorksy-yellow/60 bg-neutral-950 p-5">
             <h3 className="font-heading text-sm font-bold uppercase text-vorksy-yellow">
               Database Row-Level Security
             </h3>
@@ -1351,7 +1352,7 @@ export function TrustAndSafetySection() {
               financial and audit ledgers.
             </p>
           </div>
-          <div className="rounded-2xl border-2 border-vorksy-orange/70 glass-panel-3d bg-spatial-surface/80 p-5">
+          <div className="rounded-2xl border-2 border-vorksy-orange/70 bg-neutral-950 p-5">
             <h3 className="font-heading text-sm font-bold uppercase text-vorksy-orange">
               5-Role Admin MFA Governance
             </h3>
@@ -1372,14 +1373,14 @@ export function FaqSection() {
     <section
       id="faq"
       aria-labelledby="faq-heading"
-      className="bg-spatial-blue/55 px-4 py-14 sm:px-6 lg:px-8"
+      className="bg-vorksy-cream px-4 py-14 sm:px-6 lg:px-8"
     >
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-12">
         <div className="lg:col-span-4">
-          <h2 id="faq-heading" className="font-heading text-2xl font-black uppercase text-spatial-text sm:text-3xl">
+          <h2 id="faq-heading" className="font-heading text-2xl font-black uppercase text-black sm:text-3xl">
             Frequently Asked Questions
           </h2>
-          <p className="mt-2 text-sm text-spatial-secondary">
+          <p className="mt-2 text-sm text-neutral-700">
             Clear answers on VORKSY&apos;s three service verticals, BR-004 contact privacy,
             milestone escrow, and role-based governance.
           </p>
@@ -1397,15 +1398,16 @@ export function CtaSection() {
     <section
       id="cta"
       aria-labelledby="cta-heading"
-      className="bg-spatial-blue/55 px-4 pb-16 pt-4 sm:px-6 lg:px-8"
+      className="bg-vorksy-cream px-4 pb-16 pt-4 sm:px-6 lg:px-8"
     >
-      <div className="mx-auto grid max-w-7xl items-center overflow-hidden rounded-2xl border border-spatial-cyan/25 bg-vorksy-orange text-white shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1 lg:grid-cols-12">
+      <div className="mx-auto grid max-w-7xl items-center overflow-hidden rounded-2xl border-2 border-black bg-vorksy-orange text-white shadow-brutal lg:grid-cols-12">
         <div className="h-64 lg:col-span-5 lg:h-full">
           <Image
             src="/images/team/ganesh-zambare-hd.jpg"
             alt="Ganesh Zambare — Founder & CEO, VORKSY"
             width={800}
             height={800}
+            quality={95}
             className="h-full w-full object-cover object-top"
           />
         </div>

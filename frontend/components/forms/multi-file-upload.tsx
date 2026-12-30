@@ -144,7 +144,7 @@ export function ServiceMultiFileUpload({
           {files.map((item) => (
             <li
               key={item.localId}
-              className="flex items-center justify-between gap-3 rounded-xl border border-outline-variant glass-panel-3d p-3"
+              className="flex items-center justify-between gap-3 rounded-xl border border-outline-variant bg-white p-3"
             >
               <div className="flex min-w-0 items-center gap-3">
                 {item.previewUrl ? (

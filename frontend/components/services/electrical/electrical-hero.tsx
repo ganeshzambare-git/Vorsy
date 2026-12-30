@@ -9,16 +9,16 @@ export function ElectricalHero() {
   return (
     <section
       aria-labelledby="electrical-hero-heading"
-      className="overflow-hidden rounded-2xl border border-spatial-cyan/25 bg-black p-6 text-white shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1 sm:p-10"
+      className="overflow-hidden rounded-2xl border-2 border-black bg-black p-6 text-white shadow-brutal sm:p-10"
     >
       <div className="grid items-center gap-8 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-7">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge className="border border-spatial-cyan/25 bg-vorksy-lime font-extrabold uppercase text-spatial-text">
+            <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black">
               <Zap className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
               Electrical Engineering &amp; Field Services
             </Badge>
-            <Badge className="border border-spatial-cyan/25 bg-vorksy-yellow font-bold uppercase text-spatial-text">
+            <Badge className="border-2 border-black bg-vorksy-yellow font-bold uppercase text-black">
               Admin Moderated Intake
             </Badge>
           </div>
@@ -52,7 +52,7 @@ export function ElectricalHero() {
               asChild
               variant="ghost"
               size="sm"
-              className="rounded-full text-brand-accent hover:glass-panel-3d/10 hover:text-white"
+              className="rounded-full text-brand-accent hover:bg-white/10 hover:text-white"
             >
               <Link href="/projects">Browse Open Briefs</Link>
             </Button>

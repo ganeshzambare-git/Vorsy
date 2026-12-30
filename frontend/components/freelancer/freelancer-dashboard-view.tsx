@@ -184,7 +184,7 @@ export function FreelancerDashboardView() {
         />
       </div>
 
-      <div className="flex flex-col gap-3 rounded-lg border border-border glass-panel-3d p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-3 rounded-lg border border-border bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
         <SearchInput
           value={search}
           onChange={setSearch}
@@ -226,7 +226,7 @@ export function FreelancerDashboardView() {
                 return (
                   <div
                     key={app.id}
-                    className="rounded-lg border border-border glass-panel-3d p-5 shadow-sm"
+                    className="rounded-lg border border-border bg-white p-5 shadow-sm"
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
@@ -306,7 +306,7 @@ export function FreelancerDashboardView() {
                 return (
                   <div
                     key={asn.assignment_id}
-                    className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border glass-panel-3d p-5 shadow-sm"
+                    className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-white p-5 shadow-sm"
                   >
                     <div>
                       <div className="flex flex-wrap items-center gap-2">

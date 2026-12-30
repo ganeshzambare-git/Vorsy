@@ -458,7 +458,7 @@ export function AdminApprovalsView() {
         {QUEUE_STATUS_TABS.map((tab) => (
           <div
             key={`summary-${tab.key}`}
-            className="rounded-xl border border-outline-variant glass-panel-3d p-4 shadow-subtle"
+            className="rounded-xl border border-outline-variant bg-white p-4 shadow-subtle"
           >
             <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               {tab.summaryLabel}
@@ -471,7 +471,7 @@ export function AdminApprovalsView() {
       </div>
 
       {/* Service Segmentation & Status Filters */}
-      <div className="space-y-3 rounded-xl border border-outline-variant glass-panel-3d p-4 shadow-subtle">
+      <div className="space-y-3 rounded-xl border border-outline-variant bg-white p-4 shadow-subtle">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-outline-variant pb-3">
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Filter by service">
             {SERVICE_SEGMENT_TABS.map((seg) => (
@@ -777,7 +777,7 @@ export function AdminApprovalsView() {
                   setNotes(e.target.value);
                   if (notesError) setNotesError(null);
                 }}
-                className="w-full rounded-md border border-input glass-panel-3d px-3 py-2 text-sm text-brand-primary"
+                className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-brand-primary"
               />
               {notesError ? (
                 <p role="alert" className="text-xs font-medium text-destructive">
@@ -817,7 +817,7 @@ export function AdminApprovalsView() {
                   setNotes(e.target.value);
                   if (notesError) setNotesError(null);
                 }}
-                className="w-full rounded-md border border-input glass-panel-3d px-3 py-2 text-sm text-brand-primary"
+                className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-brand-primary"
               />
               {notesError ? (
                 <p role="alert" className="text-xs font-medium text-destructive">

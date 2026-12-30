@@ -58,7 +58,7 @@ export default async function PublicProductDetailPage({
                   return (
                     <div
                       key={img.id}
-                      className={`overflow-hidden rounded-2xl border border-border glass-panel-3d shadow-sm ${
+                      className={`overflow-hidden rounded-2xl border border-border bg-white shadow-sm ${
                         img.is_primary ? "sm:col-span-2" : ""
                       }`}
                     >
@@ -73,13 +73,13 @@ export default async function PublicProductDetailPage({
                 })}
               </div>
             ) : (
-              <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-border glass-panel-3d text-sm text-muted-foreground">
+              <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-border bg-white text-sm text-muted-foreground">
                 No product images published yet.
               </div>
             )}
           </div>
 
-          <div className="space-y-5 rounded-2xl border border-border glass-panel-3d p-6 shadow-sm lg:col-span-5">
+          <div className="space-y-5 rounded-2xl border border-border bg-white p-6 shadow-sm lg:col-span-5">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="info">{product.category_name}</Badge>
               {product.brand ? <Badge variant="neutral">{product.brand}</Badge> : null}

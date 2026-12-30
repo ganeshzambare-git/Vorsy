@@ -232,7 +232,7 @@ export function QuarantineUploader({
             return (
               <li
                 key={att.id}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-border glass-panel-3d px-3 py-2.5 text-sm"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-border bg-white px-3 py-2.5 text-sm"
               >
                 <div className="flex min-w-0 items-center gap-2.5">
                   <FileText className="h-4 w-4 shrink-0 text-brand-teal" aria-hidden="true" />

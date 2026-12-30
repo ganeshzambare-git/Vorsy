@@ -355,7 +355,7 @@ export function AdminProductsView() {
         </div>
       ) : null}
 
-      <div className="grid gap-3 rounded-xl border border-border glass-panel-3d p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-3 rounded-xl border border-border bg-white p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-5">
         <div className="space-y-1">
           <Label htmlFor="prod-search">Search</Label>
           <div className="relative">
@@ -381,7 +381,7 @@ export function AdminProductsView() {
               setCategoryId(e.target.value);
               setPage(1);
             }}
-            className="flex h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm"
+            className="flex h-10 w-full rounded-md border border-input bg-white px-3 text-sm"
           >
             <option value="">All Categories</option>
             {categories.map((c) => (
@@ -400,7 +400,7 @@ export function AdminProductsView() {
               setStatusFilter(e.target.value);
               setPage(1);
             }}
-            className="flex h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm"
+            className="flex h-10 w-full rounded-md border border-input bg-white px-3 text-sm"
           >
             <option value="">All</option>
             <option value="published">Published</option>
@@ -417,7 +417,7 @@ export function AdminProductsView() {
               setFeaturedOnly(e.target.value);
               setPage(1);
             }}
-            className="flex h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm"
+            className="flex h-10 w-full rounded-md border border-input bg-white px-3 text-sm"
           >
             <option value="">All</option>
             <option value="true">Featured Only</option>
@@ -430,7 +430,7 @@ export function AdminProductsView() {
             id="prod-sort"
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value)}
-            className="flex h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm"
+            className="flex h-10 w-full rounded-md border border-input bg-white px-3 text-sm"
           >
             <option value="updated_desc">Recently Updated</option>
             <option value="featured_order">Featured Order</option>
@@ -446,7 +446,7 @@ export function AdminProductsView() {
           description="Create your first product showcase entry or adjust your active filters."
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-border glass-panel-3d shadow-sm">
+        <div className="overflow-x-auto rounded-xl border border-border bg-white shadow-sm">
           <table className="w-full text-left text-xs">
             <thead className="border-b border-border bg-brand-surface text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
               <tr>
@@ -576,7 +576,7 @@ export function AdminProductsView() {
                   id="pf-cat"
                   value={formCategory}
                   onChange={(e) => setFormCategory(e.target.value)}
-                  className="flex h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm"
+                  className="flex h-10 w-full rounded-md border border-input bg-white px-3 text-sm"
                   required
                 >
                   {categories.map((c) => (
@@ -592,7 +592,7 @@ export function AdminProductsView() {
                   id="pf-wm"
                   value={formWatermarkId}
                   onChange={(e) => setFormWatermarkId(e.target.value)}
-                  className="flex h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm"
+                  className="flex h-10 w-full rounded-md border border-input bg-white px-3 text-sm"
                 >
                   <option value="">Default Service / VORKSY Rule</option>
                   {wmConfigs.map((w) => (
@@ -688,7 +688,7 @@ export function AdminProductsView() {
                   onChange={(e) =>
                     setFormStatus(e.target.value as "draft" | "published" | "archived")
                   }
-                  className="flex h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm"
+                  className="flex h-10 w-full rounded-md border border-input bg-white px-3 text-sm"
                 >
                   <option value="draft">Draft</option>
                   <option value="published">Published</option>
@@ -756,7 +756,7 @@ export function AdminProductsView() {
                   {editing.images.map((img) => (
                     <div
                       key={img.id}
-                      className="flex items-center justify-between gap-2 rounded-lg border border-border glass-panel-3d p-2.5"
+                      className="flex items-center justify-between gap-2 rounded-lg border border-border bg-white p-2.5"
                     >
                       <div className="min-w-0">
                         <p className="truncate font-semibold text-brand-primary">

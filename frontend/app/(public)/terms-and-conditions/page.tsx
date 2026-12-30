@@ -125,14 +125,14 @@ const TERMS_CLAUSES = [
 
 export default function TermsAndConditionsPage() {
   return (
-    <div className="-mx-4 -my-8 bg-spatial-blue/55 text-spatial-text backdrop-blur-sm sm:-mx-6 lg:-mx-8">
-      <section className="bg-spatial-navy/45 text-spatial-text backdrop-blur-[2px]">
+    <div className="-mx-4 -my-8 bg-vorksy-cream text-black sm:-mx-6 lg:-mx-8">
+      <section className="bg-black text-white">
         <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
           <div className="flex flex-wrap items-center gap-2">
-            <Badge className="border border-spatial-cyan/25 bg-vorksy-yellow font-extrabold uppercase text-spatial-text">
+            <Badge className="border-2 border-black bg-vorksy-yellow font-extrabold uppercase text-black">
               TERMS &amp; CONDITIONS
             </Badge>
-            <Badge className="border border-spatial-cyan/25 bg-vorksy-lime font-bold uppercase text-spatial-text">
+            <Badge className="border-2 border-black bg-vorksy-lime font-bold uppercase text-black">
               Last Updated: December 28, 2026 · Subject to Legal Counsel Review
             </Badge>
           </div>
@@ -161,17 +161,17 @@ export default function TermsAndConditionsPage() {
           {TERMS_CLAUSES.map((clause) => (
             <article
               key={clause.n}
-              className="rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-5 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1"
+              className="rounded-2xl border-2 border-black bg-white p-5 shadow-brutal"
             >
               <div className="flex items-center gap-2.5">
-                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-spatial-cyan/25 bg-vorksy-yellow font-mono text-xs font-black text-spatial-text">
+                <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 border-black bg-vorksy-yellow font-mono text-xs font-black text-black">
                   {clause.n}
                 </span>
-                <h2 className="font-heading text-base font-black uppercase text-spatial-text">
+                <h2 className="font-heading text-base font-black uppercase text-black">
                   {clause.title}
                 </h2>
               </div>
-              <p className="mt-2.5 text-xs leading-relaxed text-spatial-secondary sm:text-sm">
+              <p className="mt-2.5 text-xs leading-relaxed text-neutral-800 sm:text-sm">
                 {clause.body}
               </p>
             </article>

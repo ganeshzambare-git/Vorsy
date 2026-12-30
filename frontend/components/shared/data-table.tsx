@@ -29,7 +29,7 @@ export function DataTable<T>({
   }
 
   return (
-    <div className="overflow-x-auto rounded-lg border border-border glass-panel-3d shadow-sm">
+    <div className="overflow-x-auto rounded-lg border border-border bg-white shadow-sm">
       <table className="w-full border-collapse text-left text-sm">
         <thead className="border-b border-border bg-brand-surface text-xs font-semibold uppercase tracking-wide text-brand-secondary">
           <tr>

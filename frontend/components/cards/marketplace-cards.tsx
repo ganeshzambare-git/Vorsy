@@ -47,23 +47,23 @@ export function CategoryCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col justify-between gap-3 rounded-2xl border border-spatial-cyan/25 glass-panel-3d p-5 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1 transition-all hover:-translate-y-0.5 hover:bg-vorksy-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vorksy-orange"
+      className="group flex flex-col justify-between gap-3 rounded-2xl border-2 border-black bg-white p-5 shadow-brutal transition-all hover:-translate-y-0.5 hover:bg-vorksy-yellow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-vorksy-orange"
     >
       <div className="flex items-center justify-between gap-2">
-        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-spatial-cyan/25 bg-vorksy-orange text-white">
+        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-black bg-vorksy-orange text-white">
           {icon}
         </span>
         {badgeLabel ? (
-          <Badge className="border border-spatial-cyan/25 bg-vorksy-lime text-[11px] font-extrabold uppercase text-spatial-text">
+          <Badge className="border-2 border-black bg-vorksy-lime text-[11px] font-extrabold uppercase text-black">
             {badgeLabel}
           </Badge>
         ) : null}
       </div>
       <div>
-        <h3 className="font-heading text-base font-extrabold uppercase text-spatial-text">
+        <h3 className="font-heading text-base font-extrabold uppercase text-black">
           {title}
         </h3>
-        <p className="mt-1 text-xs leading-relaxed text-spatial-secondary">{description}</p>
+        <p className="mt-1 text-xs leading-relaxed text-neutral-700">{description}</p>
       </div>
     </Link>
   );
@@ -149,7 +149,7 @@ export function ContactUnlockCard({
 }) {
   if (!unlocked) {
     return (
-      <div className="rounded-2xl border border-outline-variant glass-panel-3d p-5">
+      <div className="rounded-2xl border border-outline-variant bg-white p-5">
         <div className="flex items-start gap-3">
           <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-surface text-brand-secondary">
             <Lock className="h-4 w-4" aria-hidden="true" />
@@ -229,8 +229,8 @@ export function TestimonialCard({
   return (
     <article
       className={cn(
-        "flex flex-col justify-between gap-6 rounded-2xl border border-spatial-cyan/25 p-6 shadow-[0_14px_34px_-10px_rgba(2,8,23,0.75)] transition-transform duration-300 hover:-translate-y-1",
-        highlighted ? "bg-vorksy-orange text-white" : "glass-panel-3d text-spatial-text",
+        "flex flex-col justify-between gap-6 rounded-2xl border-2 border-black p-6 shadow-brutal",
+        highlighted ? "bg-vorksy-orange text-white" : "bg-white text-black",
       )}
     >
       <div>
@@ -244,7 +244,7 @@ export function TestimonialCard({
         <p
           className={cn(
             "mt-3 text-sm leading-relaxed sm:text-base",
-            highlighted ? "text-white" : "text-spatial-secondary",
+            highlighted ? "text-white" : "text-neutral-800",
           )}
         >
           {quote}
@@ -253,7 +253,7 @@ export function TestimonialCard({
       <div
         className={cn(
           "flex items-center gap-3 border-t-2 pt-4",
-          highlighted ? "border-white/25" : "border-spatial-cyan/20",
+          highlighted ? "border-white/25" : "border-black/15",
         )}
       >
         <Image
@@ -261,14 +261,14 @@ export function TestimonialCard({
           alt={name}
           width={40}
           height={40}
-          className="h-10 w-10 rounded-full border border-spatial-cyan/25 object-cover"
+          className="h-10 w-10 rounded-full border-2 border-black object-cover"
         />
         <div>
           <p className="text-sm font-extrabold uppercase">{name}</p>
           <p
             className={cn(
               "text-xs font-medium",
-              highlighted ? "text-vorksy-yellow" : "text-spatial-muted",
+              highlighted ? "text-vorksy-yellow" : "text-neutral-600",
             )}
           >
             {roleLabel}

@@ -129,7 +129,7 @@ export function Step2DescriptionSection({ values, onFieldChange, fieldErrors }: 
           value={values.description}
           onChange={(e) => onFieldChange("description", e.target.value)}
           placeholder="Describe the site context, work requirements, and safety constraints (min 20 chars)..."
-          className="w-full rounded-md border border-input glass-panel-3d px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+          className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
         />
         {fieldErrors.description ? (
           <p className="text-xs text-destructive">{fieldErrors.description}</p>
@@ -144,7 +144,7 @@ export function Step2DescriptionSection({ values, onFieldChange, fieldErrors }: 
           value={values.scope_of_work}
           onChange={(e) => onFieldChange("scope_of_work", e.target.value)}
           placeholder="List deliverables, testing requirements, materials ownership, and inspection criteria..."
-          className="w-full rounded-md border border-input glass-panel-3d px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+          className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
         />
         {fieldErrors.scope_of_work ? (
           <p className="text-xs text-destructive">{fieldErrors.scope_of_work}</p>
@@ -159,7 +159,7 @@ export function Step2DescriptionSection({ values, onFieldChange, fieldErrors }: 
           value={values.objectives}
           onChange={(e) => onFieldChange("objectives", e.target.value)}
           placeholder="Key operational or compliance outcomes..."
-          className="w-full rounded-md border border-input glass-panel-3d px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+          className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
         />
       </div>
     </div>
@@ -372,7 +372,7 @@ export function Step5SkillsSection({ values, onFieldChange, fieldErrors }: Commo
           rows={2}
           value={values.additional_requirements}
           onChange={(e) => onFieldChange("additional_requirements", e.target.value)}
-          className="w-full rounded-md border border-input glass-panel-3d px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+          className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
         />
       </div>
     </div>
@@ -438,7 +438,7 @@ export function Step6MilestonesSection({ values, onFieldChange, fieldErrors }: C
       ) : (
         <div className="space-y-3">
           {values.milestones.map((ms, idx) => (
-            <div key={`ms-${idx}`} className="rounded-md border border-border glass-panel-3d p-4 space-y-3">
+            <div key={`ms-${idx}`} className="rounded-md border border-border bg-white p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-mono text-xs font-semibold text-brand-teal">
                   Milestone #{idx + 1}
@@ -608,7 +608,7 @@ export function Step8ReviewSection({
           {values.attachments.map((att) => (
             <div
               key={att.id}
-              className="flex items-center gap-2 rounded border border-border glass-panel-3d px-2.5 py-1 text-xs"
+              className="flex items-center gap-2 rounded border border-border bg-white px-2.5 py-1 text-xs"
             >
               <span className="truncate max-w-[180px]">{att.original_filename}</span>
               <StatusBadge status={att.scan_status} />
@@ -617,7 +617,7 @@ export function Step8ReviewSection({
         </div>
       ) : null}
 
-      <div className="space-y-3 rounded-md border border-border glass-panel-3d p-4">
+      <div className="space-y-3 rounded-md border border-border bg-white p-4">
         <label className="flex items-start gap-2.5 text-sm text-brand-primary">
           <Checkbox
             id="wiz_privacy_ack"

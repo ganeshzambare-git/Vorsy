@@ -114,7 +114,7 @@ export function LoginForm({
       serverError={serverError}
     >
       {!adminOnlyMode && activeRoleMeta ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand-primary/15 bg-spatial-navy/45/70 px-3.5 py-2.5 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-brand-primary/15 bg-brand-surface/70 px-3.5 py-2.5 text-xs">
           <div className="space-y-0.5">
             <p className="font-semibold text-brand-primary">{activeRoleMeta.title}</p>
             {activeSpecMeta ? (

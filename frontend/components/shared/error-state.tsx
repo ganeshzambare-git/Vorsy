@@ -16,7 +16,7 @@ export function ErrorState({
   return (
     <div
       role="alert"
-      className="flex flex-col items-center justify-center rounded-lg border border-destructive/30 glass-panel-3d px-6 py-10 text-center"
+      className="flex flex-col items-center justify-center rounded-lg border border-destructive/30 bg-white px-6 py-10 text-center"
     >
       <div className="mb-3 rounded-full bg-destructive/10 p-3 text-destructive">
         <AlertTriangle className="h-6 w-6" aria-hidden="true" />

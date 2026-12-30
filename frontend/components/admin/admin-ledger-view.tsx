@@ -89,7 +89,7 @@ export function AdminLedgerView() {
         ) : null}
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border glass-panel-3d p-4">
+      <div className="flex flex-wrap items-center gap-3 rounded-lg border border-border bg-white p-4">
         <select
           aria-label="Filter account scope"
           value={scope}
@@ -97,7 +97,7 @@ export function AdminLedgerView() {
             setPage(1);
             setScope(e.target.value);
           }}
-          className="rounded-md border border-border glass-panel-3d px-3 py-2 text-sm"
+          className="rounded-md border border-border bg-white px-3 py-2 text-sm"
         >
           <option value="">All Account Scopes</option>
           <option value="client_funding">client_funding</option>
@@ -115,7 +115,7 @@ export function AdminLedgerView() {
             setPage(1);
             setDirection(e.target.value);
           }}
-          className="rounded-md border border-border glass-panel-3d px-3 py-2 text-sm"
+          className="rounded-md border border-border bg-white px-3 py-2 text-sm"
         >
           <option value="">All Directions</option>
           <option value="debit">DEBIT</option>
@@ -140,7 +140,7 @@ export function AdminLedgerView() {
         />
       ) : (
         <div className="space-y-3">
-          <div className="overflow-x-auto rounded-2xl border border-outline-variant glass-panel-3d shadow-sm">
+          <div className="overflow-x-auto rounded-2xl border border-outline-variant bg-white shadow-sm">
             <table className="w-full border-collapse text-left text-xs">
               <thead className="border-b border-outline-variant bg-brand-surface">
                 <tr>

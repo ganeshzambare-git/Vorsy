@@ -44,7 +44,7 @@ export function SocialAuthButtons({
           disabled={disabled || activeProvider !== null}
           isLoading={activeProvider === "google"}
           onClick={() => void handleClick("google")}
-          className="w-full gap-2 border-border glass-panel-3d text-brand-primary hover:bg-spatial-navy/45"
+          className="w-full gap-2 border-border bg-white text-brand-primary hover:bg-brand-surface"
         >
           <svg className="h-4 w-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -74,7 +74,7 @@ export function SocialAuthButtons({
           disabled={disabled || activeProvider !== null}
           isLoading={activeProvider === "github"}
           onClick={() => void handleClick("github")}
-          className="w-full gap-2 border-border glass-panel-3d text-brand-primary hover:bg-spatial-navy/45"
+          className="w-full gap-2 border-border bg-white text-brand-primary hover:bg-brand-surface"
         >
           <svg
             className="h-4 w-4 shrink-0 fill-current"

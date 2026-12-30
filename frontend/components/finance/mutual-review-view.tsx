@@ -121,7 +121,7 @@ function MutualReviewInner({ projectId }: { projectId: string }) {
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-4 rounded-lg border border-border glass-panel-3d p-6 shadow-sm"
+        className="space-y-4 rounded-lg border border-border bg-white p-6 shadow-sm"
       >
         <div>
           <Label htmlFor="review-contract-id">Contract UUID</Label>
@@ -154,7 +154,7 @@ function MutualReviewInner({ projectId }: { projectId: string }) {
                     [key]: Number(e.target.value),
                   }))
                 }
-                className="mt-2 w-full rounded border border-border glass-panel-3d px-2 py-1.5 text-sm"
+                className="mt-2 w-full rounded border border-border bg-white px-2 py-1.5 text-sm"
               >
                 {[5, 4, 3, 2, 1].map((v) => (
                   <option key={v} value={v}>
@@ -198,7 +198,7 @@ function MutualReviewInner({ projectId }: { projectId: string }) {
           />
         ) : (
           reviews.map((rev) => (
-            <div key={rev.id} className="space-y-2 rounded-lg border border-border glass-panel-3d p-4">
+            <div key={rev.id} className="space-y-2 rounded-lg border border-border bg-white p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="font-mono text-sm font-bold text-amber-600">
@@ -221,7 +221,7 @@ function MutualReviewInner({ projectId }: { projectId: string }) {
                   {DIMENSION_LABELS.map(({ key, label }) => (
                     <span
                       key={key}
-                      className="rounded bg-slate-100 px-2 py-0.5 font-mono text-spatial-secondary"
+                      className="rounded bg-slate-100 px-2 py-0.5 font-mono text-slate-700"
                     >
                       {label}: {rev.dimensions?.[key] ?? rev.rating}/5
                     </span>

@@ -327,7 +327,7 @@ export function FreelancerProfileView() {
           <span className="font-mono text-xs font-bold text-brand-accent">01</span>
           <span className="text-xs font-semibold">Profile &amp; City</span>
         </div>
-        <div className="flex items-center gap-2.5 rounded-xl border border-outline-variant glass-panel-3d px-4 py-3 text-brand-primary">
+        <div className="flex items-center gap-2.5 rounded-xl border border-outline-variant bg-white px-4 py-3 text-brand-primary">
           <span className="font-mono text-xs font-bold text-brand-teal">02</span>
           <span className="text-xs font-semibold">Skills &amp; Portfolio ({skills.length})</span>
         </div>
@@ -349,7 +349,7 @@ export function FreelancerProfileView() {
       <TabsContent value="profile">
         <form
           onSubmit={profileForm.handleSubmit(handleSaveProfile)}
-          className="space-y-5 rounded-lg border border-border glass-panel-3d p-6 shadow-sm"
+          className="space-y-5 rounded-lg border border-border bg-white p-6 shadow-sm"
         >
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
             <div>
@@ -447,7 +447,7 @@ export function FreelancerProfileView() {
             <textarea
               id="fl_bio"
               rows={3}
-              className="w-full rounded-md border border-input glass-panel-3d px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+              className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
               {...profileForm.register("bio")}
             />
           </div>
@@ -502,7 +502,7 @@ export function FreelancerProfileView() {
       </TabsContent>
 
       <TabsContent value="skills">
-        <div className="space-y-4 rounded-lg border border-border glass-panel-3d p-6 shadow-sm">
+        <div className="space-y-4 rounded-lg border border-border bg-white p-6 shadow-sm">
           <div className="grid gap-3 sm:grid-cols-4">
             <Input
               placeholder="Skill name (e.g. Industrial Wiring)"
@@ -589,7 +589,7 @@ export function FreelancerProfileView() {
       <TabsContent value="portfolio" className="space-y-6">
         <form
           onSubmit={portfolioForm.handleSubmit(handleSavePortfolio)}
-          className="space-y-4 rounded-lg border border-border glass-panel-3d p-6 shadow-sm"
+          className="space-y-4 rounded-lg border border-border bg-white p-6 shadow-sm"
         >
           <h2 className="font-heading text-lg font-semibold text-brand-primary">
             {editingPortfolioId ? "Edit Portfolio Item" : "Add Portfolio Work Sample"}
@@ -620,7 +620,7 @@ export function FreelancerProfileView() {
             <textarea
               id="pf_desc"
               rows={3}
-              className="w-full rounded-md border border-input glass-panel-3d px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+              className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
               {...portfolioForm.register("description")}
             />
             {itemErrors.description ? (
@@ -670,7 +670,7 @@ export function FreelancerProfileView() {
 
         <div className="grid gap-4 md:grid-cols-2">
           {portfolio.map((item) => (
-            <div key={item.id} className="rounded-lg border border-border glass-panel-3d p-5 shadow-sm space-y-3">
+            <div key={item.id} className="rounded-lg border border-border bg-white p-5 shadow-sm space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <h3 className="font-heading text-base font-semibold text-brand-primary">{item.title}</h3>

@@ -178,7 +178,7 @@ export function CreativeProjectForm({
     <section
       id="media-project-form"
       aria-labelledby="media-form-heading"
-      className="space-y-6 rounded-2xl border border-outline-variant glass-panel-3d p-6 shadow-elevated sm:p-8"
+      className="space-y-6 rounded-2xl border border-outline-variant bg-white p-6 shadow-elevated sm:p-8"
     >
       <div className="border-b border-outline-variant pb-4">
         <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-teal">

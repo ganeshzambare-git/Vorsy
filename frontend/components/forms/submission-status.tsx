@@ -53,7 +53,7 @@ export function SubmissionStatusBanner({ state }: { state: SubmissionBannerState
             <p className="text-sm">{state.message}</p>
             {state.actionHref && state.actionLabel ? (
               <div className="pt-1">
-                <Button asChild size="sm" variant="outline" className="rounded-full glass-panel-3d">
+                <Button asChild size="sm" variant="outline" className="rounded-full bg-white">
                   <Link href={state.actionHref}>{state.actionLabel}</Link>
                 </Button>
               </div>

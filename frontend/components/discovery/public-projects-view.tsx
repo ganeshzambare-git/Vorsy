@@ -148,7 +148,7 @@ export function PublicProjectsView() {
               setCategoryId(e.target.value);
               setPage(1);
             }}
-            className="mt-1 h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+            className="mt-1 h-10 w-full rounded-md border border-input bg-white px-3 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
           >
             <option value="">All Categories</option>
             {categories.map((cat) => (
@@ -172,7 +172,7 @@ export function PublicProjectsView() {
             setExperienceLevel(e.target.value);
             setPage(1);
           }}
-          className="mt-1 h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+          className="mt-1 h-10 w-full rounded-md border border-input bg-white px-3 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
         >
           <option value="">Any Level</option>
           <option value="entry">Entry</option>
@@ -193,7 +193,7 @@ export function PublicProjectsView() {
             setStaffingStatus(e.target.value);
             setPage(1);
           }}
-          className="mt-1 h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+          className="mt-1 h-10 w-full rounded-md border border-input bg-white px-3 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
         >
           <option value="">All Open</option>
           <option value="OPEN">Open (0 filled)</option>
@@ -213,7 +213,7 @@ export function PublicProjectsView() {
             setSortBy(e.target.value);
             setPage(1);
           }}
-          className="mt-1 h-10 w-full rounded-md border border-input glass-panel-3d px-3 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+          className="mt-1 h-10 w-full rounded-md border border-input bg-white px-3 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
         >
           <option value="published_at_desc">Newest First</option>
           <option value="deadline_asc">Application Deadline</option>
@@ -269,7 +269,7 @@ export function PublicProjectsView() {
         {/* Desktop 280px Sticky Filter Rail */}
         <aside
           aria-label="Project Filters"
-          className="hidden w-[280px] shrink-0 rounded-2xl border border-outline-variant glass-panel-3d p-5 shadow-sm lg:sticky lg:top-24 lg:block"
+          className="hidden w-[280px] shrink-0 rounded-2xl border border-outline-variant bg-white p-5 shadow-sm lg:sticky lg:top-24 lg:block"
         >
           {renderFilterControls("")}
         </aside>
@@ -332,7 +332,7 @@ export function PublicProjectsView() {
                 {items.map((project) => (
                   <article
                     key={project.id}
-                    className="flex flex-col justify-between rounded-2xl border border-outline-variant glass-panel-3d p-5 shadow-sm transition-shadow hover:shadow-md"
+                    className="flex flex-col justify-between rounded-2xl border border-outline-variant bg-white p-5 shadow-sm transition-shadow hover:shadow-md"
                   >
                     <div className="space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">

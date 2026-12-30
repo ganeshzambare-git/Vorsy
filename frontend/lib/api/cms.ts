@@ -60,9 +60,9 @@ export const DEFAULT_HOMEPAGE_CMS: HomepageCmsConfig = {
   hero_primary_cta_label: "Post Your Project",
   hero_secondary_cta_label: "Become a Freelancer",
   hero_image_url: "/images/media/model-photography-editorial.jpg",
-  fee_announcement_title: "5% COMMISSION ON SITE REFERRALS",
+  fee_announcement_title: "10% COMMISSION ON SITE OR PROJECT REFERRALS",
   fee_announcement_description:
-    "Provide working sites, electrical sites, photography shoots, or AI & IT projects to VORKSY and earn a 5% referral commission.",
+    "Provide working sites, electrical sites, photography shoots, or AI & IT projects to VORKSY and earn a 10% site or project referral commission.",
   referral_title: "REFER TALENT. EARN REWARDS.",
   referral_description:
     "Know someone who can bring customers, electrical projects, photography assignments, AI projects, or IT freelancing opportunities to VORKSY? Refer them and become part of our growing community.",

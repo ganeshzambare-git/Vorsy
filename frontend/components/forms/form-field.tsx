@@ -59,7 +59,7 @@ export function FormSection({
   return (
     <section
       className={cn(
-        "space-y-4 rounded-2xl border border-outline-variant glass-panel-3d p-5 shadow-subtle sm:p-6",
+        "space-y-4 rounded-2xl border border-outline-variant bg-white p-5 shadow-subtle sm:p-6",
         className,
       )}
     >

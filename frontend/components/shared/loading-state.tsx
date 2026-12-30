@@ -29,7 +29,7 @@ export function LoadingState({
     <div
       role="status"
       className={cn(
-        "flex items-center justify-center gap-2.5 rounded-2xl border border-outline-variant glass-panel-3d px-6 py-10 text-sm font-medium text-brand-secondary",
+        "flex items-center justify-center gap-2.5 rounded-2xl border border-outline-variant bg-white px-6 py-10 text-sm font-medium text-brand-secondary",
         className,
       )}
     >

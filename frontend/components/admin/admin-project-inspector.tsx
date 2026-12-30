@@ -208,7 +208,7 @@ export function AdminProjectInspector({ projectId }: { projectId: string }) {
   return (
     <div className="space-y-6">
       {/* Header & Moderation Action Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border glass-panel-3d p-5 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-border bg-white p-5 shadow-sm">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
             <span className="font-mono text-sm font-bold text-brand-primary">{project.project_ref}</span>
@@ -274,7 +274,7 @@ export function AdminProjectInspector({ projectId }: { projectId: string }) {
       {/* 8-Step Read-Only Inspector */}
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
-          <section className="rounded-lg border border-border glass-panel-3d p-5 shadow-sm space-y-3">
+          <section className="rounded-lg border border-border bg-white p-5 shadow-sm space-y-3">
             <h2 className="font-heading text-base font-semibold text-brand-primary">
               Steps 1–2: Basics, Description & Scope
             </h2>
@@ -300,7 +300,7 @@ export function AdminProjectInspector({ projectId }: { projectId: string }) {
             ) : null}
           </section>
 
-          <section className="rounded-lg border border-border glass-panel-3d p-5 shadow-sm space-y-3">
+          <section className="rounded-lg border border-border bg-white p-5 shadow-sm space-y-3">
             <h2 className="font-heading text-base font-semibold text-brand-primary">
               Steps 3–5: Site Location, Budget & Skills
             </h2>
@@ -333,7 +333,7 @@ export function AdminProjectInspector({ projectId }: { projectId: string }) {
             </div>
           </section>
 
-          <section className="rounded-lg border border-border glass-panel-3d p-5 shadow-sm space-y-3">
+          <section className="rounded-lg border border-border bg-white p-5 shadow-sm space-y-3">
             <h2 className="font-heading text-base font-semibold text-brand-primary">
               Steps 6–8: Milestones, Attachments & Acknowledgements
             </h2>
@@ -398,7 +398,7 @@ export function AdminProjectInspector({ projectId }: { projectId: string }) {
         </div>
 
         {/* History & Audit Sidebar */}
-        <aside className="rounded-lg border border-border glass-panel-3d p-5 shadow-sm space-y-4">
+        <aside className="rounded-lg border border-border bg-white p-5 shadow-sm space-y-4">
           <h2 className="font-heading text-base font-semibold text-brand-primary">
             Moderation History & Audit Log
           </h2>
@@ -479,7 +479,7 @@ export function AdminProjectInspector({ projectId }: { projectId: string }) {
                 minLength={10}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full rounded-md border border-input glass-panel-3d px-3 py-2 text-sm text-brand-primary"
+                className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-brand-primary"
               />
             </div>
             <div className="space-y-1">
@@ -490,7 +490,7 @@ export function AdminProjectInspector({ projectId }: { projectId: string }) {
                 value={changeItemsText}
                 onChange={(e) => setChangeItemsText(e.target.value)}
                 placeholder="Clarify panel breaker rating&#10;Confirm site completion date"
-                className="w-full rounded-md border border-input glass-panel-3d px-3 py-2 text-sm text-brand-primary"
+                className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-brand-primary"
               />
             </div>
             <DialogFooter>
@@ -532,7 +532,7 @@ export function AdminProjectInspector({ projectId }: { projectId: string }) {
                 minLength={10}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
-                className="w-full rounded-md border border-input glass-panel-3d px-3 py-2 text-sm text-brand-primary"
+                className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-brand-primary"
               />
             </div>
             <DialogFooter>

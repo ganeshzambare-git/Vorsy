@@ -250,7 +250,7 @@ export function PaymentCheckoutView({ initialMilestoneId = "" }: PaymentCheckout
       ) : null}
 
       <div className="grid gap-6 lg:grid-cols-5">
-        <div className="space-y-4 rounded-xl border border-border glass-panel-3d p-5 shadow-sm lg:col-span-3">
+        <div className="space-y-4 rounded-xl border border-border bg-white p-5 shadow-sm lg:col-span-3">
           <h2 className="font-heading text-base font-bold text-brand-primary">
             Supported Payment Methods (via Razorpay)
           </h2>
@@ -294,7 +294,7 @@ export function PaymentCheckoutView({ initialMilestoneId = "" }: PaymentCheckout
           </form>
         </div>
 
-        <div className="space-y-4 rounded-xl border border-border glass-panel-3d p-5 shadow-sm lg:col-span-2">
+        <div className="space-y-4 rounded-xl border border-border bg-white p-5 shadow-sm lg:col-span-2">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-brand-teal" aria-hidden="true" />
             <h2 className="font-heading text-base font-bold text-brand-primary">Order Summary</h2>

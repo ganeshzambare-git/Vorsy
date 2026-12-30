@@ -153,7 +153,7 @@ export function RoleEntrySelector({
                 "w-full rounded-xl border p-4 text-left transition-all",
                 active
                   ? "border-brand-teal bg-brand-unlocked/60 ring-2 ring-brand-teal/20"
-                  : "border-border bg-card hover:border-brand-primary/40 hover:bg-spatial-navy/45/60",
+                  : "border-border bg-card hover:border-brand-primary/40 hover:bg-brand-surface/60",
               )}
             >
               <div className="flex items-start gap-3">
@@ -162,7 +162,7 @@ export function RoleEntrySelector({
                     "mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg",
                     active
                       ? "bg-brand-primary text-brand-cyan"
-                      : "bg-spatial-navy/45 text-brand-primary",
+                      : "bg-brand-surface text-brand-primary",
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -187,7 +187,7 @@ export function RoleEntrySelector({
       </div>
 
       {selectedRole === "freelancer" ? (
-        <div className="space-y-3 rounded-xl border border-brand-primary/15 bg-spatial-navy/45/60 p-4">
+        <div className="space-y-3 rounded-xl border border-brand-primary/15 bg-brand-surface/60 p-4">
           <div>
             <h2 className="font-heading text-sm font-bold text-brand-primary">
               Select your Worker Specialization
@@ -211,15 +211,15 @@ export function RoleEntrySelector({
                   className={cn(
                     "w-full rounded-lg border p-3 text-left transition-all",
                     active
-                      ? "border-brand-teal glass-panel-3d ring-2 ring-brand-teal/25"
-                      : "border-border glass-panel-3d/80 hover:border-brand-primary/35",
+                      ? "border-brand-teal bg-white ring-2 ring-brand-teal/25"
+                      : "border-border bg-white/80 hover:border-brand-primary/35",
                   )}
                 >
                   <div className="flex items-start gap-2.5">
                     <div
                       className={cn(
                         "mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-md",
-                        active ? "bg-brand-teal text-white" : "bg-spatial-navy/45 text-brand-primary",
+                        active ? "bg-brand-teal text-white" : "bg-brand-surface text-brand-primary",
                       )}
                     >
                       <Icon className="h-4 w-4" />
