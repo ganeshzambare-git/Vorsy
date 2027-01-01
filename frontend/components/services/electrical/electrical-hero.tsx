@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { ArrowDown, ArrowRight, ShieldCheck, Zap } from "lucide-react";
 
-import { WatermarkPreview } from "@/components/media/responsive-image";
+import {
+  CinematicTextReveal,
+  CinematicVideoStage,
+} from "@/components/services/electrical/cinematic-electrical-3d";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 
@@ -12,7 +15,7 @@ export function ElectricalHero() {
       className="overflow-hidden rounded-2xl border-2 border-black bg-black p-6 text-white shadow-brutal sm:p-10"
     >
       <div className="grid items-center gap-8 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-7">
+        <CinematicTextReveal className="relative z-10 space-y-5 lg:col-span-7">
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black">
               <Zap className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
@@ -68,14 +71,18 @@ export function ElectricalHero() {
               BR-004 privacy-controlled contact release
             </span>
           </div>
-        </div>
+        </CinematicTextReveal>
 
-        <div className="lg:col-span-5">
-          <WatermarkPreview
-            previewUrl="/images/electrical/electrical-hero.jpg"
-            alt="Electrical panel inspection and commercial site wiring"
-            serviceKey="electrical"
-            isServerWatermarked={false}
+        <div className="relative z-10 lg:col-span-5">
+          <CinematicVideoStage
+            videoSrc="/videos/electrical/electrical-01.mp4"
+            posterSrc="/videos/electrical/electrical-01-poster.jpg"
+            ariaLabel="Electrical cabinet opening to live MCB multimeter voltage inspection"
+            badgeLabel="ACT 01 · LIVE PANEL"
+            metricBadge="230.4 V"
+            caption="Industrial cabinet reveal & live MCB diagnostics on site"
+            tiltDirection="right"
+            priority
           />
         </div>
       </div>

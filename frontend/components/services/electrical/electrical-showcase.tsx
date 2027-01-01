@@ -1,6 +1,12 @@
 import { Building2, Factory, Home, ArrowRight } from "lucide-react";
 
 import { ResponsiveImage } from "@/components/media/responsive-image";
+import {
+  CinematicTextReveal,
+  CinematicTransition,
+  CinematicVideoStage,
+  PerspectiveCard,
+} from "@/components/services/electrical/cinematic-electrical-3d";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -124,9 +130,15 @@ export function ElectricalShowcase({
 }) {
   return (
     <>
-      {/* Three Service Categories */}
-      <section id="electrical-services" aria-labelledby="electrical-cats-heading" className="space-y-5">
-        <div>
+      <CinematicTransition
+        actLabel="ACT 02 · SITE TEAMS"
+        title="Residential · Commercial · Industrial"
+        accent="yellow"
+      />
+
+      {/* Three Service Categories + Video 02 Parallax Stage */}
+      <section id="electrical-services" aria-labelledby="electrical-cats-heading" className="space-y-6">
+        <CinematicTextReveal>
           <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-teal">
             Service Presentation Categories
           </p>
@@ -139,62 +151,84 @@ export function ElectricalShowcase({
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
             Choose a scale matching your facility to preselect the electrical submission brief below.
           </p>
-        </div>
+        </CinematicTextReveal>
 
-        <div className="grid gap-6 lg:grid-cols-3">
-          {ELECTRICAL_SERVICE_GROUPS.map((group) => {
-            const Icon = group.icon;
-            return (
-              <Card key={group.scale} className="flex flex-col justify-between overflow-hidden">
-                <div>
-                  <div className="p-4 pb-0">
-                    <ResponsiveImage
-                      src={group.imageSrc}
-                      alt={group.imageAlt}
-                      aspectRatio="16/9"
-                    />
-                  </div>
-                  <CardHeader>
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-unlocked text-brand-teal">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <Badge variant="info">{group.scale}</Badge>
+        <div className="grid items-start gap-8 lg:grid-cols-12">
+          <div className="lg:sticky lg:top-24 lg:col-span-4">
+            <CinematicVideoStage
+              videoSrc="/videos/electrical/electrical-02.mp4"
+              posterSrc="/videos/electrical/electrical-02-poster.jpg"
+              ariaLabel="Electrical team wiring multi-tier conduit distribution board with 400V meter"
+              badgeLabel="ACT 02 · 3-PHASE"
+              metricBadge="400 V"
+              caption="Certified teams wiring conduit risers & 3-phase distribution panels"
+              tiltDirection="left"
+            />
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-3 lg:col-span-8 lg:grid-cols-1 xl:grid-cols-3">
+            {ELECTRICAL_SERVICE_GROUPS.map((group) => {
+              const Icon = group.icon;
+              return (
+                <PerspectiveCard key={group.scale}>
+                  <Card className="flex h-full flex-col justify-between overflow-hidden">
+                    <div>
+                      <div className="p-4 pb-0">
+                        <ResponsiveImage
+                          src={group.imageSrc}
+                          alt={group.imageAlt}
+                          aspectRatio="16/9"
+                        />
+                      </div>
+                      <CardHeader>
+                        <div className="flex items-center gap-2">
+                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-unlocked text-brand-teal">
+                            <Icon className="h-4 w-4" aria-hidden="true" />
+                          </span>
+                          <Badge variant="info">{group.scale}</Badge>
+                        </div>
+                        <CardTitle className="pt-2">{group.title}</CardTitle>
+                        <CardDescription>{group.description}</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <ul className="space-y-1.5 text-xs text-brand-secondary">
+                          {group.examples.map((example) => (
+                            <li key={example} className="flex items-center gap-2">
+                              <span className="h-1.5 w-1.5 rounded-full bg-brand-teal" aria-hidden="true" />
+                              <span>{example}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </CardContent>
                     </div>
-                    <CardTitle className="pt-2">{group.title}</CardTitle>
-                    <CardDescription>{group.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-1.5 text-xs text-brand-secondary">
-                      {group.examples.map((example) => (
-                        <li key={example} className="flex items-center gap-2">
-                          <span className="h-1.5 w-1.5 rounded-full bg-brand-teal" aria-hidden="true" />
-                          <span>{example}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </div>
-                <CardFooter>
-                  <Button
-                    type="button"
-                    variant="teal"
-                    className="w-full rounded-full"
-                    onClick={() => onSelectScale(group.scale)}
-                  >
-                    <span>Request This Service</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Button>
-                </CardFooter>
-              </Card>
-            );
-          })}
+                    <CardFooter>
+                      <Button
+                        type="button"
+                        variant="teal"
+                        className="w-full rounded-full"
+                        onClick={() => onSelectScale(group.scale)}
+                      >
+                        <span>Request This Service</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </Button>
+                    </CardFooter>
+                  </Card>
+                </PerspectiveCard>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Project Showcase Gallery (Explicit Sample Illustrations) */}
-      <section id="electrical-gallery" aria-labelledby="electrical-gallery-heading" className="space-y-5">
-        <div>
+      <CinematicTransition
+        actLabel="ACT 03 · EXECUTION"
+        title="Digital Blueprints to Site Sign-off"
+        accent="lime"
+      />
+
+      {/* Project Showcase Gallery + Video 03 Conversion Stage */}
+      <section id="electrical-gallery" aria-labelledby="electrical-gallery-heading" className="space-y-6">
+        <CinematicTextReveal>
           <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-teal">
             Illustration &amp; Scope Reference
           </p>
@@ -208,54 +242,74 @@ export function ElectricalShowcase({
             Representative sample briefs showing how residential, commercial, and industrial scopes
             are structured for admin review.
           </p>
-        </div>
+        </CinematicTextReveal>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {SAMPLE_PROJECT_GALLERY.map((item) => (
-            <Card key={item.title} className="overflow-hidden">
-              <div className="p-4 pb-0">
-                <ResponsiveImage
-                  src={item.imageSrc}
-                  alt={item.title}
-                  aspectRatio="4/3"
-                />
-              </div>
-              <CardHeader>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Badge variant="neutral">{item.scale}</Badge>
-                  <Badge variant="warning">{item.status}</Badge>
-                </div>
-                <CardTitle className="pt-1 text-base">{item.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2 text-xs text-muted-foreground">
-                <p>{item.description}</p>
-                <p className="font-mono text-[11px] text-brand-primary">{item.location}</p>
-              </CardContent>
-            </Card>
-          ))}
+        <div className="grid items-start gap-8 lg:grid-cols-12">
+          <div className="grid gap-6 md:grid-cols-3 lg:col-span-8 lg:grid-cols-1 xl:grid-cols-3">
+            {SAMPLE_PROJECT_GALLERY.map((item) => (
+              <PerspectiveCard key={item.title}>
+                <Card className="h-full overflow-hidden">
+                  <div className="p-4 pb-0">
+                    <ResponsiveImage
+                      src={item.imageSrc}
+                      alt={item.title}
+                      aspectRatio="4/3"
+                    />
+                  </div>
+                  <CardHeader>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Badge variant="neutral">{item.scale}</Badge>
+                      <Badge variant="warning">{item.status}</Badge>
+                    </div>
+                    <CardTitle className="pt-1 text-base">{item.title}</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-2 text-xs text-muted-foreground">
+                    <p>{item.description}</p>
+                    <p className="font-mono text-[11px] text-brand-primary">{item.location}</p>
+                  </CardContent>
+                </Card>
+              </PerspectiveCard>
+            ))}
+          </div>
+
+          <div className="lg:sticky lg:top-24 lg:col-span-4">
+            <CinematicVideoStage
+              videoSrc="/videos/electrical/electrical-03.mp4"
+              posterSrc="/videos/electrical/electrical-03-poster.jpg"
+              ariaLabel="Engineers inspecting copper busbars and digital blueprint tablet before sign-off"
+              badgeLabel="ACT 03 · CONTROL"
+              metricBadge="INSPECTED"
+              caption="Copper busbar verification & digital blueprint review before handover"
+              tiltDirection="right"
+            />
+          </div>
         </div>
       </section>
 
       {/* Process Summary */}
       <section aria-labelledby="electrical-process-heading" className="space-y-4">
-        <h2
-          id="electrical-process-heading"
-          className="font-heading text-2xl font-bold text-brand-primary"
-        >
-          How Electrical Project Review Works
-        </h2>
+        <CinematicTextReveal>
+          <h2
+            id="electrical-process-heading"
+            className="font-heading text-2xl font-bold text-brand-primary"
+          >
+            How Electrical Project Review Works
+          </h2>
+        </CinematicTextReveal>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {[
             { step: "01", title: "Define Electrical Scope", text: "Select site scale, electrical point count, PIN address, and upload drawings." },
-            { step: "02", title: "Quarantine Malware Scan", text: "Images & PDF SLDs enter private S3 quarantine for ClamAV inspection." },
+            { step: "02", title: "Quarantine Malware Scan", text: "Images & PDF SLDs enter private quarantine for inspection." },
             { step: "03", title: "Admin Moderation", text: "Reviewers inspect brief completeness before marketplace publishing." },
             { step: "04", title: "Protected Hiring & Escrow", text: "Compare applicants, release milestone escrow, and reveal contact under BR-004." },
           ].map((item) => (
-            <Card key={item.step} className="p-5">
-              <p className="font-mono text-xs font-bold text-brand-teal">STEP {item.step}</p>
-              <h3 className="mt-1 font-heading text-base font-bold text-brand-primary">{item.title}</h3>
-              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.text}</p>
-            </Card>
+            <PerspectiveCard key={item.step}>
+              <Card className="h-full p-5">
+                <p className="font-mono text-xs font-bold text-brand-teal">STEP {item.step}</p>
+                <h3 className="mt-1 font-heading text-base font-bold text-brand-primary">{item.title}</h3>
+                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.text}</p>
+              </Card>
+            </PerspectiveCard>
           ))}
         </div>
       </section>

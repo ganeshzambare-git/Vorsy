@@ -118,6 +118,12 @@ export function ProjectWizard({ initialProjectId }: { initialProjectId?: string 
 
   const [categories, setCategories] = React.useState<CategoryResponse[]>([]);
   const [values, setValues] = React.useState<WizardDraftFormValues>(INITIAL_VALUES);
+
+  const selectedCategory = categories.find((c) => c.id === values.category_id);
+  const isElectricalCategory = selectedCategory?.slug === "electrical";
+  const visibleSteps = isElectricalCategory
+    ? PROJECT_WIZARD_STEPS.filter((s) => s.step !== 5 && s.step !== 6)
+    : PROJECT_WIZARD_STEPS;
   const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
   const [bootLoading, setBootLoading] = React.useState(true);
   const [bootError, setBootError] = React.useState<string | null>(null);
@@ -189,7 +195,8 @@ export function ProjectWizard({ initialProjectId }: { initialProjectId?: string 
     setDirty(true);
   };
 
-  const validateStepValues = (step: number, v: WizardDraftFormValues): Record<string, string> => {
+  const validateStepValues = React.useCallback(
+    (step: number, v: WizardDraftFormValues): Record<string, string> => {
     const errors: Record<string, string> = {};
     const collectZod = (res: { success: boolean; error?: { issues: Array<{ path: PropertyKey[]; message: string }> } }) => {
       if (!res.success && res.error) {
@@ -210,11 +217,15 @@ export function ProjectWizard({ initialProjectId }: { initialProjectId?: string 
       );
     } else if (step === 2) {
       collectZod(
-        step2DescriptionSchema.safeParse({
-          description: v.description,
-          scope_of_work: v.scope_of_work,
-          objectives: v.objectives,
-        }),
+        isElectricalCategory
+          ? step2DescriptionSchema.pick({ description: true }).safeParse({
+              description: v.description,
+            })
+          : step2DescriptionSchema.safeParse({
+              description: v.description,
+              scope_of_work: v.scope_of_work,
+              objectives: v.objectives,
+            }),
       );
     } else if (step === 3) {
       collectZod(
@@ -253,7 +264,7 @@ export function ProjectWizard({ initialProjectId }: { initialProjectId?: string 
       }
     }
     return errors;
-  };
+  }, [isElectricalCategory]);
 
   const persistStep = React.useCallback(
     async (step: number, v: WizardDraftFormValues, options: { silent?: boolean } = {}): Promise<ProjectResponse | null> => {
@@ -297,8 +308,10 @@ export function ProjectWizard({ initialProjectId }: { initialProjectId?: string 
             payload = {
               ...payload,
               description: v.description.trim(),
-              scope_of_work: v.scope_of_work.trim(),
-              objectives: v.objectives.trim() || null,
+              scope_of_work: isElectricalCategory
+                ? v.description.trim()
+                : v.scope_of_work.trim(),
+              objectives: isElectricalCategory ? null : v.objectives.trim() || null,
             };
           } else if (step === 3) {
             payload = {
@@ -374,7 +387,7 @@ export function ProjectWizard({ initialProjectId }: { initialProjectId?: string 
       saveQueueRef.current = task;
       return task;
     },
-    [setSaveStatus, toast, updateProjectSnapshot],
+    [isElectricalCategory, setSaveStatus, toast, updateProjectSnapshot, validateStepValues],
   );
 
   // Debounced auto-save whenever current step values change and draft is dirty.
@@ -400,6 +413,22 @@ export function ProjectWizard({ initialProjectId }: { initialProjectId?: string 
     const saved = await persistStep(activeStep, values, { silent: false });
     if (saved) {
       setFieldErrors({});
+      if (isElectricalCategory && activeStep === 4) {
+        try {
+          await marketplaceApi.patchProjectStep(saved.id, 5, {
+            expected_version: saved.version,
+            required_skills:
+              values.required_skills.length > 0 ? values.required_skills : ["Electrical Services"],
+            experience_level: values.experience_level || "intermediate",
+            qualifications: null,
+            additional_requirements: null,
+          });
+        } catch {
+          // If step 5 auto-seed fails, surface on Step 8 submit.
+        }
+        setActiveStep(7);
+        return;
+      }
       setActiveStep(Math.min(8, activeStep + 1));
     }
   };
@@ -509,8 +538,14 @@ export function ProjectWizard({ initialProjectId }: { initialProjectId?: string 
       ) : null}
 
       {/* Stepper */}
-      <nav aria-label="Project wizard steps" className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-8">
-        {PROJECT_WIZARD_STEPS.map((s) => {
+      <nav
+        aria-label="Project wizard steps"
+        className={cn(
+          "grid grid-cols-2 gap-2 sm:grid-cols-3",
+          isElectricalCategory ? "lg:grid-cols-6" : "lg:grid-cols-8",
+        )}
+      >
+        {visibleSteps.map((s, idx) => {
           const completed = project?.completed_steps.includes(s.step) ?? false;
           const active = activeStep === s.step;
           const canJump = Boolean(project) || s.step === 1;
@@ -530,7 +565,7 @@ export function ProjectWizard({ initialProjectId }: { initialProjectId?: string 
               )}
             >
               <span className="truncate">
-                {s.step}. {s.shortLabel}
+                {idx + 1}. {s.step === 2 && isElectricalCategory ? "Description" : s.shortLabel}
               </span>
               {completed && !active ? <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-brand-teal" /> : null}
             </button>
@@ -542,7 +577,15 @@ export function ProjectWizard({ initialProjectId }: { initialProjectId?: string 
       <div className="rounded-lg border border-border bg-white p-6 shadow-sm space-y-6">
         <div className="border-b border-border pb-3">
           <h2 className="font-heading text-lg font-semibold text-brand-primary">
-            Step {activeStep} of 8 — {PROJECT_WIZARD_STEPS[activeStep - 1]?.title}
+            Step{" "}
+            {Math.max(
+              1,
+              visibleSteps.findIndex((s) => s.step === activeStep) + 1,
+            )}{" "}
+            of {visibleSteps.length} —{" "}
+            {activeStep === 2 && isElectricalCategory
+              ? "Project Description"
+              : PROJECT_WIZARD_STEPS[activeStep - 1]?.title}
           </h2>
         </div>
 
@@ -555,7 +598,12 @@ export function ProjectWizard({ initialProjectId }: { initialProjectId?: string 
           />
         ) : null}
         {activeStep === 2 ? (
-          <Step2DescriptionSection values={values} onFieldChange={handleFieldChange} fieldErrors={fieldErrors} />
+          <Step2DescriptionSection
+            values={values}
+            onFieldChange={handleFieldChange}
+            fieldErrors={fieldErrors}
+            hideScopeAndObjectives={isElectricalCategory}
+          />
         ) : null}
         {activeStep === 3 ? (
           <Step3LocationSection values={values} onFieldChange={handleFieldChange} fieldErrors={fieldErrors} />
@@ -583,6 +631,7 @@ export function ProjectWizard({ initialProjectId }: { initialProjectId?: string 
             completedSteps={project?.completed_steps ?? []}
             onFieldChange={handleFieldChange}
             fieldErrors={fieldErrors}
+            isElectrical={isElectricalCategory}
           />
         ) : null}
 
@@ -591,7 +640,13 @@ export function ProjectWizard({ initialProjectId }: { initialProjectId?: string 
             type="button"
             variant="outline"
             disabled={activeStep === 1}
-            onClick={() => setActiveStep(Math.max(1, activeStep - 1))}
+            onClick={() => {
+              if (isElectricalCategory && activeStep === 7) {
+                setActiveStep(4);
+                return;
+              }
+              setActiveStep(Math.max(1, activeStep - 1));
+            }}
           >
             <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             Previous

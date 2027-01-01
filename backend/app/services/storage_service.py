@@ -1,9 +1,14 @@
 """Private S3 object storage backend, inspection, EXIF stripping, and downloads."""
 
 import asyncio
+import base64
 import hashlib
+import hmac
+import json
 import re
+import tempfile
 import threading
+import time
 import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -11,6 +16,7 @@ from datetime import UTC, datetime
 from io import BytesIO
 from pathlib import Path
 from typing import Any, Protocol
+from urllib.parse import urlencode
 
 import boto3
 from botocore.config import Config as BotoConfig
@@ -359,6 +365,180 @@ class InMemoryObjectStorageBackend:
         """Inspect test storage without bypassing API guards."""
         with self._lock:
             return (bucket, key) in self._objects
+
+
+def _local_storage_hmac_key(settings: Settings) -> bytes:
+    seed_str = settings.jwt_private_key_pem or "vorksy-local-storage"
+    return hashlib.sha256(seed_str.encode("utf-8")).digest()
+
+
+def sign_local_storage_token(
+    settings: Settings,
+    *,
+    action: str,
+    bucket: str,
+    key: str,
+    content_type: str,
+    expires_in: int,
+    filename: str = "",
+) -> str:
+    """Create a short-lived HMAC-SHA256 signed token for local quarantine/clean storage."""
+    payload = {
+        "act": action,
+        "b": bucket,
+        "k": key,
+        "ct": content_type,
+        "fn": filename,
+        "exp": int(time.time()) + expires_in,
+    }
+    encoded_json = json.dumps(payload, separators=(",", ":")).encode("utf-8")
+    raw = base64.urlsafe_b64encode(encoded_json).decode("ascii")
+    key_bytes = _local_storage_hmac_key(settings)
+    sig = hmac.new(key_bytes, raw.encode("ascii"), hashlib.sha256).hexdigest()
+    return f"{raw}.{sig}"
+
+
+def verify_local_storage_token(
+    settings: Settings,
+    token: str,
+    *,
+    expected_action: str,
+) -> dict[str, Any]:
+    """Verify HMAC signature and expiry of a local storage upload/download token."""
+    try:
+        raw, sig = token.split(".", 1)
+    except ValueError as exc:
+        raise ValidationError("Invalid storage token.", code="INVALID_STORAGE_TOKEN") from exc
+    expected_sig = hmac.new(
+        _local_storage_hmac_key(settings), raw.encode("ascii"), hashlib.sha256
+    ).hexdigest()
+    if not hmac.compare_digest(sig, expected_sig):
+        raise ForbiddenError("Invalid storage signature.", code="INVALID_STORAGE_SIGNATURE")
+    try:
+        payload = json.loads(base64.urlsafe_b64decode(raw.encode("ascii")).decode("utf-8"))
+    except Exception as exc:
+        raise ValidationError("Malformed storage token.", code="INVALID_STORAGE_TOKEN") from exc
+    if payload.get("act") != expected_action:
+        raise ForbiddenError("Storage action mismatch.", code="INVALID_STORAGE_ACTION")
+    if int(payload.get("exp", 0)) < int(time.time()):
+        raise ForbiddenError("Storage URL has expired.", code="STORAGE_URL_EXPIRED")
+    return dict(payload)
+
+
+class LocalDiskObjectStorageBackend:
+    """Local-disk fallback storage with HMAC-signed URLs when S3 credentials are absent."""
+
+    def __init__(self, settings: Settings, *, url_prefix: str = "/api/v1/uploads/local") -> None:
+        self._settings = settings
+        self._url_prefix = url_prefix.rstrip("/")
+        self._root = (Path(tempfile.gettempdir()) / "vorksy_storage").resolve()
+        self._root.mkdir(parents=True, exist_ok=True)
+
+    def _resolve_path(self, bucket: str, key: str) -> Path:
+        safe_bucket = re.sub(r"[^a-zA-Z0-9._-]", "_", bucket)
+        target = (self._root / safe_bucket / key).resolve()
+        if not target.is_relative_to(self._root):
+            raise ForbiddenError("Invalid storage key path.", code="INVALID_STORAGE_PATH")
+        return target
+
+    async def generate_presigned_put(
+        self,
+        *,
+        bucket: str,
+        key: str,
+        content_type: str,
+        expires_in: int,
+    ) -> str:
+        token = sign_local_storage_token(
+            self._settings,
+            action="put",
+            bucket=bucket,
+            key=key,
+            content_type=content_type,
+            expires_in=expires_in,
+        )
+        return f"{self._url_prefix}/put?{urlencode({'token': token})}"
+
+    async def generate_presigned_get(
+        self,
+        *,
+        bucket: str,
+        key: str,
+        expires_in: int,
+        filename: str,
+        content_type: str,
+    ) -> str:
+        token = sign_local_storage_token(
+            self._settings,
+            action="get",
+            bucket=bucket,
+            key=key,
+            content_type=content_type,
+            expires_in=expires_in,
+            filename=normalize_filename(filename),
+        )
+        return f"{self._url_prefix}/get?{urlencode({'token': token})}"
+
+    async def head_object(self, *, bucket: str, key: str) -> StoredObjectInfo:
+        path = self._resolve_path(bucket, key)
+        meta_path = Path(f"{path}.meta.json")
+
+        def _read_meta() -> StoredObjectInfo:
+            if not path.is_file():
+                raise ValidationError(
+                    "Uploaded file was not found in quarantine storage.",
+                    code="UPLOAD_OBJECT_MISSING",
+                )
+            ctype: str | None = None
+            if meta_path.is_file():
+                try:
+                    ctype = json.loads(meta_path.read_text(encoding="utf-8")).get("content_type")
+                except Exception:
+                    ctype = None
+            return StoredObjectInfo(size_bytes=path.stat().st_size, content_type=ctype)
+
+        return await asyncio.to_thread(_read_meta)
+
+    async def get_object_bytes(self, *, bucket: str, key: str) -> bytes:
+        path = self._resolve_path(bucket, key)
+
+        def _read_bytes() -> bytes:
+            if not path.is_file():
+                raise ValidationError(
+                    "Uploaded file was not found in quarantine storage.",
+                    code="UPLOAD_OBJECT_MISSING",
+                )
+            return path.read_bytes()
+
+        return await asyncio.to_thread(_read_bytes)
+
+    async def put_object_bytes(
+        self,
+        *,
+        bucket: str,
+        key: str,
+        data: bytes,
+        content_type: str,
+    ) -> None:
+        path = self._resolve_path(bucket, key)
+        meta_path = Path(f"{path}.meta.json")
+
+        def _write() -> None:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(data)
+            meta_path.write_text(json.dumps({"content_type": content_type}), encoding="utf-8")
+
+        await asyncio.to_thread(_write)
+
+    async def delete_object(self, *, bucket: str, key: str) -> None:
+        path = self._resolve_path(bucket, key)
+        meta_path = Path(f"{path}.meta.json")
+
+        def _delete() -> None:
+            path.unlink(missing_ok=True)
+            meta_path.unlink(missing_ok=True)
+
+        await asyncio.to_thread(_delete)
 
 
 def normalize_filename(raw_name: str, *, fallback_ext: str = "") -> str:

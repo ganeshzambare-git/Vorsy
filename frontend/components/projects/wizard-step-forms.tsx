@@ -118,7 +118,12 @@ export function Step1BasicsSection({
   );
 }
 
-export function Step2DescriptionSection({ values, onFieldChange, fieldErrors }: CommonStepProps) {
+export function Step2DescriptionSection({
+  values,
+  onFieldChange,
+  fieldErrors,
+  hideScopeAndObjectives = false,
+}: CommonStepProps & { hideScopeAndObjectives?: boolean }) {
   return (
     <div className="space-y-4">
       <div className="space-y-1.5">
@@ -136,32 +141,36 @@ export function Step2DescriptionSection({ values, onFieldChange, fieldErrors }: 
         ) : null}
       </div>
 
-      <div className="space-y-1.5">
-        <Label htmlFor="wiz_scope">Scope of Work *</Label>
-        <textarea
-          id="wiz_scope"
-          rows={4}
-          value={values.scope_of_work}
-          onChange={(e) => onFieldChange("scope_of_work", e.target.value)}
-          placeholder="List deliverables, testing requirements, materials ownership, and inspection criteria..."
-          className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
-        />
-        {fieldErrors.scope_of_work ? (
-          <p className="text-xs text-destructive">{fieldErrors.scope_of_work}</p>
-        ) : null}
-      </div>
+      {!hideScopeAndObjectives ? (
+        <>
+          <div className="space-y-1.5">
+            <Label htmlFor="wiz_scope">Scope of Work *</Label>
+            <textarea
+              id="wiz_scope"
+              rows={4}
+              value={values.scope_of_work}
+              onChange={(e) => onFieldChange("scope_of_work", e.target.value)}
+              placeholder="List deliverables, testing requirements, materials ownership, and inspection criteria..."
+              className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+            />
+            {fieldErrors.scope_of_work ? (
+              <p className="text-xs text-destructive">{fieldErrors.scope_of_work}</p>
+            ) : null}
+          </div>
 
-      <div className="space-y-1.5">
-        <Label htmlFor="wiz_objectives">Project Objectives (Optional)</Label>
-        <textarea
-          id="wiz_objectives"
-          rows={2}
-          value={values.objectives}
-          onChange={(e) => onFieldChange("objectives", e.target.value)}
-          placeholder="Key operational or compliance outcomes..."
-          className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
-        />
-      </div>
+          <div className="space-y-1.5">
+            <Label htmlFor="wiz_objectives">Project Objectives (Optional)</Label>
+            <textarea
+              id="wiz_objectives"
+              rows={2}
+              value={values.objectives}
+              onChange={(e) => onFieldChange("objectives", e.target.value)}
+              placeholder="Key operational or compliance outcomes..."
+              className="w-full rounded-md border border-input bg-white px-3 py-2 text-sm text-brand-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+            />
+          </div>
+        </>
+      ) : null}
     </div>
   );
 }
@@ -552,9 +561,11 @@ export function Step8ReviewSection({
   completedSteps,
   onFieldChange,
   fieldErrors,
-}: CommonStepProps & { completedSteps: number[] }) {
+  isElectrical = false,
+}: CommonStepProps & { completedSteps: number[]; isElectrical?: boolean }) {
   const hasUnsafeFiles = values.attachments.some((att) => att.scan_status !== "clean");
-  const missingSteps = [1, 2, 3, 4, 5].filter((s) => !completedSteps.includes(s));
+  const requiredSteps = isElectrical ? [1, 2, 3, 4] : [1, 2, 3, 4, 5];
+  const missingSteps = requiredSteps.filter((s) => !completedSteps.includes(s));
 
   return (
     <div className="space-y-5">
@@ -596,9 +607,13 @@ export function Step8ReviewSection({
           </p>
         </div>
         <div>
-          <p className="text-xs text-muted-foreground">Milestones & Attachments</p>
+          <p className="text-xs text-muted-foreground">
+            {isElectrical ? "Attachments" : "Milestones & Attachments"}
+          </p>
           <p className="font-medium text-brand-primary">
-            {values.milestones.length} milestones · {values.attachments.length} attachments
+            {isElectrical
+              ? `${values.attachments.length} attachments`
+              : `${values.milestones.length} milestones · ${values.attachments.length} attachments`}
           </p>
         </div>
       </div>

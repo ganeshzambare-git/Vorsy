@@ -272,7 +272,7 @@ describe("Block 1.3 Client, Freelancer, Project Wizard & Moderation Workflows", 
 
     render(<ProjectWizard />);
     expect(await screen.findByText("VRK-2026-00001")).toBeInTheDocument();
-    expect(await screen.findByText(/Step 8 of 8/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Step 6 of 6/i)).toBeInTheDocument();
     expect(screen.getByText("blueprint.pdf")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Submit Project for Review" }));
