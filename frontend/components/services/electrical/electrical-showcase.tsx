@@ -130,19 +130,17 @@ export function ElectricalShowcase({
 }) {
   return (
     <>
-      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-        <CinematicTransition
-          actLabel="ACT 02 · SITE TEAMS"
-          title="Residential · Commercial · Industrial"
-          accent="yellow"
-        />
-      </div>
+      <CinematicTransition
+        actLabel="ACT 02 · SITE TEAMS"
+        title="Residential · Commercial · Industrial"
+        accent="yellow"
+      />
 
       {/* Full-bleed Blended Act 02: Uncropped Video 02 edge-feathered behind overlaid 3D Service Cards */}
       <section
         id="electrical-services"
         aria-labelledby="electrical-cats-heading"
-        className="relative overflow-hidden bg-black px-4 py-14 text-white sm:px-6 sm:py-16 lg:px-8"
+        className="relative -mx-4 overflow-hidden border-y-2 border-black bg-black px-4 py-14 text-white sm:-mx-6 sm:px-6 sm:py-16 lg:-mx-8 lg:px-8"
       >
         <BlendedCinematicBackdrop
           videoSrc="/videos/electrical/electrical-02.mp4"
@@ -231,19 +229,17 @@ export function ElectricalShowcase({
         </div>
       </section>
 
-      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
-        <CinematicTransition
-          actLabel="ACT 03 · EXECUTION"
-          title="Digital Blueprints to Site Sign-off"
-          accent="lime"
-        />
-      </div>
+      <CinematicTransition
+        actLabel="ACT 03 · EXECUTION"
+        title="Digital Blueprints to Site Sign-off"
+        accent="lime"
+      />
 
       {/* Full-bleed Blended Act 03: Uncropped Video 03 edge-feathered behind overlaid 3D Sample Scope & Process Cards */}
       <section
         id="electrical-gallery"
         aria-labelledby="electrical-gallery-heading"
-        className="relative overflow-hidden bg-black px-4 py-14 text-white sm:px-6 sm:py-16 lg:px-8"
+        className="relative -mx-4 overflow-hidden border-y-2 border-black bg-black px-4 py-14 text-white sm:-mx-6 sm:px-6 sm:py-16 lg:-mx-8 lg:px-8"
       >
         <BlendedCinematicBackdrop
           videoSrc="/videos/electrical/electrical-03.mp4"

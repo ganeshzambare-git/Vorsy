@@ -12,7 +12,7 @@ export function ElectricalHero() {
   return (
     <section
       aria-labelledby="electrical-hero-heading"
-      className="relative w-full overflow-hidden bg-black px-4 py-12 text-white sm:px-6 sm:py-16 lg:px-8 lg:py-20"
+      className="relative -mx-4 overflow-hidden border-y-2 border-black bg-black px-4 py-12 text-white sm:-mx-6 sm:px-6 sm:py-16 lg:-mx-8 lg:px-8 lg:py-20"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-12">
         {/* Foreground 3D Content Overlay */}
