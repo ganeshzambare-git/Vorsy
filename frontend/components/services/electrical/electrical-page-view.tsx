@@ -24,25 +24,31 @@ export function ElectricalPageView() {
   };
 
   return (
-    <div className="space-y-12 overflow-x-clip">
-      <Breadcrumb
-        items={[
-          { label: "Home", href: APP_ROUTES.home },
-          { label: "Services", href: APP_ROUTES.servicesHub },
-          { label: "Electrical Services" },
-        ]}
-      />
+    <div className="relative left-1/2 -my-8 w-screen -translate-x-1/2 overflow-x-clip bg-black text-white">
+      <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+        <Breadcrumb
+          items={[
+            { label: "Home", href: APP_ROUTES.home },
+            { label: "Services", href: APP_ROUTES.servicesHub },
+            { label: "Electrical Services" },
+          ]}
+        />
+      </div>
 
       <ElectricalHero />
 
-      <SponsorBanner serviceKey="electrical" />
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <SponsorBanner serviceKey="electrical" />
+      </div>
 
       <ElectricalShowcase onSelectScale={handleRequestService} />
 
-      <ElectricalProjectForm
-        selectedScale={selectedScale}
-        onSelectedScaleChange={setSelectedScale}
-      />
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <ElectricalProjectForm
+          selectedScale={selectedScale}
+          onSelectedScaleChange={setSelectedScale}
+        />
+      </div>
     </div>
   );
 }

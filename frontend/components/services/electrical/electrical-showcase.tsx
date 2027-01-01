@@ -130,24 +130,27 @@ export function ElectricalShowcase({
 }) {
   return (
     <>
-      <CinematicTransition
-        actLabel="ACT 02 · SITE TEAMS"
-        title="Residential · Commercial · Industrial"
-        accent="yellow"
-      />
+      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+        <CinematicTransition
+          actLabel="ACT 02 · SITE TEAMS"
+          title="Residential · Commercial · Industrial"
+          accent="yellow"
+        />
+      </div>
 
-      {/* Full-bleed Blended Act 02: Video 02 behind overlaid 3D Service Cards */}
+      {/* Full-bleed Blended Act 02: Uncropped Video 02 edge-feathered behind overlaid 3D Service Cards */}
       <section
         id="electrical-services"
         aria-labelledby="electrical-cats-heading"
-        className="relative -mx-4 overflow-hidden border-y-2 border-black bg-black px-4 py-14 text-white sm:-mx-6 sm:px-6 sm:py-16 lg:-mx-8 lg:px-8"
+        className="relative overflow-hidden bg-black px-4 py-14 text-white sm:px-6 sm:py-16 lg:px-8"
       >
         <BlendedCinematicBackdrop
           videoSrc="/videos/electrical/electrical-02.mp4"
           posterSrc="/videos/electrical/electrical-02-poster.jpg"
           ariaLabel="Electrical team wiring multi-tier conduit distribution board with 400V meter"
           align="center"
-          focalPosition="50% 22%"
+          focalPosition="50% 50%"
+          className="pointer-events-none absolute inset-0"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl space-y-8">
@@ -228,24 +231,27 @@ export function ElectricalShowcase({
         </div>
       </section>
 
-      <CinematicTransition
-        actLabel="ACT 03 · EXECUTION"
-        title="Digital Blueprints to Site Sign-off"
-        accent="lime"
-      />
+      <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8">
+        <CinematicTransition
+          actLabel="ACT 03 · EXECUTION"
+          title="Digital Blueprints to Site Sign-off"
+          accent="lime"
+        />
+      </div>
 
-      {/* Full-bleed Blended Act 03: Video 03 behind overlaid 3D Sample Scope & Process Cards */}
+      {/* Full-bleed Blended Act 03: Uncropped Video 03 edge-feathered behind overlaid 3D Sample Scope & Process Cards */}
       <section
         id="electrical-gallery"
         aria-labelledby="electrical-gallery-heading"
-        className="relative -mx-4 overflow-hidden border-y-2 border-black bg-black px-4 py-14 text-white sm:-mx-6 sm:px-6 sm:py-16 lg:-mx-8 lg:px-8"
+        className="relative overflow-hidden bg-black px-4 py-14 text-white sm:px-6 sm:py-16 lg:px-8"
       >
         <BlendedCinematicBackdrop
           videoSrc="/videos/electrical/electrical-03.mp4"
           posterSrc="/videos/electrical/electrical-03-poster.jpg"
           ariaLabel="Engineers inspecting copper busbars and digital blueprint tablet before sign-off"
           align="left"
-          focalPosition="50% 25%"
+          focalPosition="50% 50%"
+          className="pointer-events-none absolute inset-0"
         />
 
         <div className="relative z-10 mx-auto max-w-7xl space-y-12">

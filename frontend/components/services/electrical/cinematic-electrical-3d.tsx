@@ -106,29 +106,35 @@ export function BlendedCinematicBackdrop({
     };
   }, [reducedMotion]);
 
-  const translateY = reducedMotion ? 0 : Number((scrollFactor * -26).toFixed(1));
-  const scale = reducedMotion ? 1.04 : Number((1.08 + Math.abs(scrollFactor) * 0.06).toFixed(3));
-  const rotateX = reducedMotion ? 0 : Number((scrollFactor * 2.4).toFixed(2));
+  const translateY = reducedMotion ? 0 : Number((scrollFactor * -20).toFixed(1));
+  const scale = reducedMotion ? 1 : Number((1 + Math.max(0, 0.03 - Math.abs(scrollFactor) * 0.03)).toFixed(3));
+  const rotateX = reducedMotion ? 0 : Number((scrollFactor * 2.5).toFixed(2));
   const rotateY =
     reducedMotion || align === "center"
       ? 0
-      : Number(((align === "right" ? -1 : 1) * (2.5 - scrollFactor * 2)).toFixed(2));
+      : Number(((align === "right" ? -1 : 1) * (3.5 - scrollFactor * 2.5)).toFixed(2));
+
+  const edgeMask =
+    "radial-gradient(ellipse 68% 76% at 50% 50%, rgba(0,0,0,1) 50%, rgba(0,0,0,0.45) 78%, rgba(0,0,0,0) 98%)";
 
   return (
     <div
       ref={hostRef}
       aria-hidden="true"
-      className={cn("pointer-events-none absolute inset-0 overflow-hidden bg-black", className)}
+      className={cn(
+        "pointer-events-none flex items-center justify-center overflow-hidden bg-black",
+        className,
+      )}
       style={{ perspective: "1400px" }}
     >
       <div
-        className="absolute inset-0"
+        className="relative flex h-full w-full items-center justify-center"
         style={
           reducedMotion
             ? undefined
             : {
                 transformStyle: "preserve-3d",
-                transform: `translate3d(0, ${translateY}px, -40px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(${scale}, ${scale}, 1)`,
+                transform: `translate3d(0, ${translateY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(${scale}, ${scale}, 1)`,
                 transition: "transform 160ms ease-out",
               }
         }
@@ -145,32 +151,27 @@ export function BlendedCinematicBackdrop({
             autoPlay={!reducedMotion}
             preload={priority ? "auto" : "metadata"}
             onError={() => setVideoFailed(true)}
-            style={{ objectPosition: focalPosition }}
-            className="h-full w-full object-cover opacity-65"
+            style={{
+              objectPosition: focalPosition,
+              maskImage: edgeMask,
+              WebkitMaskImage: edgeMask,
+            }}
+            className="h-full max-h-[640px] w-full object-contain opacity-95"
           />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={posterSrc}
             alt={ariaLabel}
-            style={{ objectPosition: focalPosition }}
-            className="h-full w-full object-cover opacity-65"
+            style={{
+              objectPosition: focalPosition,
+              maskImage: edgeMask,
+              WebkitMaskImage: edgeMask,
+            }}
+            className="h-full max-h-[640px] w-full object-contain opacity-95"
           />
         )}
       </div>
-
-      {/* Seamless multi-directional vignette blending video into #000000 without any hard edges */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/35 to-black/95" />
-      <div
-        className={cn(
-          "absolute inset-0",
-          align === "right"
-            ? "bg-gradient-to-r from-black via-black/75 to-transparent"
-            : align === "left"
-              ? "bg-gradient-to-l from-black via-black/70 to-transparent"
-              : "bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(0,0,0,0.88)_88%)]",
-        )}
-      />
     </div>
   );
 }
