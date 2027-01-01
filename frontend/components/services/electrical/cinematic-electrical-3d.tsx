@@ -21,34 +21,31 @@ function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
-export interface BlendedCinematicBackdropProps {
+export interface ElectricalVideoCardProps {
   videoSrc: string;
   posterSrc: string;
   ariaLabel: string;
+  badgeLabel?: string;
+  caption?: string;
   priority?: boolean;
-  focalPosition?: string;
-  align?: "right" | "center" | "left";
   className?: string;
 }
 
 /**
- * Full-bleed blended 3D video backdrop with scroll-driven camera depth (`scale3d`, `translate3d`, `rotateX`),
- * seamless radial & directional vignette masking into `#000000`, IntersectionObserver playback,
- * and automatic poster/reduced-motion fallback. Zero boxed card borders.
+ * Clean 3D perspective card displaying an uncropped 9:16 electrical video
+ * without any black background or blended edge mask.
  */
-export function BlendedCinematicBackdrop({
+export function ElectricalVideoCard({
   videoSrc,
   posterSrc,
   ariaLabel,
+  badgeLabel,
+  caption,
   priority = false,
-  focalPosition = "50% 25%",
-  align = "center",
   className,
-}: BlendedCinematicBackdropProps) {
-  const hostRef = React.useRef<HTMLDivElement>(null);
+}: ElectricalVideoCardProps) {
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const reducedMotion = usePrefersReducedMotion();
-  const [scrollFactor, setScrollFactor] = React.useState(0);
   const [videoFailed, setVideoFailed] = React.useState(false);
 
   React.useEffect(() => {
@@ -64,7 +61,7 @@ export function BlendedCinematicBackdrop({
             const p = videoEl.play?.();
             if (p && typeof p.catch === "function") {
               p.catch(() => {
-                // Autoplay blocked; poster remains seamlessly blended.
+                // Autoplay blocked; poster remains visible on the card.
               });
             }
           } else {
@@ -79,100 +76,45 @@ export function BlendedCinematicBackdrop({
     return () => observer.disconnect();
   }, [reducedMotion]);
 
-  React.useEffect(() => {
-    if (reducedMotion || typeof window === "undefined") return;
-    let rafId = 0;
-
-    const update = () => {
-      rafId = 0;
-      const el = hostRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const vh = Math.max(1, window.innerHeight);
-      const center = rect.top + rect.height / 2;
-      const normalized = Math.max(-1, Math.min(1, (vh / 2 - center) / vh));
-      setScrollFactor(normalized);
-    };
-
-    const onScroll = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (rafId) window.cancelAnimationFrame(rafId);
-    };
-  }, [reducedMotion]);
-
-  const translateY = reducedMotion ? 0 : Number((scrollFactor * -20).toFixed(1));
-  const scale = reducedMotion ? 1 : Number((1 + Math.max(0, 0.03 - Math.abs(scrollFactor) * 0.03)).toFixed(3));
-  const rotateX = reducedMotion ? 0 : Number((scrollFactor * 2.5).toFixed(2));
-  const rotateY =
-    reducedMotion || align === "center"
-      ? 0
-      : Number(((align === "right" ? -1 : 1) * (3.5 - scrollFactor * 2.5)).toFixed(2));
-
-  const edgeMask =
-    "radial-gradient(ellipse 68% 76% at 50% 50%, rgba(0,0,0,1) 50%, rgba(0,0,0,0.45) 78%, rgba(0,0,0,0) 98%)";
-
   return (
-    <div
-      ref={hostRef}
-      aria-hidden="true"
-      className={cn(
-        "pointer-events-none flex items-center justify-center overflow-hidden bg-black",
-        className,
-      )}
-      style={{ perspective: "1400px" }}
-    >
-      <div
-        className="relative flex h-full w-full items-center justify-center"
-        style={
-          reducedMotion
-            ? undefined
-            : {
-                transformStyle: "preserve-3d",
-                transform: `translate3d(0, ${translateY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(${scale}, ${scale}, 1)`,
-                transition: "transform 160ms ease-out",
-              }
-        }
-      >
-        {!videoFailed ? (
-          <video
-            ref={videoRef}
-            src={videoSrc}
-            poster={posterSrc}
-            aria-label={ariaLabel}
-            muted
-            loop
-            playsInline
-            autoPlay={!reducedMotion}
-            preload={priority ? "auto" : "metadata"}
-            onError={() => setVideoFailed(true)}
-            style={{
-              objectPosition: focalPosition,
-              maskImage: edgeMask,
-              WebkitMaskImage: edgeMask,
-            }}
-            className="h-full max-h-[640px] w-full object-contain opacity-95"
-          />
-        ) : (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={posterSrc}
-            alt={ariaLabel}
-            style={{
-              objectPosition: focalPosition,
-              maskImage: edgeMask,
-              WebkitMaskImage: edgeMask,
-            }}
-            className="h-full max-h-[640px] w-full object-contain opacity-95"
-          />
-        )}
+    <PerspectiveCard className={className}>
+      <div className="overflow-hidden rounded-2xl border-2 border-black bg-white shadow-brutal">
+        <div className="relative aspect-[9/16] w-full overflow-hidden bg-vorksy-cream">
+          {!videoFailed ? (
+            <video
+              ref={videoRef}
+              src={videoSrc}
+              poster={posterSrc}
+              aria-label={ariaLabel}
+              muted
+              loop
+              playsInline
+              autoPlay={!reducedMotion}
+              preload={priority ? "auto" : "metadata"}
+              onError={() => setVideoFailed(true)}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={posterSrc}
+              alt={ariaLabel}
+              className="h-full w-full object-cover"
+            />
+          )}
+          {badgeLabel ? (
+            <span className="absolute left-3 top-3 rounded-md border-2 border-black bg-vorksy-lime px-2.5 py-1 font-mono text-[10px] font-black uppercase text-black shadow-brutal">
+              {badgeLabel}
+            </span>
+          ) : null}
+        </div>
+        {caption ? (
+          <div className="border-t-2 border-black bg-white px-3.5 py-2.5">
+            <p className="font-mono text-[11px] font-bold text-black">{caption}</p>
+          </div>
+        ) : null}
       </div>
-    </div>
+    </PerspectiveCard>
   );
 }
 

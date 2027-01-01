@@ -2,9 +2,9 @@ import { Building2, Factory, Home, ArrowRight } from "lucide-react";
 
 import { ResponsiveImage } from "@/components/media/responsive-image";
 import {
-  BlendedCinematicBackdrop,
   CinematicTextReveal,
   CinematicTransition,
+  ElectricalVideoCard,
   PerspectiveCard,
 } from "@/components/services/electrical/cinematic-electrical-3d";
 import { Badge } from "@/components/ui/badge";
@@ -136,37 +136,42 @@ export function ElectricalShowcase({
         accent="yellow"
       />
 
-      {/* Full-bleed Blended Act 02: Uncropped Video 02 edge-feathered behind overlaid 3D Service Cards */}
+      {/* Act 02: Electrical Service Categories + Video 02 Card */}
       <section
         id="electrical-services"
         aria-labelledby="electrical-cats-heading"
-        className="relative -mx-4 overflow-hidden border-y-2 border-black bg-black px-4 py-14 text-white sm:-mx-6 sm:px-6 sm:py-16 lg:-mx-8 lg:px-8"
+        className="space-y-8"
       >
-        <BlendedCinematicBackdrop
-          videoSrc="/videos/electrical/electrical-02.mp4"
-          posterSrc="/videos/electrical/electrical-02-poster.jpg"
-          ariaLabel="Electrical team wiring multi-tier conduit distribution board with 400V meter"
-          align="center"
-          focalPosition="50% 50%"
-          className="pointer-events-none absolute inset-0"
-        />
-
-        <div className="relative z-10 mx-auto max-w-7xl space-y-8">
-          <CinematicTextReveal className="max-w-3xl">
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <CinematicTextReveal className="space-y-3 lg:col-span-8">
             <Badge className="border-2 border-black bg-vorksy-yellow font-extrabold uppercase text-black shadow-brutal">
               Service Presentation Categories · 400 V 3-Phase Ready
             </Badge>
             <h2
               id="electrical-cats-heading"
-              className="mt-3 font-heading text-3xl font-black uppercase tracking-tight text-white drop-shadow sm:text-4xl"
+              className="font-heading text-3xl font-black uppercase tracking-tight text-black sm:text-4xl"
             >
               Residential, Commercial &amp; Industrial Electrical Scopes
             </h2>
-            <p className="mt-2 max-w-2xl text-sm text-white/85">
+            <p className="max-w-2xl text-sm text-neutral-700">
               Choose a scale matching your facility to preselect the electrical submission brief
               below.
             </p>
           </CinematicTextReveal>
+
+          <div className="flex justify-center lg:col-span-4 lg:justify-end">
+            <ElectricalVideoCard
+              videoSrc="/videos/electrical/electrical-02.mp4"
+              posterSrc="/videos/electrical/electrical-02-poster.jpg"
+              ariaLabel="Electrical team wiring multi-tier conduit distribution board with 400V meter"
+              badgeLabel="400 V 3-PHASE"
+              caption="Multi-Tier Conduit & Distribution Board"
+              className="w-full max-w-[260px]"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-8">
 
           <div className="grid gap-6 lg:grid-cols-3">
             {ELECTRICAL_SERVICE_GROUPS.map((group) => {
@@ -235,38 +240,43 @@ export function ElectricalShowcase({
         accent="lime"
       />
 
-      {/* Full-bleed Blended Act 03: Uncropped Video 03 edge-feathered behind overlaid 3D Sample Scope & Process Cards */}
+      {/* Act 03: Sample Scope Reference + Video 03 Card */}
       <section
         id="electrical-gallery"
         aria-labelledby="electrical-gallery-heading"
-        className="relative -mx-4 overflow-hidden border-y-2 border-black bg-black px-4 py-14 text-white sm:-mx-6 sm:px-6 sm:py-16 lg:-mx-8 lg:px-8"
+        className="space-y-12"
       >
-        <BlendedCinematicBackdrop
-          videoSrc="/videos/electrical/electrical-03.mp4"
-          posterSrc="/videos/electrical/electrical-03-poster.jpg"
-          ariaLabel="Engineers inspecting copper busbars and digital blueprint tablet before sign-off"
-          align="left"
-          focalPosition="50% 50%"
-          className="pointer-events-none absolute inset-0"
-        />
-
-        <div className="relative z-10 mx-auto max-w-7xl space-y-12">
-          <div className="space-y-6">
-            <CinematicTextReveal className="max-w-3xl">
+        <div className="space-y-8">
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            <CinematicTextReveal className="space-y-3 lg:col-span-8">
               <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black shadow-brutal">
                 Illustration &amp; Scope Reference · Copper Busbar &amp; Blueprint QA
               </Badge>
               <h2
                 id="electrical-gallery-heading"
-                className="mt-3 font-heading text-3xl font-black uppercase tracking-tight text-white drop-shadow sm:text-4xl"
+                className="font-heading text-3xl font-black uppercase tracking-tight text-black sm:text-4xl"
               >
                 Electrical Project Reference Examples
               </h2>
-              <p className="mt-2 text-sm text-white/85">
+              <p className="max-w-2xl text-sm text-neutral-700">
                 Representative sample briefs showing how residential, commercial, and industrial
                 scopes are structured for admin review.
               </p>
             </CinematicTextReveal>
+
+            <div className="flex justify-center lg:col-span-4 lg:justify-end">
+              <ElectricalVideoCard
+                videoSrc="/videos/electrical/electrical-03.mp4"
+                posterSrc="/videos/electrical/electrical-03-poster.jpg"
+                ariaLabel="Engineers inspecting copper busbars and digital blueprint tablet before sign-off"
+                badgeLabel="BUSBAR & QA"
+                caption="Copper Busbar & Digital Blueprint Sign-off"
+                className="w-full max-w-[260px]"
+              />
+            </div>
+          </div>
+
+          <div className="space-y-6">
 
             <div className="grid gap-6 md:grid-cols-3">
               {SAMPLE_PROJECT_GALLERY.map((item) => (
@@ -306,7 +316,7 @@ export function ElectricalShowcase({
             <CinematicTextReveal>
               <h2
                 id="electrical-process-heading"
-                className="font-heading text-2xl font-black uppercase text-white drop-shadow"
+                className="font-heading text-2xl font-black uppercase text-black"
               >
                 How Electrical Project Review Works
               </h2>

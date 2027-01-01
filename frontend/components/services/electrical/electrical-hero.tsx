@@ -2,8 +2,8 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ShieldCheck, Zap } from "lucide-react";
 
 import {
-  BlendedCinematicBackdrop,
   CinematicTextReveal,
+  ElectricalVideoCard,
 } from "@/components/services/electrical/cinematic-electrical-3d";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -12,11 +12,10 @@ export function ElectricalHero() {
   return (
     <section
       aria-labelledby="electrical-hero-heading"
-      className="relative -mx-4 overflow-hidden border-y-2 border-black bg-black px-4 py-12 text-white sm:-mx-6 sm:px-6 sm:py-16 lg:-mx-8 lg:px-8 lg:py-20"
+      className="rounded-3xl border-2 border-black bg-white px-6 py-10 text-black shadow-brutal sm:px-10 sm:py-12"
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-12">
-        {/* Foreground 3D Content Overlay */}
-        <CinematicTextReveal className="relative z-10 space-y-6 lg:col-span-6">
+      <div className="grid items-center gap-8 lg:grid-cols-12">
+        <CinematicTextReveal className="space-y-6 lg:col-span-7">
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black shadow-brutal">
               <Zap className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
@@ -29,12 +28,12 @@ export function ElectricalHero() {
 
           <h1
             id="electrical-hero-heading"
-            className="font-heading text-4xl font-black uppercase tracking-tight sm:text-5xl lg:text-6xl"
+            className="font-heading text-4xl font-black uppercase tracking-tight text-black sm:text-5xl lg:text-6xl"
           >
             Professional Electrical Solutions for Every Space
           </h1>
 
-          <p className="max-w-2xl text-sm leading-relaxed text-white/90 sm:text-base">
+          <p className="max-w-2xl text-sm leading-relaxed text-neutral-700 sm:text-base">
             From residential wiring and commercial installations to industrial electrical systems,
             connect with skilled professionals for reliable electrical solutions.
           </p>
@@ -52,38 +51,32 @@ export function ElectricalHero() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
             </Button>
-            <Button
-              asChild
-              variant="ghost"
-              size="sm"
-              className="rounded-full border border-white/25 bg-black/60 text-vorksy-lime hover:bg-white/15 hover:text-white"
-            >
+            <Button asChild variant="outline" size="sm" className="rounded-full border-2 border-black">
               <Link href="/projects">Browse Open Briefs</Link>
             </Button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/20 pt-4 text-xs text-white/85">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-black/15 pt-4 text-xs text-neutral-700">
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-vorksy-lime" aria-hidden="true" />
+              <ShieldCheck className="h-4 w-4 text-vorksy-orange" aria-hidden="true" />
               Quarantine-scanned site drawings &amp; photos
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="h-4 w-4 text-vorksy-yellow" aria-hidden="true" />
+              <ShieldCheck className="h-4 w-4 text-vorksy-orange" aria-hidden="true" />
               BR-004 privacy-controlled contact release
             </span>
           </div>
         </CinematicTextReveal>
 
-        {/* Full uncropped 9:16 Video 01 seamlessly edge-blended into #000000 */}
-        <div className="relative z-0 flex items-center justify-center lg:col-span-6">
-          <BlendedCinematicBackdrop
+        <div className="flex justify-center lg:col-span-5 lg:justify-end">
+          <ElectricalVideoCard
             videoSrc="/videos/electrical/electrical-01.mp4"
             posterSrc="/videos/electrical/electrical-01-poster.jpg"
             ariaLabel="Electrical cabinet opening to live MCB multimeter voltage inspection"
-            align="right"
-            focalPosition="50% 50%"
+            badgeLabel="LIVE INSPECTION · 230.4 V"
+            caption="MCB Panel & Multimeter Safety Check"
             priority
-            className="h-[460px] w-full sm:h-[560px] lg:h-[620px]"
+            className="w-full max-w-[300px]"
           />
         </div>
       </div>
