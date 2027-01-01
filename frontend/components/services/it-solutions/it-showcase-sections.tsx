@@ -177,21 +177,42 @@ export function ItShowcaseSections({
 
       {/* 3.3 Websites & Landing Pages + Video 02 */}
       <section aria-labelledby="it-websites-heading" className="space-y-8">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          <CinematicTextReveal className="space-y-3 lg:col-span-8">
+        <div className="grid items-center gap-6 rounded-3xl border-2 border-black bg-white p-6 shadow-brutal sm:p-8 lg:grid-cols-12">
+          <CinematicTextReveal className="space-y-4 lg:col-span-8">
             <Badge className="border-2 border-black bg-vorksy-yellow font-extrabold uppercase text-black shadow-brutal">
               Web Engineering &amp; Interface Architecture
             </Badge>
             <h2
               id="it-websites-heading"
-              className="font-heading text-2xl font-black uppercase tracking-tight text-black sm:text-3xl"
+              className="font-heading text-3xl font-black uppercase leading-[1.02] tracking-tight text-black sm:text-4xl lg:text-[2.75rem]"
             >
-              Websites, Landing Pages &amp; Operational Platforms
+              Websites, Landing Pages &amp;{" "}
+              <span className="text-vorksy-orange">Operational Platforms</span>
             </h2>
-            <p className="max-w-2xl text-sm text-neutral-700">
-              Select a software category below to preselect the matching engineering brief in the
-              project submission form.
+            <p className="max-w-2xl text-base leading-relaxed text-neutral-700">
+              Select a software category below to preselect the matching engineering brief,
+              deliverables, and milestone scope in the project form.
             </p>
+            <div className="grid gap-3 pt-1 sm:grid-cols-3">
+              <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                  Web &amp; Landing
+                </p>
+                <p className="mt-0.5 text-xs font-bold text-black">Responsive Business Sites</p>
+              </div>
+              <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                  CRM Systems
+                </p>
+                <p className="mt-0.5 text-xs font-bold text-black">Pipelines &amp; Lead Tracking</p>
+              </div>
+              <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                  ERP Platforms
+                </p>
+                <p className="mt-0.5 text-xs font-bold text-black">Inventory &amp; Ops Workflows</p>
+              </div>
+            </div>
           </CinematicTextReveal>
 
           <div className="flex justify-center lg:col-span-4 lg:justify-end">
@@ -335,21 +356,42 @@ export function ItShowcaseSections({
 
       {/* 3.5 Enterprise & Custom Applications + Video 03 */}
       <section aria-labelledby="it-enterprise-heading" className="space-y-8">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          <CinematicTextReveal className="space-y-3 lg:col-span-8">
+        <div className="grid items-center gap-6 rounded-3xl border-2 border-black bg-white p-6 shadow-brutal sm:p-8 lg:grid-cols-12">
+          <CinematicTextReveal className="space-y-4 lg:col-span-8">
             <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black shadow-brutal">
               Bespoke Engineering &amp; AI Core
             </Badge>
             <h2
               id="it-enterprise-heading"
-              className="font-heading text-2xl font-black uppercase tracking-tight text-black sm:text-3xl"
+              className="font-heading text-3xl font-black uppercase leading-[1.02] tracking-tight text-black sm:text-4xl lg:text-[2.75rem]"
             >
-              Enterprise &amp; Custom Applications
+              Enterprise &amp;{" "}
+              <span className="text-vorksy-orange">Custom Applications</span>
             </h2>
-            <p className="max-w-2xl text-sm text-neutral-700">
-              Multi-role enterprise portals, API-driven platforms, and AI-assisted workflows scoped
-              through milestone-backed delivery.
+            <p className="max-w-2xl text-base leading-relaxed text-neutral-700">
+              Multi-role enterprise portals, API-driven SaaS platforms, and AI-assisted workflows
+              scoped through 6-stage milestone-backed delivery.
             </p>
+            <div className="grid gap-3 pt-1 sm:grid-cols-3">
+              <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                  Enterprise Portals
+                </p>
+                <p className="mt-0.5 text-xs font-bold text-black">RBAC &amp; Approval Queues</p>
+              </div>
+              <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                  Custom SaaS
+                </p>
+                <p className="mt-0.5 text-xs font-bold text-black">APIs &amp; Automation</p>
+              </div>
+              <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                  AI &amp; LLM Agents
+                </p>
+                <p className="mt-0.5 text-xs font-bold text-black">Chatbots, RAG &amp; BI</p>
+              </div>
+            </div>
           </CinematicTextReveal>
 
           <div className="flex justify-center lg:col-span-4 lg:justify-end">

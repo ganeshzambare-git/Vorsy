@@ -172,20 +172,42 @@ export function MediaShowcaseSections({
         aria-labelledby="video-production-heading"
         className="space-y-8"
       >
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          <CinematicTextReveal className="space-y-3 lg:col-span-8">
+        <div className="grid items-center gap-6 rounded-3xl border-2 border-black bg-white p-6 shadow-brutal sm:p-8 lg:grid-cols-12">
+          <CinematicTextReveal className="space-y-4 lg:col-span-8">
             <Badge className="border-2 border-black bg-vorksy-yellow font-extrabold uppercase text-black shadow-brutal">
               Video, Ads &amp; Editing
             </Badge>
             <h2
               id="video-production-heading"
-              className="font-heading text-2xl font-black uppercase tracking-tight text-black sm:text-3xl"
+              className="font-heading text-3xl font-black uppercase leading-[1.02] tracking-tight text-black sm:text-4xl lg:text-[2.75rem]"
             >
-              Video Production, Advertising &amp; Post-Editing
+              Video Production,{" "}
+              <span className="text-vorksy-orange">Advertising</span> &amp; Post-Editing
             </h2>
-            <p className="max-w-2xl text-sm text-neutral-700">
-              Select any discipline below to preselect the matching project format in the creative brief.
+            <p className="max-w-2xl text-base leading-relaxed text-neutral-700">
+              Select any creative discipline below to preselect the matching project format, shoot
+              mode, and editing requirements in the brief.
             </p>
+            <div className="grid gap-3 pt-1 sm:grid-cols-3">
+              <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                  Short Film &amp; Brand
+                </p>
+                <p className="mt-0.5 text-xs font-bold text-black">Cinema Camera &amp; Direction</p>
+              </div>
+              <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                  Video Ads &amp; UGC
+                </p>
+                <p className="mt-0.5 text-xs font-bold text-black">Launch &amp; Social Reels</p>
+              </div>
+              <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                  Remote Editing
+                </p>
+                <p className="mt-0.5 text-xs font-bold text-black">Color, Audio &amp; Motion</p>
+              </div>
+            </div>
           </CinematicTextReveal>
 
           <div className="flex justify-center lg:col-span-4 lg:justify-end">
@@ -260,21 +282,42 @@ export function MediaShowcaseSections({
 
       {/* 5.4 Photography Services */}
       <section aria-labelledby="photography-services-heading" className="space-y-8">
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          <CinematicTextReveal className="space-y-3 lg:col-span-8">
+        <div className="grid items-center gap-6 rounded-3xl border-2 border-black bg-white p-6 shadow-brutal sm:p-8 lg:grid-cols-12">
+          <CinematicTextReveal className="space-y-4 lg:col-span-8">
             <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black shadow-brutal">
               Photography Verticals &amp; 3D Gallery
             </Badge>
             <h2
               id="photography-services-heading"
-              className="font-heading text-2xl font-black uppercase tracking-tight text-black sm:text-3xl"
+              className="font-heading text-3xl font-black uppercase leading-[1.02] tracking-tight text-black sm:text-4xl lg:text-[2.75rem]"
             >
-              Commercial, Event &amp; Portrait Photography
+              Commercial, Event &amp;{" "}
+              <span className="text-vorksy-orange">Portrait Photography</span>
             </h2>
-            <p className="max-w-2xl text-sm text-neutral-700">
+            <p className="max-w-2xl text-base leading-relaxed text-neutral-700">
               Curated editorial lookbooks, product tables, weddings, and executive portraits with
-              layered visual storytelling.
+              layered visual storytelling and colour-accurate delivery.
             </p>
+            <div className="grid gap-3 pt-1 sm:grid-cols-3">
+              <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                  Model &amp; Fashion
+                </p>
+                <p className="mt-0.5 text-xs font-bold text-black">Editorial Lookbooks</p>
+              </div>
+              <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                  Product &amp; Brand
+                </p>
+                <p className="mt-0.5 text-xs font-bold text-black">Studio Tabletop Shoots</p>
+              </div>
+              <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                  Weddings &amp; Events
+                </p>
+                <p className="mt-0.5 text-xs font-bold text-black">Multi-Day &amp; Stage Sets</p>
+              </div>
+            </div>
           </CinematicTextReveal>
 
           <div className="flex justify-center lg:col-span-4 lg:justify-end">

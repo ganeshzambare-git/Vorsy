@@ -12,10 +12,10 @@ export function ElectricalHero() {
   return (
     <section
       aria-labelledby="electrical-hero-heading"
-      className="rounded-3xl border-2 border-black bg-white px-6 py-10 text-black shadow-brutal sm:px-10 sm:py-12"
+      className="rounded-3xl border-2 border-black bg-white px-5 py-6 text-black shadow-brutal sm:px-8 sm:py-8"
     >
-      <div className="grid items-center gap-8 lg:grid-cols-12">
-        <CinematicTextReveal className="space-y-6 lg:col-span-7">
+      <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
+        <CinematicTextReveal className="space-y-5 lg:col-span-7">
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black shadow-brutal">
               <Zap className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
@@ -28,15 +28,49 @@ export function ElectricalHero() {
 
           <h1
             id="electrical-hero-heading"
-            className="font-heading text-4xl font-black uppercase tracking-tight text-black sm:text-5xl lg:text-6xl"
+            className="font-heading text-4xl font-black uppercase leading-[0.98] tracking-tight text-black sm:text-5xl lg:text-[3.4rem]"
           >
-            Professional Electrical Solutions for Every Space
+            Professional{" "}
+            <span className="text-vorksy-orange">Electrical Solutions</span>{" "}
+            for{" "}
+            <span className="inline-block rounded-lg border-2 border-black bg-vorksy-yellow px-2 py-0.5 text-black">
+              Every Space
+            </span>
           </h1>
 
-          <p className="max-w-2xl text-sm leading-relaxed text-neutral-700 sm:text-base">
-            From residential wiring and commercial installations to industrial electrical systems,
-            connect with skilled professionals for reliable electrical solutions.
+          <p className="max-w-2xl text-base leading-relaxed text-neutral-700 sm:text-lg">
+            From <strong className="font-bold text-black">residential rewiring</strong> and{" "}
+            <strong className="font-bold text-black">commercial distribution boards</strong> to{" "}
+            <strong className="font-bold text-black">industrial 400 V systems</strong>, connect with
+            verified specialists for reliable execution.
           </p>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3 shadow-brutal">
+              <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                01 · Residential
+              </p>
+              <p className="mt-1 text-xs font-bold text-black">
+                3BHK Conduit Rewiring &amp; MCB Upgrades
+              </p>
+            </div>
+            <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3 shadow-brutal">
+              <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                02 · Commercial
+              </p>
+              <p className="mt-1 text-xs font-bold text-black">
+                Showroom DBs &amp; Balanced Load Panels
+              </p>
+            </div>
+            <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3 shadow-brutal">
+              <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                03 · Industrial
+              </p>
+              <p className="mt-1 text-xs font-bold text-black">
+                400 V 3-Phase CNC Panels &amp; Earthing
+              </p>
+            </div>
+          </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Button asChild variant="default" size="lg">
@@ -56,7 +90,7 @@ export function ElectricalHero() {
             </Button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-black/15 pt-4 text-xs text-neutral-700">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-black/15 pt-4 text-xs font-medium text-neutral-700">
             <span className="inline-flex items-center gap-1.5">
               <ShieldCheck className="h-4 w-4 text-vorksy-orange" aria-hidden="true" />
               Quarantine-scanned site drawings &amp; photos
@@ -76,7 +110,7 @@ export function ElectricalHero() {
             badgeLabel="LIVE INSPECTION · 230.4 V"
             caption="MCB Panel & Multimeter Safety Check"
             priority
-            className="w-full max-w-[300px]"
+            className="w-full max-w-[320px]"
           />
         </div>
       </div>

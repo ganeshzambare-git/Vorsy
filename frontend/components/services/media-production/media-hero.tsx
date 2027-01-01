@@ -12,9 +12,9 @@ export function MediaHero() {
   return (
     <section
       aria-labelledby="media-hero-heading"
-      className="rounded-3xl border-2 border-black bg-white px-6 py-10 text-black shadow-brutal sm:px-10 sm:py-12"
+      className="rounded-3xl border-2 border-black bg-white px-5 py-6 text-black shadow-brutal sm:px-8 sm:py-8"
     >
-      <div className="grid items-center gap-8 lg:grid-cols-12">
+      <div className="grid items-center gap-6 lg:grid-cols-12 lg:gap-8">
         <CinematicTextReveal className="space-y-5 lg:col-span-7">
           <div className="flex flex-wrap items-center gap-2">
             <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black shadow-brutal">
@@ -28,15 +28,48 @@ export function MediaHero() {
 
           <h1
             id="media-hero-heading"
-            className="font-heading text-3xl font-black uppercase tracking-tight text-black sm:text-4xl lg:text-5xl"
+            className="font-heading text-4xl font-black uppercase leading-[0.98] tracking-tight text-black sm:text-5xl lg:text-[3.4rem]"
           >
-            Bring Your Creative Vision to Life
+            Bring Your{" "}
+            <span className="text-vorksy-orange">Creative Vision</span>{" "}
+            <span className="inline-block rounded-lg border-2 border-black bg-vorksy-yellow px-2 py-0.5 text-black">
+              To Life
+            </span>
           </h1>
 
-          <p className="max-w-2xl text-sm leading-relaxed text-neutral-700 sm:text-base">
-            From cinematic video production and engaging advertisements to professional photography
-            and post-production, find creative professionals for your next project.
+          <p className="max-w-2xl text-base leading-relaxed text-neutral-700 sm:text-lg">
+            From <strong className="font-bold text-black">cinematic video production</strong> and{" "}
+            <strong className="font-bold text-black">commercial advertisements</strong> to{" "}
+            <strong className="font-bold text-black">editorial photography &amp; post-editing</strong>,
+            collaborate with vetted creative specialists.
           </p>
+
+          <div className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3 shadow-brutal">
+              <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                01 · Production
+              </p>
+              <p className="mt-1 text-xs font-bold text-black">
+                Brand Films, Reels &amp; Ad Campaigns
+              </p>
+            </div>
+            <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3 shadow-brutal">
+              <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                02 · Post-Editing
+              </p>
+              <p className="mt-1 text-xs font-bold text-black">
+                Premiere Pro, Resolve &amp; Color Grading
+              </p>
+            </div>
+            <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3 shadow-brutal">
+              <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                03 · Photography
+              </p>
+              <p className="mt-1 text-xs font-bold text-black">
+                Model, Product, Wedding &amp; Events
+              </p>
+            </div>
+          </div>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Button asChild variant="default" size="lg">
@@ -61,7 +94,7 @@ export function MediaHero() {
             </Button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-black/15 pt-4 text-xs text-neutral-700">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-black/15 pt-4 text-xs font-medium text-neutral-700">
             <span className="inline-flex items-center gap-1.5">
               <Film className="h-4 w-4 text-vorksy-orange" aria-hidden="true" />
               On-location production &amp; remote editing-only modes
@@ -82,7 +115,7 @@ export function MediaHero() {
             caption="Editorial Studio Shoot & Video Direction"
             priority
             align="right"
-            className="w-full max-w-[300px]"
+            className="w-full max-w-[320px]"
           />
         </div>
       </div>

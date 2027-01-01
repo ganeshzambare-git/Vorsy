@@ -142,21 +142,42 @@ export function ElectricalShowcase({
         aria-labelledby="electrical-cats-heading"
         className="space-y-8"
       >
-        <div className="grid items-center gap-8 lg:grid-cols-12">
-          <CinematicTextReveal className="space-y-3 lg:col-span-8">
+        <div className="grid items-center gap-6 rounded-3xl border-2 border-black bg-white p-6 shadow-brutal sm:p-8 lg:grid-cols-12">
+          <CinematicTextReveal className="space-y-4 lg:col-span-8">
             <Badge className="border-2 border-black bg-vorksy-yellow font-extrabold uppercase text-black shadow-brutal">
               Service Presentation Categories · 400 V 3-Phase Ready
             </Badge>
             <h2
               id="electrical-cats-heading"
-              className="font-heading text-3xl font-black uppercase tracking-tight text-black sm:text-4xl"
+              className="font-heading text-3xl font-black uppercase leading-[1.02] tracking-tight text-black sm:text-4xl lg:text-[2.75rem]"
             >
-              Residential, Commercial &amp; Industrial Electrical Scopes
+              Residential, Commercial &amp;{" "}
+              <span className="text-vorksy-orange">Industrial Electrical</span> Scopes
             </h2>
-            <p className="max-w-2xl text-sm text-neutral-700">
-              Choose a scale matching your facility to preselect the electrical submission brief
-              below.
+            <p className="max-w-2xl text-base leading-relaxed text-neutral-700">
+              Choose a facility scale below to preselect the electrical submission brief, point
+              counts, and single-line diagram requirements.
             </p>
+            <div className="grid gap-3 pt-1 sm:grid-cols-3">
+              <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                  230 V Single-Phase
+                </p>
+                <p className="mt-0.5 text-xs font-bold text-black">Full Concealed Rewiring</p>
+              </div>
+              <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                  400 V Distribution
+                </p>
+                <p className="mt-0.5 text-xs font-bold text-black">Retail &amp; Office Panels</p>
+              </div>
+              <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                  Industrial Control
+                </p>
+                <p className="mt-0.5 text-xs font-bold text-black">CNC &amp; Earthing Grids</p>
+              </div>
+            </div>
           </CinematicTextReveal>
 
           <div className="flex justify-center lg:col-span-4 lg:justify-end">
@@ -247,21 +268,42 @@ export function ElectricalShowcase({
         className="space-y-12"
       >
         <div className="space-y-8">
-          <div className="grid items-center gap-8 lg:grid-cols-12">
-            <CinematicTextReveal className="space-y-3 lg:col-span-8">
+          <div className="grid items-center gap-6 rounded-3xl border-2 border-black bg-white p-6 shadow-brutal sm:p-8 lg:grid-cols-12">
+            <CinematicTextReveal className="space-y-4 lg:col-span-8">
               <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black shadow-brutal">
                 Illustration &amp; Scope Reference · Copper Busbar &amp; Blueprint QA
               </Badge>
               <h2
                 id="electrical-gallery-heading"
-                className="font-heading text-3xl font-black uppercase tracking-tight text-black sm:text-4xl"
+                className="font-heading text-3xl font-black uppercase leading-[1.02] tracking-tight text-black sm:text-4xl lg:text-[2.75rem]"
               >
-                Electrical Project Reference Examples
+                Electrical Project{" "}
+                <span className="text-vorksy-orange">Reference Examples</span>
               </h2>
-              <p className="max-w-2xl text-sm text-neutral-700">
+              <p className="max-w-2xl text-base leading-relaxed text-neutral-700">
                 Representative sample briefs showing how residential, commercial, and industrial
-                scopes are structured for admin review.
+                scopes are structured for admin review and safe site sign-off.
               </p>
+              <div className="grid gap-3 pt-1 sm:grid-cols-3">
+                <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                  <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                    3BHK Rewiring
+                  </p>
+                  <p className="mt-0.5 text-xs font-bold text-black">6-Circuit RCB Layout</p>
+                </div>
+                <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                  <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                    1,000+ sq.ft DB
+                  </p>
+                  <p className="mt-0.5 text-xs font-bold text-black">HVAC &amp; Track Load</p>
+                </div>
+                <div className="rounded-xl border-2 border-black bg-vorksy-cream p-3">
+                  <p className="font-mono text-[11px] font-black uppercase text-vorksy-orange">
+                    CNC 3-Phase
+                  </p>
+                  <p className="mt-0.5 text-xs font-bold text-black">Busbar &amp; Pit Earthing</p>
+                </div>
+              </div>
             </CinematicTextReveal>
 
             <div className="flex justify-center lg:col-span-4 lg:justify-end">
