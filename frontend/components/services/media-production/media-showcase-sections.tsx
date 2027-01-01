@@ -1,6 +1,12 @@
 import { ArrowRight, Camera, Clapperboard, Film, Megaphone, Scissors, Sparkles } from "lucide-react";
 
 import { ResponsiveImage } from "@/components/media/responsive-image";
+import {
+  CinematicTextReveal,
+  CinematicTransition,
+  MediaVideoCard,
+  PerspectiveCard,
+} from "@/components/services/media-production/cinematic-media-3d";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -154,128 +160,177 @@ export function MediaShowcaseSections({
 }) {
   return (
     <>
+      <CinematicTransition
+        actLabel="ACT 02 · PRODUCTION & ADS"
+        title="Video Production · Commercials · Editing"
+        accent="yellow"
+      />
+
       {/* 5.3 Video Production, Advertising & Editing */}
       <section
         id="video-production-services"
         aria-labelledby="video-production-heading"
-        className="space-y-5"
+        className="space-y-8"
       >
-        <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-teal">
-            Video, Ads &amp; Editing
-          </p>
-          <h2
-            id="video-production-heading"
-            className="mt-1 font-heading text-2xl font-bold text-brand-primary sm:text-3xl"
-          >
-            Video Production, Advertising &amp; Post-Editing
-          </h2>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            Select any discipline below to preselect the matching project format in the creative brief.
-          </p>
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <CinematicTextReveal className="space-y-3 lg:col-span-8">
+            <Badge className="border-2 border-black bg-vorksy-yellow font-extrabold uppercase text-black shadow-brutal">
+              Video, Ads &amp; Editing
+            </Badge>
+            <h2
+              id="video-production-heading"
+              className="font-heading text-2xl font-black uppercase tracking-tight text-black sm:text-3xl"
+            >
+              Video Production, Advertising &amp; Post-Editing
+            </h2>
+            <p className="max-w-2xl text-sm text-neutral-700">
+              Select any discipline below to preselect the matching project format in the creative brief.
+            </p>
+          </CinematicTextReveal>
+
+          <div className="flex justify-center lg:col-span-4 lg:justify-end">
+            <MediaVideoCard
+              videoSrc="/videos/media/media-02.mp4"
+              posterSrc="/videos/media/media-02-poster.jpg"
+              ariaLabel="Commercial fashion shoot with tripod camera and dual octabox studio lighting"
+              badgeLabel="COMMERCIAL SET"
+              caption="Advertising & Campaign Production"
+              align="right"
+              className="w-full max-w-[260px]"
+            />
+          </div>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-3">
           {VIDEO_AND_AD_CARDS.map((card) => {
             const Icon = card.icon;
             return (
-              <Card key={card.title} className="flex flex-col justify-between overflow-hidden">
-                <div>
-                  <div className="p-4 pb-0">
-                    <ResponsiveImage src={card.imageSrc} alt={card.title} aspectRatio="16/9" />
-                  </div>
-                  <CardHeader>
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-unlocked text-brand-teal">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <Badge variant="info">{card.presetType}</Badge>
+              <PerspectiveCard key={card.title}>
+                <Card className="flex h-full flex-col justify-between overflow-hidden border-2 border-black bg-white shadow-brutal">
+                  <div>
+                    <div className="p-4 pb-0">
+                      <ResponsiveImage src={card.imageSrc} alt={card.title} aspectRatio="16/9" />
                     </div>
-                    <CardTitle className="pt-2">{card.title}</CardTitle>
-                    <CardDescription>{card.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="space-y-1.5 text-xs text-brand-secondary">
-                      {card.items.map((item) => (
-                        <li key={item} className="flex items-center gap-2">
-                          <span className="h-1.5 w-1.5 rounded-full bg-brand-teal" aria-hidden="true" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </div>
-                <CardFooter>
-                  <Button
-                    type="button"
-                    variant="teal"
-                    className="w-full rounded-full"
-                    onClick={() => onSelectProjectType(card.presetType)}
-                  >
-                    <span>Start {card.presetType} Brief</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Button>
-                </CardFooter>
-              </Card>
+                    <CardHeader>
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-black/15 bg-vorksy-lime text-black">
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <Badge className="border border-black bg-vorksy-yellow font-bold uppercase text-black">
+                          {card.presetType}
+                        </Badge>
+                      </div>
+                      <CardTitle className="pt-2 text-black">{card.title}</CardTitle>
+                      <CardDescription className="text-neutral-700">{card.description}</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="space-y-1.5 text-xs text-neutral-800">
+                        {card.items.map((item) => (
+                          <li key={item} className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-vorksy-orange" aria-hidden="true" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </div>
+                  <CardFooter className="border-t border-black/10">
+                    <Button
+                      type="button"
+                      variant="default"
+                      className="w-full"
+                      onClick={() => onSelectProjectType(card.presetType)}
+                    >
+                      <span>Start {card.presetType} Brief</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </PerspectiveCard>
             );
           })}
         </div>
       </section>
 
+      <CinematicTransition
+        actLabel="ACT 03 · PHOTOGRAPHY & PORTFOLIO"
+        title="Editorial · Product · Wedding · Events"
+        accent="lime"
+      />
+
       {/* 5.4 Photography Services */}
-      <section aria-labelledby="photography-services-heading" className="space-y-5">
-        <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-teal">
-            Photography Verticals
-          </p>
-          <h2
-            id="photography-services-heading"
-            className="mt-1 font-heading text-2xl font-bold text-brand-primary sm:text-3xl"
-          >
-            Commercial, Event &amp; Portrait Photography
-          </h2>
+      <section aria-labelledby="photography-services-heading" className="space-y-8">
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <CinematicTextReveal className="space-y-3 lg:col-span-8">
+            <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black shadow-brutal">
+              Photography Verticals &amp; 3D Gallery
+            </Badge>
+            <h2
+              id="photography-services-heading"
+              className="font-heading text-2xl font-black uppercase tracking-tight text-black sm:text-3xl"
+            >
+              Commercial, Event &amp; Portrait Photography
+            </h2>
+            <p className="max-w-2xl text-sm text-neutral-700">
+              Curated editorial lookbooks, product tables, weddings, and executive portraits with
+              layered visual storytelling.
+            </p>
+          </CinematicTextReveal>
+
+          <div className="flex justify-center lg:col-span-4 lg:justify-end">
+            <MediaVideoCard
+              videoSrc="/videos/media/media-03.mp4"
+              posterSrc="/videos/media/media-03-poster.jpg"
+              ariaLabel="3D floating portrait and editorial fashion photography exhibition corridor"
+              badgeLabel="3D PORTFOLIO"
+              caption="Editorial & Portrait Exhibition"
+              align="right"
+              className="w-full max-w-[260px]"
+            />
+          </div>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {PHOTOGRAPHY_CARDS.map((card) => (
-            <Card
-              key={card.title}
-              className="flex flex-col justify-between overflow-hidden rounded-2xl border-2 border-black bg-white shadow-brutal"
-            >
-              <div>
-                <div className="p-4 pb-0">
-                  <ResponsiveImage src={card.imageSrc} alt={card.title} aspectRatio="4/3" />
-                </div>
-                <CardHeader>
-                  <div className="flex items-center gap-2">
-                    <Camera className="h-4 w-4 text-vorksy-orange" aria-hidden="true" />
-                    <Badge className="border-2 border-black bg-vorksy-yellow text-xs font-extrabold uppercase text-black">
-                      {card.presetType}
-                    </Badge>
+            <PerspectiveCard key={card.title}>
+              <Card
+                className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border-2 border-black bg-white shadow-brutal"
+              >
+                <div>
+                  <div className="p-4 pb-0">
+                    <ResponsiveImage src={card.imageSrc} alt={card.title} aspectRatio="4/3" />
                   </div>
-                  <CardTitle className="pt-1 font-heading text-base font-black uppercase text-black">
-                    {card.title}
-                  </CardTitle>
-                  <CardDescription className="text-neutral-700">{card.description}</CardDescription>
-                </CardHeader>
-              </div>
-              <CardFooter>
-                <Button
-                  type="button"
-                  variant="secondary"
-                  size="sm"
-                  className="w-full"
-                  onClick={() => onSelectProjectType(card.presetType)}
-                >
-                  Request {card.title}
-                </Button>
-              </CardFooter>
-            </Card>
+                  <CardHeader>
+                    <div className="flex items-center gap-2">
+                      <Camera className="h-4 w-4 text-vorksy-orange" aria-hidden="true" />
+                      <Badge className="border-2 border-black bg-vorksy-yellow text-xs font-extrabold uppercase text-black">
+                        {card.presetType}
+                      </Badge>
+                    </div>
+                    <CardTitle className="pt-1 font-heading text-base font-black uppercase text-black">
+                      {card.title}
+                    </CardTitle>
+                    <CardDescription className="text-neutral-700">{card.description}</CardDescription>
+                  </CardHeader>
+                </div>
+                <CardFooter>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    className="w-full"
+                    onClick={() => onSelectProjectType(card.presetType)}
+                  >
+                    Request {card.title}
+                  </Button>
+                </CardFooter>
+              </Card>
+            </PerspectiveCard>
           ))}
         </div>
 
         {/* Model Photoshoot Reference Gallery */}
-        <div className="rounded-2xl border-2 border-black bg-vorksy-yellow p-5 shadow-brutal sm:p-6">
+        <CinematicTextReveal className="rounded-2xl border-2 border-black bg-vorksy-yellow p-5 shadow-brutal sm:p-6">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 className="font-heading text-lg font-black uppercase text-black">
@@ -296,63 +351,67 @@ export function MediaShowcaseSections({
           </div>
           <div className="grid gap-4 sm:grid-cols-3">
             {MODEL_PHOTOSHOOT_GALLERY.map((shot) => (
-              <figure
-                key={shot.src}
-                className="overflow-hidden rounded-xl border-2 border-black bg-white shadow-brutal"
-              >
-                <ResponsiveImage src={shot.src} alt={shot.alt} aspectRatio="4/3" />
-                <figcaption className="border-t-2 border-black bg-white px-3 py-2 text-xs font-bold uppercase text-black">
-                  {shot.caption}
-                </figcaption>
-              </figure>
+              <PerspectiveCard key={shot.src}>
+                <figure
+                  className="h-full overflow-hidden rounded-xl border-2 border-black bg-white shadow-brutal"
+                >
+                  <ResponsiveImage src={shot.src} alt={shot.alt} aspectRatio="4/3" />
+                  <figcaption className="border-t-2 border-black bg-white px-3 py-2 text-xs font-bold uppercase text-black">
+                    {shot.caption}
+                  </figcaption>
+                </figure>
+              </PerspectiveCard>
             ))}
           </div>
-        </div>
+        </CinematicTextReveal>
       </section>
 
       {/* 5.5 Post-Production & Editing-Only Distinction */}
-      <section
-        aria-labelledby="post-production-heading"
-        className="rounded-2xl border border-brand-teal/30 bg-white p-6 shadow-subtle sm:p-8"
-      >
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-3 lg:col-span-5">
-            <Badge variant="unlocked">Remote Editing Only Supported</Badge>
-            <h2
-              id="post-production-heading"
-              className="font-heading text-2xl font-bold text-brand-primary"
-            >
-              Post-Production &amp; Editing-Only Projects
-            </h2>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              Already have raw footage or RAW photographs? Submit an editing-only brief with HTTPS
-              footage links and check <strong>Remote Editing Only</strong>—no physical shoot
-              location or shoot date required.
-            </p>
-            <Button
-              type="button"
-              variant="teal"
-              className="rounded-full"
-              onClick={() => onSelectProjectType("Raw Editing Only", { enableRemote: true })}
-            >
-              <Sparkles className="h-4 w-4" aria-hidden="true" />
-              <span>Start Editing-Only Brief</span>
-            </Button>
-          </div>
-
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:col-span-7">
-            {POST_PRODUCTION_SERVICES.map((service) => (
-              <div
-                key={service}
-                className="flex items-center gap-2.5 rounded-xl border border-outline-variant bg-brand-surface px-3.5 py-2.5 text-xs font-medium text-brand-primary"
+      <CinematicTextReveal>
+        <section
+          aria-labelledby="post-production-heading"
+          className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal sm:p-8"
+        >
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+            <div className="space-y-3 lg:col-span-5">
+              <Badge className="border border-black bg-vorksy-lime font-extrabold uppercase text-black">
+                Remote Editing Only Supported
+              </Badge>
+              <h2
+                id="post-production-heading"
+                className="font-heading text-2xl font-black uppercase text-black"
               >
-                <Clapperboard className="h-4 w-4 shrink-0 text-brand-teal" aria-hidden="true" />
-                <span>{service}</span>
-              </div>
-            ))}
+                Post-Production &amp; Editing-Only Projects
+              </h2>
+              <p className="text-sm leading-relaxed text-neutral-700">
+                Already have raw footage or RAW photographs? Submit an editing-only brief with HTTPS
+                footage links and check <strong>Remote Editing Only</strong>—no physical shoot
+                location or shoot date required.
+              </p>
+              <Button
+                type="button"
+                variant="default"
+                onClick={() => onSelectProjectType("Raw Editing Only", { enableRemote: true })}
+              >
+                <Sparkles className="h-4 w-4" aria-hidden="true" />
+                <span>Start Editing-Only Brief</span>
+              </Button>
+            </div>
+
+            <div className="grid gap-2.5 sm:grid-cols-2 lg:col-span-7">
+              {POST_PRODUCTION_SERVICES.map((service) => (
+                <div
+                  key={service}
+                  className="flex items-center gap-2.5 rounded-xl border-2 border-black/15 bg-vorksy-cream px-3.5 py-2.5 text-xs font-semibold text-black"
+                >
+                  <Clapperboard className="h-4 w-4 shrink-0 text-vorksy-orange" aria-hidden="true" />
+                  <span>{service}</span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </CinematicTextReveal>
     </>
   );
 }
