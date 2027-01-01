@@ -2,9 +2,9 @@ import { Building2, Factory, Home, ArrowRight } from "lucide-react";
 
 import { ResponsiveImage } from "@/components/media/responsive-image";
 import {
+  BlendedCinematicBackdrop,
   CinematicTextReveal,
   CinematicTransition,
-  CinematicVideoStage,
   PerspectiveCard,
 } from "@/components/services/electrical/cinematic-electrical-3d";
 import { Badge } from "@/components/ui/badge";
@@ -136,42 +136,43 @@ export function ElectricalShowcase({
         accent="yellow"
       />
 
-      {/* Three Service Categories + Video 02 Parallax Stage */}
-      <section id="electrical-services" aria-labelledby="electrical-cats-heading" className="space-y-6">
-        <CinematicTextReveal>
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-teal">
-            Service Presentation Categories
-          </p>
-          <h2
-            id="electrical-cats-heading"
-            className="mt-1 font-heading text-2xl font-bold text-brand-primary sm:text-3xl"
-          >
-            Residential, Commercial &amp; Industrial Electrical Scopes
-          </h2>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            Choose a scale matching your facility to preselect the electrical submission brief below.
-          </p>
-        </CinematicTextReveal>
+      {/* Full-bleed Blended Act 02: Video 02 behind overlaid 3D Service Cards */}
+      <section
+        id="electrical-services"
+        aria-labelledby="electrical-cats-heading"
+        className="relative -mx-4 overflow-hidden border-y-2 border-black bg-black px-4 py-14 text-white sm:-mx-6 sm:px-6 sm:py-16 lg:-mx-8 lg:px-8"
+      >
+        <BlendedCinematicBackdrop
+          videoSrc="/videos/electrical/electrical-02.mp4"
+          posterSrc="/videos/electrical/electrical-02-poster.jpg"
+          ariaLabel="Electrical team wiring multi-tier conduit distribution board with 400V meter"
+          align="center"
+          focalPosition="50% 22%"
+        />
 
-        <div className="grid items-start gap-8 lg:grid-cols-12">
-          <div className="lg:sticky lg:top-24 lg:col-span-4">
-            <CinematicVideoStage
-              videoSrc="/videos/electrical/electrical-02.mp4"
-              posterSrc="/videos/electrical/electrical-02-poster.jpg"
-              ariaLabel="Electrical team wiring multi-tier conduit distribution board with 400V meter"
-              badgeLabel="ACT 02 · 3-PHASE"
-              metricBadge="400 V"
-              caption="Certified teams wiring conduit risers & 3-phase distribution panels"
-              tiltDirection="left"
-            />
-          </div>
+        <div className="relative z-10 mx-auto max-w-7xl space-y-8">
+          <CinematicTextReveal className="max-w-3xl">
+            <Badge className="border-2 border-black bg-vorksy-yellow font-extrabold uppercase text-black shadow-brutal">
+              Service Presentation Categories · 400 V 3-Phase Ready
+            </Badge>
+            <h2
+              id="electrical-cats-heading"
+              className="mt-3 font-heading text-3xl font-black uppercase tracking-tight text-white drop-shadow sm:text-4xl"
+            >
+              Residential, Commercial &amp; Industrial Electrical Scopes
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm text-white/85">
+              Choose a scale matching your facility to preselect the electrical submission brief
+              below.
+            </p>
+          </CinematicTextReveal>
 
-          <div className="grid gap-6 md:grid-cols-3 lg:col-span-8 lg:grid-cols-1 xl:grid-cols-3">
+          <div className="grid gap-6 lg:grid-cols-3">
             {ELECTRICAL_SERVICE_GROUPS.map((group) => {
               const Icon = group.icon;
               return (
                 <PerspectiveCard key={group.scale}>
-                  <Card className="flex h-full flex-col justify-between overflow-hidden">
+                  <Card className="flex h-full flex-col justify-between overflow-hidden border-2 border-black bg-white/95 text-black shadow-brutal backdrop-blur-md">
                     <div>
                       <div className="p-4 pb-0">
                         <ResponsiveImage
@@ -182,30 +183,37 @@ export function ElectricalShowcase({
                       </div>
                       <CardHeader>
                         <div className="flex items-center gap-2">
-                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-unlocked text-brand-teal">
+                          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-black/15 bg-vorksy-lime text-black">
                             <Icon className="h-4 w-4" aria-hidden="true" />
                           </span>
-                          <Badge variant="info">{group.scale}</Badge>
+                          <Badge className="border border-black bg-vorksy-yellow font-bold uppercase text-black">
+                            {group.scale}
+                          </Badge>
                         </div>
-                        <CardTitle className="pt-2">{group.title}</CardTitle>
-                        <CardDescription>{group.description}</CardDescription>
+                        <CardTitle className="pt-2 text-black">{group.title}</CardTitle>
+                        <CardDescription className="text-neutral-700">
+                          {group.description}
+                        </CardDescription>
                       </CardHeader>
                       <CardContent>
-                        <ul className="space-y-1.5 text-xs text-brand-secondary">
+                        <ul className="space-y-1.5 text-xs text-neutral-800">
                           {group.examples.map((example) => (
                             <li key={example} className="flex items-center gap-2">
-                              <span className="h-1.5 w-1.5 rounded-full bg-brand-teal" aria-hidden="true" />
+                              <span
+                                className="h-1.5 w-1.5 rounded-full bg-vorksy-orange"
+                                aria-hidden="true"
+                              />
                               <span>{example}</span>
                             </li>
                           ))}
                         </ul>
                       </CardContent>
                     </div>
-                    <CardFooter>
+                    <CardFooter className="border-t border-black/10">
                       <Button
                         type="button"
-                        variant="teal"
-                        className="w-full rounded-full"
+                        variant="default"
+                        className="w-full"
                         onClick={() => onSelectScale(group.scale)}
                       >
                         <span>Request This Service</span>
@@ -226,91 +234,118 @@ export function ElectricalShowcase({
         accent="lime"
       />
 
-      {/* Project Showcase Gallery + Video 03 Conversion Stage */}
-      <section id="electrical-gallery" aria-labelledby="electrical-gallery-heading" className="space-y-6">
-        <CinematicTextReveal>
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-teal">
-            Illustration &amp; Scope Reference
-          </p>
-          <h2
-            id="electrical-gallery-heading"
-            className="mt-1 font-heading text-2xl font-bold text-brand-primary sm:text-3xl"
-          >
-            Electrical Project Reference Examples
-          </h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Representative sample briefs showing how residential, commercial, and industrial scopes
-            are structured for admin review.
-          </p>
-        </CinematicTextReveal>
+      {/* Full-bleed Blended Act 03: Video 03 behind overlaid 3D Sample Scope & Process Cards */}
+      <section
+        id="electrical-gallery"
+        aria-labelledby="electrical-gallery-heading"
+        className="relative -mx-4 overflow-hidden border-y-2 border-black bg-black px-4 py-14 text-white sm:-mx-6 sm:px-6 sm:py-16 lg:-mx-8 lg:px-8"
+      >
+        <BlendedCinematicBackdrop
+          videoSrc="/videos/electrical/electrical-03.mp4"
+          posterSrc="/videos/electrical/electrical-03-poster.jpg"
+          ariaLabel="Engineers inspecting copper busbars and digital blueprint tablet before sign-off"
+          align="left"
+          focalPosition="50% 25%"
+        />
 
-        <div className="grid items-start gap-8 lg:grid-cols-12">
-          <div className="grid gap-6 md:grid-cols-3 lg:col-span-8 lg:grid-cols-1 xl:grid-cols-3">
-            {SAMPLE_PROJECT_GALLERY.map((item) => (
-              <PerspectiveCard key={item.title}>
-                <Card className="h-full overflow-hidden">
-                  <div className="p-4 pb-0">
-                    <ResponsiveImage
-                      src={item.imageSrc}
-                      alt={item.title}
-                      aspectRatio="4/3"
-                    />
-                  </div>
-                  <CardHeader>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Badge variant="neutral">{item.scale}</Badge>
-                      <Badge variant="warning">{item.status}</Badge>
+        <div className="relative z-10 mx-auto max-w-7xl space-y-12">
+          <div className="space-y-6">
+            <CinematicTextReveal className="max-w-3xl">
+              <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black shadow-brutal">
+                Illustration &amp; Scope Reference · Copper Busbar &amp; Blueprint QA
+              </Badge>
+              <h2
+                id="electrical-gallery-heading"
+                className="mt-3 font-heading text-3xl font-black uppercase tracking-tight text-white drop-shadow sm:text-4xl"
+              >
+                Electrical Project Reference Examples
+              </h2>
+              <p className="mt-2 text-sm text-white/85">
+                Representative sample briefs showing how residential, commercial, and industrial
+                scopes are structured for admin review.
+              </p>
+            </CinematicTextReveal>
+
+            <div className="grid gap-6 md:grid-cols-3">
+              {SAMPLE_PROJECT_GALLERY.map((item) => (
+                <PerspectiveCard key={item.title}>
+                  <Card className="h-full overflow-hidden border-2 border-black bg-white/95 text-black shadow-brutal backdrop-blur-md">
+                    <div className="p-4 pb-0">
+                      <ResponsiveImage
+                        src={item.imageSrc}
+                        alt={item.title}
+                        aspectRatio="4/3"
+                      />
                     </div>
-                    <CardTitle className="pt-1 text-base">{item.title}</CardTitle>
-                  </CardHeader>
-                  <CardContent className="space-y-2 text-xs text-muted-foreground">
-                    <p>{item.description}</p>
-                    <p className="font-mono text-[11px] text-brand-primary">{item.location}</p>
-                  </CardContent>
-                </Card>
-              </PerspectiveCard>
-            ))}
+                    <CardHeader>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <Badge className="border border-black bg-vorksy-cream font-bold text-black">
+                          {item.scale}
+                        </Badge>
+                        <Badge className="border border-black bg-vorksy-yellow font-bold text-black">
+                          {item.status}
+                        </Badge>
+                      </div>
+                      <CardTitle className="pt-1 text-base text-black">{item.title}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-2 text-xs text-neutral-700">
+                      <p>{item.description}</p>
+                      <p className="font-mono text-[11px] font-semibold text-black">
+                        {item.location}
+                      </p>
+                    </CardContent>
+                  </Card>
+                </PerspectiveCard>
+              ))}
+            </div>
           </div>
 
-          <div className="lg:sticky lg:top-24 lg:col-span-4">
-            <CinematicVideoStage
-              videoSrc="/videos/electrical/electrical-03.mp4"
-              posterSrc="/videos/electrical/electrical-03-poster.jpg"
-              ariaLabel="Engineers inspecting copper busbars and digital blueprint tablet before sign-off"
-              badgeLabel="ACT 03 · CONTROL"
-              metricBadge="INSPECTED"
-              caption="Copper busbar verification & digital blueprint review before handover"
-              tiltDirection="right"
-            />
+          <div aria-labelledby="electrical-process-heading" className="space-y-4">
+            <CinematicTextReveal>
+              <h2
+                id="electrical-process-heading"
+                className="font-heading text-2xl font-black uppercase text-white drop-shadow"
+              >
+                How Electrical Project Review Works
+              </h2>
+            </CinematicTextReveal>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                {
+                  step: "01",
+                  title: "Define Electrical Scope",
+                  text: "Select site scale, electrical point count, PIN address, and upload drawings.",
+                },
+                {
+                  step: "02",
+                  title: "Quarantine Malware Scan",
+                  text: "Images & PDF SLDs enter private quarantine for inspection.",
+                },
+                {
+                  step: "03",
+                  title: "Admin Moderation",
+                  text: "Reviewers inspect brief completeness before marketplace publishing.",
+                },
+                {
+                  step: "04",
+                  title: "Protected Hiring & Escrow",
+                  text: "Compare applicants, release milestone escrow, and reveal contact under BR-004.",
+                },
+              ].map((item) => (
+                <PerspectiveCard key={item.step}>
+                  <Card className="h-full border-2 border-black bg-white/95 p-5 text-black shadow-brutal backdrop-blur-md">
+                    <p className="font-mono text-xs font-black text-vorksy-orange">
+                      STEP {item.step}
+                    </p>
+                    <h3 className="mt-1 font-heading text-base font-bold text-black">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-relaxed text-neutral-700">{item.text}</p>
+                  </Card>
+                </PerspectiveCard>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
-
-      {/* Process Summary */}
-      <section aria-labelledby="electrical-process-heading" className="space-y-4">
-        <CinematicTextReveal>
-          <h2
-            id="electrical-process-heading"
-            className="font-heading text-2xl font-bold text-brand-primary"
-          >
-            How Electrical Project Review Works
-          </h2>
-        </CinematicTextReveal>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { step: "01", title: "Define Electrical Scope", text: "Select site scale, electrical point count, PIN address, and upload drawings." },
-            { step: "02", title: "Quarantine Malware Scan", text: "Images & PDF SLDs enter private quarantine for inspection." },
-            { step: "03", title: "Admin Moderation", text: "Reviewers inspect brief completeness before marketplace publishing." },
-            { step: "04", title: "Protected Hiring & Escrow", text: "Compare applicants, release milestone escrow, and reveal contact under BR-004." },
-          ].map((item) => (
-            <PerspectiveCard key={item.step}>
-              <Card className="h-full p-5">
-                <p className="font-mono text-xs font-bold text-brand-teal">STEP {item.step}</p>
-                <h3 className="mt-1 font-heading text-base font-bold text-brand-primary">{item.title}</h3>
-                <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.text}</p>
-              </Card>
-            </PerspectiveCard>
-          ))}
         </div>
       </section>
     </>

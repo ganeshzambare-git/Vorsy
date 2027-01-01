@@ -24,7 +24,7 @@ export function ElectricalPageView() {
   };
 
   return (
-    <div className="space-y-12">
+    <div className="space-y-12 overflow-x-clip">
       <Breadcrumb
         items={[
           { label: "Home", href: APP_ROUTES.home },

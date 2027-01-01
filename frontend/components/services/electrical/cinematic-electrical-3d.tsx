@@ -21,41 +21,36 @@ function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
-export interface CinematicVideoStageProps {
+export interface BlendedCinematicBackdropProps {
   videoSrc: string;
   posterSrc: string;
   ariaLabel: string;
-  badgeLabel: string;
-  metricBadge?: string;
-  caption: string;
-  tiltDirection?: "left" | "right";
   priority?: boolean;
+  focalPosition?: string;
+  align?: "right" | "center" | "left";
   className?: string;
 }
 
 /**
- * Scroll-driven 3D perspective stage for vertical (9:16) electrical site footage.
- * Preserves original video color grading, pauses off-screen via IntersectionObserver,
- * and falls back cleanly when reduced-motion is active or video playback fails.
+ * Full-bleed blended 3D video backdrop with scroll-driven camera depth (`scale3d`, `translate3d`, `rotateX`),
+ * seamless radial & directional vignette masking into `#000000`, IntersectionObserver playback,
+ * and automatic poster/reduced-motion fallback. Zero boxed card borders.
  */
-export function CinematicVideoStage({
+export function BlendedCinematicBackdrop({
   videoSrc,
   posterSrc,
   ariaLabel,
-  badgeLabel,
-  metricBadge,
-  caption,
-  tiltDirection = "right",
   priority = false,
+  focalPosition = "50% 25%",
+  align = "center",
   className,
-}: CinematicVideoStageProps) {
-  const containerRef = React.useRef<HTMLDivElement>(null);
+}: BlendedCinematicBackdropProps) {
+  const hostRef = React.useRef<HTMLDivElement>(null);
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const reducedMotion = usePrefersReducedMotion();
   const [scrollFactor, setScrollFactor] = React.useState(0);
   const [videoFailed, setVideoFailed] = React.useState(false);
 
-  // IntersectionObserver: play video only when visible in viewport.
   React.useEffect(() => {
     const videoEl = videoRef.current;
     if (!videoEl || reducedMotion || typeof IntersectionObserver === "undefined") {
@@ -66,10 +61,10 @@ export function CinematicVideoStage({
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            const playPromise = videoEl.play?.();
-            if (playPromise && typeof playPromise.catch === "function") {
-              playPromise.catch(() => {
-                // Autoplay blocked by browser policy; poster + controls remain usable.
+            const p = videoEl.play?.();
+            if (p && typeof p.catch === "function") {
+              p.catch(() => {
+                // Autoplay blocked; poster remains seamlessly blended.
               });
             }
           } else {
@@ -77,37 +72,33 @@ export function CinematicVideoStage({
           }
         }
       },
-      { threshold: 0.2 },
+      { threshold: 0.15 },
     );
 
     observer.observe(videoEl);
     return () => observer.disconnect();
   }, [reducedMotion]);
 
-  // Scroll-driven 3D camera-like perspective transform.
   React.useEffect(() => {
     if (reducedMotion || typeof window === "undefined") return;
     let rafId = 0;
 
-    const updateScroll = () => {
+    const update = () => {
       rafId = 0;
-      const el = containerRef.current;
+      const el = hostRef.current;
       if (!el) return;
       const rect = el.getBoundingClientRect();
       const vh = Math.max(1, window.innerHeight);
-      // Normalized -1 (below viewport) to +1 (above viewport)
       const center = rect.top + rect.height / 2;
       const normalized = Math.max(-1, Math.min(1, (vh / 2 - center) / vh));
       setScrollFactor(normalized);
     };
 
     const onScroll = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(updateScroll);
-      }
+      if (!rafId) rafId = window.requestAnimationFrame(update);
     };
 
-    updateScroll();
+    update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       window.removeEventListener("scroll", onScroll);
@@ -115,98 +106,77 @@ export function CinematicVideoStage({
     };
   }, [reducedMotion]);
 
-  const dir = tiltDirection === "left" ? -1 : 1;
-  const rotateY = reducedMotion ? 0 : Number((dir * (4 - scrollFactor * 6)).toFixed(2));
-  const rotateX = reducedMotion ? 0 : Number((scrollFactor * 3.5).toFixed(2));
-  const translateY = reducedMotion ? 0 : Number((scrollFactor * -14).toFixed(1));
-  const scale = reducedMotion ? 1 : Number((1 + Math.max(0, 0.03 - Math.abs(scrollFactor) * 0.03)).toFixed(3));
+  const translateY = reducedMotion ? 0 : Number((scrollFactor * -26).toFixed(1));
+  const scale = reducedMotion ? 1.04 : Number((1.08 + Math.abs(scrollFactor) * 0.06).toFixed(3));
+  const rotateX = reducedMotion ? 0 : Number((scrollFactor * 2.4).toFixed(2));
+  const rotateY =
+    reducedMotion || align === "center"
+      ? 0
+      : Number(((align === "right" ? -1 : 1) * (2.5 - scrollFactor * 2)).toFixed(2));
 
   return (
     <div
-      ref={containerRef}
-      className={cn("relative mx-auto w-full max-w-[340px] sm:max-w-[360px]", className)}
-      style={{ perspective: "1200px" }}
+      ref={hostRef}
+      aria-hidden="true"
+      className={cn("pointer-events-none absolute inset-0 overflow-hidden bg-black", className)}
+      style={{ perspective: "1400px" }}
     >
-      {/* Subtle layered depth frame behind the video */}
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-2 rounded-3xl border-2 border-vorksy-lime/60 bg-vorksy-orange/20"
-        style={
-          reducedMotion
-            ? undefined
-            : {
-                transform: `translate3d(${dir * -10}px, ${10 + translateY * 0.4}px, -40px) rotateY(${rotateY * 0.5}deg)`,
-                transition: "transform 160ms ease-out",
-              }
-        }
-      />
-
-      <div
-        className="relative overflow-hidden rounded-2xl border-2 border-black bg-black shadow-brutal-lg"
+        className="absolute inset-0"
         style={
           reducedMotion
             ? undefined
             : {
                 transformStyle: "preserve-3d",
-                transform: `translate3d(0, ${translateY}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(${scale}, ${scale}, 1)`,
+                transform: `translate3d(0, ${translateY}px, -40px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(${scale}, ${scale}, 1)`,
                 transition: "transform 160ms ease-out",
               }
         }
       >
-        <div className="relative aspect-[9/16] w-full bg-neutral-950">
-          {!videoFailed ? (
-            <video
-              ref={videoRef}
-              src={videoSrc}
-              poster={posterSrc}
-              aria-label={ariaLabel}
-              muted
-              loop
-              playsInline
-              autoPlay={!reducedMotion}
-              preload={priority ? "auto" : "metadata"}
-              onError={() => setVideoFailed(true)}
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={posterSrc}
-              alt={ariaLabel}
-              className="h-full w-full object-cover"
-            />
-          )}
-
-          {/* Subtle readability gradient at bottom only — preserves original video color grade */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
+        {!videoFailed ? (
+          <video
+            ref={videoRef}
+            src={videoSrc}
+            poster={posterSrc}
+            aria-label={ariaLabel}
+            muted
+            loop
+            playsInline
+            autoPlay={!reducedMotion}
+            preload={priority ? "auto" : "metadata"}
+            onError={() => setVideoFailed(true)}
+            style={{ objectPosition: focalPosition }}
+            className="h-full w-full object-cover opacity-65"
           />
-
-          {/* Top Depth Badges */}
-          <div className="pointer-events-none absolute inset-x-3 top-3 flex items-center justify-between gap-2">
-            <span className="rounded-md border border-black bg-vorksy-lime px-2.5 py-1 text-[10px] font-black uppercase tracking-wider text-black">
-              {badgeLabel}
-            </span>
-            {metricBadge ? (
-              <span className="rounded-md border border-black bg-vorksy-yellow px-2 py-1 font-mono text-[10px] font-black text-black">
-                {metricBadge}
-              </span>
-            ) : null}
-          </div>
-
-          {/* Bottom Caption Overlay */}
-          <div className="pointer-events-none absolute inset-x-3 bottom-3">
-            <p className="text-xs font-bold leading-snug text-white drop-shadow">{caption}</p>
-          </div>
-        </div>
+        ) : (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={posterSrc}
+            alt={ariaLabel}
+            style={{ objectPosition: focalPosition }}
+            className="h-full w-full object-cover opacity-65"
+          />
+        )}
       </div>
+
+      {/* Seamless multi-directional vignette blending video into #000000 without any hard edges */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/35 to-black/95" />
+      <div
+        className={cn(
+          "absolute inset-0",
+          align === "right"
+            ? "bg-gradient-to-r from-black via-black/75 to-transparent"
+            : align === "left"
+              ? "bg-gradient-to-l from-black via-black/70 to-transparent"
+              : "bg-[radial-gradient(ellipse_at_center,transparent_25%,rgba(0,0,0,0.88)_88%)]",
+        )}
+      />
     </div>
   );
 }
 
 /**
- * Pointer-aware 3D perspective wrapper for electrical service & sample project cards.
+ * Pointer-aware 3D perspective card for floating overlaid service & sample cards.
  */
 export function PerspectiveCard({
   children,
@@ -237,11 +207,11 @@ export function PerspectiveCard({
         reducedMotion
           ? undefined
           : {
-              transform: `perspective(1000px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+              transform: `perspective(1100px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateZ(12px)`,
               transition: "transform 180ms cubic-bezier(0.22, 1, 0.36, 1)",
             }
       }
-      className={cn("h-full", className)}
+      className={cn("h-full will-change-transform", className)}
     >
       {children}
     </div>
@@ -249,7 +219,7 @@ export function PerspectiveCard({
 }
 
 /**
- * Scroll-triggered 3D depth reveal for headings and sections.
+ * Scroll-triggered 3D depth reveal for headings, overlays, and cards.
  */
 export function CinematicTextReveal({
   children,
@@ -278,7 +248,7 @@ export function CinematicTextReveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.12 },
+      { threshold: 0.1 },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -293,8 +263,8 @@ export function CinematicTextReveal({
           : {
               opacity: visible ? 1 : 0,
               transform: visible
-                ? "perspective(1000px) translate3d(0, 0, 0) rotateX(0deg)"
-                : "perspective(1000px) translate3d(0, 24px, -30px) rotateX(4deg)",
+                ? "perspective(1100px) translate3d(0, 0, 0) rotateX(0deg)"
+                : "perspective(1100px) translate3d(0, 28px, -36px) rotateX(4deg)",
               transition: `opacity 520ms ease-out ${delayMs}ms, transform 560ms cubic-bezier(0.22, 1, 0.36, 1) ${delayMs}ms`,
             }
       }
@@ -306,7 +276,7 @@ export function CinematicTextReveal({
 }
 
 /**
- * Dimensional transition strip connecting the three cinematic video acts.
+ * Dimensional transition strip bridging the blended video acts.
  */
 export function CinematicTransition({
   actLabel,
@@ -325,7 +295,7 @@ export function CinematicTransition({
         : "bg-vorksy-orange text-white";
 
   return (
-    <CinematicTextReveal className="flex items-center gap-3 py-2">
+    <CinematicTextReveal className="flex items-center gap-3 py-1">
       <span
         className={cn(
           "shrink-0 rounded-md border-2 border-black px-2.5 py-1 font-mono text-[11px] font-black uppercase shadow-brutal",
