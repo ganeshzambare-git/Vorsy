@@ -1,5 +1,9 @@
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import {
+  FirstMediaSequenceSection,
+  SecondEngineeringSequenceSection,
+} from "@/components/landing/six-video-sequences";
 import { FeaturedProductsSection } from "@/components/products/featured-products-section";
 import {
   CategoryTilesSection,
@@ -30,6 +34,8 @@ export default function HomePage() {
         <HeroSection />
         {/* 3. Keyword and location search */}
         <SearchSection />
+        {/* 3b. First Cinematic Sequence (Videos 01–03: Photography, Video Editing & Advertising) */}
+        <FirstMediaSequenceSection />
         {/* 4. Asymmetric credibility & sample targets */}
         <CredibilityStatsSection />
         {/* 5. Three official service cards (Electrical, Media Production, IT Solutions) */}
@@ -58,6 +64,8 @@ export default function HomePage() {
         <TrustAndSafetySection />
         {/* 14. Frequently asked questions */}
         <FaqSection />
+        {/* 14b. Second Cinematic Sequence (Videos 04–06: Electrical, IT Systems & Brand Execution) */}
+        <SecondEngineeringSequenceSection />
         {/* 15. Call-to-action section */}
         <CtaSection />
       </main>

@@ -10,6 +10,12 @@ import {
 } from "lucide-react";
 
 import { ResponsiveImage } from "@/components/media/responsive-image";
+import {
+  CinematicTextReveal,
+  CinematicTransition,
+  ItVideoCard,
+  PerspectiveCard,
+} from "@/components/services/it-solutions/cinematic-it-3d";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -147,6 +153,15 @@ const BRANDING_DELIVERABLES = [
   "Brand assets",
 ] as const;
 
+const DELIVERY_STAGES = [
+  { step: "01", title: "Business Requirements", detail: "Capture objectives, user roles, and functional scope." },
+  { step: "02", title: "Solution Planning", detail: "Define system architecture, milestones, and UI blueprints." },
+  { step: "03", title: "Software Development", detail: "Iterative frontend, backend, and database engineering." },
+  { step: "04", title: "Integration", detail: "Connect approved APIs, authentication, and data pipelines." },
+  { step: "05", title: "Testing", detail: "Functional QA, security validation, and stakeholder review." },
+  { step: "06", title: "Delivery", detail: "Milestone sign-off, production handoff, and documentation." },
+] as const;
+
 export function ItShowcaseSections({
   onSelectSolution,
 }: {
@@ -154,62 +169,90 @@ export function ItShowcaseSections({
 }) {
   return (
     <div id="it-solutions-showcases" className="space-y-12">
-      {/* 3.3 Websites & Landing Pages */}
-      <section aria-labelledby="it-websites-heading" className="space-y-5">
-        <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-teal">
-            Web Engineering
-          </p>
-          <h2
-            id="it-websites-heading"
-            className="mt-1 font-heading text-2xl font-bold text-brand-primary sm:text-3xl"
-          >
-            Websites &amp; Landing Pages
-          </h2>
+      <CinematicTransition
+        actLabel="ACT 02 · SOFTWARE ENGINEERING"
+        title="Websites · Landing Pages · CRM · ERP"
+        accent="yellow"
+      />
+
+      {/* 3.3 Websites & Landing Pages + Video 02 */}
+      <section aria-labelledby="it-websites-heading" className="space-y-8">
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <CinematicTextReveal className="space-y-3 lg:col-span-8">
+            <Badge className="border-2 border-black bg-vorksy-yellow font-extrabold uppercase text-black shadow-brutal">
+              Web Engineering &amp; Interface Architecture
+            </Badge>
+            <h2
+              id="it-websites-heading"
+              className="font-heading text-2xl font-black uppercase tracking-tight text-black sm:text-3xl"
+            >
+              Websites, Landing Pages &amp; Operational Platforms
+            </h2>
+            <p className="max-w-2xl text-sm text-neutral-700">
+              Select a software category below to preselect the matching engineering brief in the
+              project submission form.
+            </p>
+          </CinematicTextReveal>
+
+          <div className="flex justify-center lg:col-span-4 lg:justify-end">
+            <ItVideoCard
+              videoSrc="/videos/it/it-02.mp4"
+              posterSrc="/videos/it/it-02-poster.jpg"
+              ariaLabel="Floating 3D desktop display showcasing structured web and UI wireframe layout"
+              badgeLabel="3D UI WIREFRAME"
+              caption="Responsive Web & Interface Architecture"
+              align="right"
+              className="w-full max-w-[260px]"
+            />
+          </div>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
           {WEB_AND_LANDING_CARDS.map((card) => {
             const Icon = card.icon;
             return (
-              <Card key={card.title} className="flex flex-col justify-between overflow-hidden">
-                <div>
-                  <div className="p-4 pb-0">
-                    <ResponsiveImage src={card.imageSrc} alt={card.title} aspectRatio="16/9" />
-                  </div>
-                  <CardHeader>
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-unlocked text-brand-teal">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <Badge variant="info">{card.category}</Badge>
+              <PerspectiveCard key={card.title}>
+                <Card className="flex h-full flex-col justify-between overflow-hidden border-2 border-black bg-white shadow-brutal">
+                  <div>
+                    <div className="p-4 pb-0">
+                      <ResponsiveImage src={card.imageSrc} alt={card.title} aspectRatio="16/9" />
                     </div>
-                    <CardTitle className="pt-2">{card.title}</CardTitle>
-                    <CardDescription>{card.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="grid gap-1.5 text-xs text-brand-secondary sm:grid-cols-2">
-                      {card.deliverables.map((item) => (
-                        <li key={item} className="flex items-center gap-2">
-                          <span className="h-1.5 w-1.5 rounded-full bg-brand-teal" aria-hidden="true" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </div>
-                <CardFooter>
-                  <Button
-                    type="button"
-                    variant="teal"
-                    className="w-full rounded-full"
-                    onClick={() => onSelectSolution(card.category)}
-                  >
-                    <span>Discuss This Solution</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Button>
-                </CardFooter>
-              </Card>
+                    <CardHeader>
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-black/15 bg-vorksy-lime text-black">
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <Badge className="border border-black bg-vorksy-yellow font-bold uppercase text-black">
+                          {card.category}
+                        </Badge>
+                      </div>
+                      <CardTitle className="pt-2 text-black">{card.title}</CardTitle>
+                      <CardDescription className="text-neutral-700">{card.description}</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="grid gap-1.5 text-xs text-neutral-800 sm:grid-cols-2">
+                        {card.deliverables.map((item) => (
+                          <li key={item} className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-vorksy-orange" aria-hidden="true" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </div>
+                  <CardFooter className="border-t border-black/10">
+                    <Button
+                      type="button"
+                      variant="default"
+                      className="w-full"
+                      onClick={() => onSelectSolution(card.category)}
+                    >
+                      <span>Discuss This Solution</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </PerspectiveCard>
             );
           })}
         </div>
@@ -217,227 +260,283 @@ export function ItShowcaseSections({
 
       {/* 3.4 CRM, ERP & Business Software */}
       <section aria-labelledby="it-software-heading" className="space-y-5">
-        <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-teal">
+        <CinematicTextReveal>
+          <p className="font-mono text-xs font-bold uppercase tracking-wider text-vorksy-orange">
             Operational Platforms
           </p>
           <h2
             id="it-software-heading"
-            className="mt-1 font-heading text-2xl font-bold text-brand-primary sm:text-3xl"
+            className="mt-1 font-heading text-2xl font-black uppercase text-black sm:text-3xl"
           >
             CRM, ERP &amp; Business Software
           </h2>
-          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+          <p className="mt-1 max-w-2xl text-sm text-neutral-700">
             Custom software scopes built around your workflows. Third-party system integrations are
             scoped per project brief rather than pre-bundled.
           </p>
-        </div>
+        </CinematicTextReveal>
 
         <div className="grid gap-6 md:grid-cols-2">
           {BUSINESS_SOFTWARE_CARDS.map((card) => {
             const Icon = card.icon;
             return (
-              <Card key={card.title} className="flex flex-col justify-between overflow-hidden">
-                <div>
-                  <div className="p-4 pb-0">
-                    <ResponsiveImage src={card.imageSrc} alt={card.title} aspectRatio="16/9" />
-                  </div>
-                  <CardHeader>
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-unlocked text-brand-teal">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <Badge variant="info">{card.category}</Badge>
+              <PerspectiveCard key={card.title}>
+                <Card className="flex h-full flex-col justify-between overflow-hidden border-2 border-black bg-white shadow-brutal">
+                  <div>
+                    <div className="p-4 pb-0">
+                      <ResponsiveImage src={card.imageSrc} alt={card.title} aspectRatio="16/9" />
                     </div>
-                    <CardTitle className="pt-2">{card.title}</CardTitle>
-                    <CardDescription>{card.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="grid gap-1.5 text-xs text-brand-secondary sm:grid-cols-2">
-                      {card.deliverables.map((item) => (
-                        <li key={item} className="flex items-center gap-2">
-                          <span className="h-1.5 w-1.5 rounded-full bg-brand-teal" aria-hidden="true" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </div>
-                <CardFooter>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="w-full rounded-full"
-                    onClick={() => onSelectSolution(card.category)}
-                  >
-                    <span>Discuss This Solution</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Button>
-                </CardFooter>
-              </Card>
+                    <CardHeader>
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-black/15 bg-vorksy-lime text-black">
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <Badge className="border border-black bg-vorksy-yellow font-bold uppercase text-black">
+                          {card.category}
+                        </Badge>
+                      </div>
+                      <CardTitle className="pt-2 text-black">{card.title}</CardTitle>
+                      <CardDescription className="text-neutral-700">{card.description}</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="grid gap-1.5 text-xs text-neutral-800 sm:grid-cols-2">
+                        {card.deliverables.map((item) => (
+                          <li key={item} className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-vorksy-orange" aria-hidden="true" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </div>
+                  <CardFooter className="border-t border-black/10">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      className="w-full"
+                      onClick={() => onSelectSolution(card.category)}
+                    >
+                      <span>Discuss This Solution</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </PerspectiveCard>
             );
           })}
         </div>
       </section>
 
-      {/* 3.5 Enterprise & Custom Applications */}
-      <section aria-labelledby="it-enterprise-heading" className="space-y-5">
-        <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-brand-teal">
-            Bespoke Engineering
-          </p>
-          <h2
-            id="it-enterprise-heading"
-            className="mt-1 font-heading text-2xl font-bold text-brand-primary sm:text-3xl"
-          >
-            Enterprise &amp; Custom Applications
-          </h2>
+      <CinematicTransition
+        actLabel="ACT 03 · ENTERPRISE & AI"
+        title="Enterprise Apps · Custom AI · Delivery"
+        accent="lime"
+      />
+
+      {/* 3.5 Enterprise & Custom Applications + Video 03 */}
+      <section aria-labelledby="it-enterprise-heading" className="space-y-8">
+        <div className="grid items-center gap-8 lg:grid-cols-12">
+          <CinematicTextReveal className="space-y-3 lg:col-span-8">
+            <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black shadow-brutal">
+              Bespoke Engineering &amp; AI Core
+            </Badge>
+            <h2
+              id="it-enterprise-heading"
+              className="font-heading text-2xl font-black uppercase tracking-tight text-black sm:text-3xl"
+            >
+              Enterprise &amp; Custom Applications
+            </h2>
+            <p className="max-w-2xl text-sm text-neutral-700">
+              Multi-role enterprise portals, API-driven platforms, and AI-assisted workflows scoped
+              through milestone-backed delivery.
+            </p>
+          </CinematicTextReveal>
+
+          <div className="flex justify-center lg:col-span-4 lg:justify-end">
+            <ItVideoCard
+              videoSrc="/videos/it/it-03.mp4"
+              posterSrc="/videos/it/it-03-poster.jpg"
+              ariaLabel="Glowing cyan holographic circular AI core platform in dark architectural chamber"
+              badgeLabel="AI & ENTERPRISE CORE"
+              caption="Enterprise Systems & AI Automation"
+              align="right"
+              className="w-full max-w-[260px]"
+            />
+          </div>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
           {ENTERPRISE_AND_CUSTOM_CARDS.map((card) => {
             const Icon = card.icon;
             return (
-              <Card key={card.title} className="flex flex-col justify-between overflow-hidden">
-                <div>
-                  <div className="p-4 pb-0">
-                    <ResponsiveImage src={card.imageSrc} alt={card.title} aspectRatio="16/9" />
-                  </div>
-                  <CardHeader>
-                    <div className="flex items-center gap-2">
-                      <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-unlocked text-brand-teal">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </span>
-                      <Badge variant="neutral">{card.category}</Badge>
+              <PerspectiveCard key={card.title}>
+                <Card className="flex h-full flex-col justify-between overflow-hidden border-2 border-black bg-white shadow-brutal">
+                  <div>
+                    <div className="p-4 pb-0">
+                      <ResponsiveImage src={card.imageSrc} alt={card.title} aspectRatio="16/9" />
                     </div>
-                    <CardTitle className="pt-2">{card.title}</CardTitle>
-                    <CardDescription>{card.description}</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <ul className="grid gap-1.5 text-xs text-brand-secondary sm:grid-cols-2">
-                      {card.deliverables.map((item) => (
-                        <li key={item} className="flex items-center gap-2">
-                          <span className="h-1.5 w-1.5 rounded-full bg-brand-teal" aria-hidden="true" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </CardContent>
-                </div>
-                <CardFooter>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    className="w-full rounded-full"
-                    onClick={() => onSelectSolution(card.category)}
-                  >
-                    <span>Discuss This Solution</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </Button>
-                </CardFooter>
-              </Card>
+                    <CardHeader>
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-black/15 bg-vorksy-lime text-black">
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <Badge className="border border-black bg-vorksy-cream font-bold uppercase text-black">
+                          {card.category}
+                        </Badge>
+                      </div>
+                      <CardTitle className="pt-2 text-black">{card.title}</CardTitle>
+                      <CardDescription className="text-neutral-700">{card.description}</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                      <ul className="grid gap-1.5 text-xs text-neutral-800 sm:grid-cols-2">
+                        {card.deliverables.map((item) => (
+                          <li key={item} className="flex items-center gap-2">
+                            <span className="h-1.5 w-1.5 rounded-full bg-vorksy-orange" aria-hidden="true" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </CardContent>
+                  </div>
+                  <CardFooter className="border-t border-black/10">
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      className="w-full"
+                      onClick={() => onSelectSolution(card.category)}
+                    >
+                      <span>Discuss This Solution</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </Button>
+                  </CardFooter>
+                </Card>
+              </PerspectiveCard>
             );
           })}
+        </div>
+
+        {/* 6-Stage Software Delivery Workflow */}
+        <div className="space-y-4">
+          <CinematicTextReveal>
+            <h3 className="font-heading text-xl font-black uppercase text-black">
+              Enterprise Delivery Workflow
+            </h3>
+          </CinematicTextReveal>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {DELIVERY_STAGES.map((stage) => (
+              <PerspectiveCard key={stage.step}>
+                <Card className="h-full border-2 border-black bg-white p-4 shadow-brutal">
+                  <p className="font-mono text-xs font-black text-vorksy-orange">
+                    STAGE {stage.step}
+                  </p>
+                  <h4 className="mt-1 font-heading text-sm font-black uppercase text-black">
+                    {stage.title}
+                  </h4>
+                  <p className="mt-1 text-xs text-neutral-700">{stage.detail}</p>
+                </Card>
+              </PerspectiveCard>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* 3.6 Branding & Design Showcase */}
-      <section
-        aria-labelledby="it-branding-heading"
-        className="rounded-2xl border border-brand-accent/40 bg-brand-primary p-6 text-white shadow-elevated sm:p-8"
-      >
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-3 lg:col-span-5">
-            <Badge
-              variant="info"
-              className="border-brand-accent/40 bg-brand-secondary text-brand-accent"
-            >
-              <Palette className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
-              Branding &amp; Logo Design
-            </Badge>
-            <h2 id="it-branding-heading" className="font-heading text-2xl font-bold sm:text-3xl">
-              Product UI/UX, Design Systems &amp; Brand Identity
-            </h2>
-            <p className="text-sm leading-relaxed text-white/85">
-              Establish a consistent visual system, logo suite, and clickable Figma/UI blueprint
-              before writing production code.
-            </p>
-            <Button
-              type="button"
-              variant="accent"
-              className="rounded-full font-semibold"
-              onClick={() => onSelectSolution("Branding & Logo Design")}
-            >
-              <span>Discuss Branding &amp; Logo Design</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          </div>
-
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:col-span-7">
-            {BRANDING_DELIVERABLES.map((item) => (
-              <div
-                key={item}
-                className="flex items-center gap-2.5 rounded-xl border border-white/15 bg-brand-secondary/70 px-3.5 py-2.5 text-xs font-medium text-white"
+      <CinematicTextReveal>
+        <section
+          aria-labelledby="it-branding-heading"
+          className="rounded-3xl border-2 border-black bg-white p-6 text-black shadow-brutal sm:p-8"
+        >
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+            <div className="space-y-3 lg:col-span-5">
+              <Badge className="border-2 border-black bg-vorksy-lime font-extrabold uppercase text-black">
+                <Palette className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                Branding &amp; Logo Design
+              </Badge>
+              <h2 id="it-branding-heading" className="font-heading text-2xl font-black uppercase sm:text-3xl">
+                Product UI/UX, Design Systems &amp; Brand Identity
+              </h2>
+              <p className="text-sm leading-relaxed text-neutral-700">
+                Establish a consistent visual system, logo suite, and clickable Figma/UI blueprint
+                before writing production code.
+              </p>
+              <Button
+                type="button"
+                variant="default"
+                onClick={() => onSelectSolution("Branding & Logo Design")}
               >
-                <span className="h-2 w-2 rounded-full bg-brand-accent" aria-hidden="true" />
-                <span>{item}</span>
-              </div>
-            ))}
+                <span>Discuss Branding &amp; Logo Design</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </div>
+
+            <div className="grid gap-2.5 sm:grid-cols-2 lg:col-span-7">
+              {BRANDING_DELIVERABLES.map((item) => (
+                <div
+                  key={item}
+                  className="flex items-center gap-2.5 rounded-xl border-2 border-black/15 bg-vorksy-cream px-3.5 py-2.5 text-xs font-semibold text-black"
+                >
+                  <span className="h-2 w-2 rounded-full bg-vorksy-orange" aria-hidden="true" />
+                  <span>{item}</span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </CinematicTextReveal>
 
       {/* AI Services Section (Part G 8.1) */}
-      <section
-        aria-labelledby="it-ai-heading"
-        className="rounded-3xl border-2 border-black bg-vorksy-yellow p-6 text-black shadow-brutal sm:p-8"
-      >
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
-          <div className="space-y-3 lg:col-span-5">
-            <Badge className="border-2 border-black bg-black text-vorksy-lime">
-              <Cpu className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
-              AI Development &amp; Automation
-            </Badge>
-            <h2 id="it-ai-heading" className="font-heading text-2xl font-black uppercase sm:text-3xl">
-              AI Applications, LLM Agents &amp; Data Intelligence
-            </h2>
-            <p className="text-sm leading-relaxed text-black/85">
-              Submit custom AI engineering briefs for chatbots, RAG pipelines, workflow automation,
-              and machine learning applications built by vetted specialists.
-            </p>
-            <Button
-              type="button"
-              variant="secondary"
-              onClick={() => onSelectSolution("Custom Application")}
-            >
-              <span>Start an AI &amp; Automation Project</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Button>
-          </div>
-          <div className="grid gap-2.5 sm:grid-cols-2 lg:col-span-7">
-            {[
-              "AI Application Development",
-              "AI Chatbot Development",
-              "AI Workflow Automation",
-              "Generative AI Applications",
-              "LLM & API Integrations",
-              "RAG Knowledge Systems",
-              "Autonomous AI Agents",
-              "Data Analytics & BI",
-              "Machine Learning Models",
-              "Enterprise AI Copilots",
-            ].map((aiItem) => (
-              <div
-                key={aiItem}
-                className="flex items-center gap-2 rounded-xl border-2 border-black bg-white px-3.5 py-2.5 text-xs font-bold text-black"
+      <CinematicTextReveal>
+        <section
+          aria-labelledby="it-ai-heading"
+          className="rounded-3xl border-2 border-black bg-vorksy-yellow p-6 text-black shadow-brutal sm:p-8"
+        >
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-center">
+            <div className="space-y-3 lg:col-span-5">
+              <Badge className="border-2 border-black bg-black text-vorksy-lime">
+                <Cpu className="mr-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                AI Development &amp; Automation
+              </Badge>
+              <h2 id="it-ai-heading" className="font-heading text-2xl font-black uppercase sm:text-3xl">
+                AI Applications, LLM Agents &amp; Data Intelligence
+              </h2>
+              <p className="text-sm leading-relaxed text-black/85">
+                Submit custom AI engineering briefs for chatbots, RAG pipelines, workflow automation,
+                and machine learning applications built by vetted specialists.
+              </p>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => onSelectSolution("Custom Application")}
               >
-                <span className="h-2.5 w-2.5 rounded-full bg-vorksy-orange" aria-hidden="true" />
-                <span>{aiItem}</span>
-              </div>
-            ))}
+                <span>Start an AI &amp; Automation Project</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </div>
+            <div className="grid gap-2.5 sm:grid-cols-2 lg:col-span-7">
+              {[
+                "AI Application Development",
+                "AI Chatbot Development",
+                "AI Workflow Automation",
+                "Generative AI Applications",
+                "LLM & API Integrations",
+                "RAG Knowledge Systems",
+                "Autonomous AI Agents",
+                "Data Analytics & BI",
+                "Machine Learning Models",
+                "Enterprise AI Copilots",
+              ].map((aiItem) => (
+                <div
+                  key={aiItem}
+                  className="flex items-center gap-2 rounded-xl border-2 border-black bg-white px-3.5 py-2.5 text-xs font-bold text-black"
+                >
+                  <span className="h-2.5 w-2.5 rounded-full bg-vorksy-orange" aria-hidden="true" />
+                  <span>{aiItem}</span>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </CinematicTextReveal>
     </div>
   );
 }

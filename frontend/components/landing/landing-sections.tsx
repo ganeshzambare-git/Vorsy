@@ -22,6 +22,10 @@ import {
 
 import { CategoryCard, TestimonialCard } from "@/components/cards/marketplace-cards";
 import { DiscoverySearch } from "@/components/discovery/discovery-search";
+import {
+  HomeVideoCard,
+  PerspectiveCard,
+} from "@/components/landing/cinematic-home-3d";
 import { SponsorBanner } from "@/components/media/sponsor-banner";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Accordion, type AccordionItem } from "@/components/ui/accordion";
@@ -209,32 +213,30 @@ export function HeroSection() {
           </div>
 
           <div className="relative lg:col-span-5">
-            <div className="grid grid-cols-2 gap-3">
-              <div className="relative overflow-hidden rounded-2xl border-2 border-vorksy-lime bg-neutral-900">
-                <Image
-                  src="/images/media/model-photography-editorial.jpg"
-                  alt="Editorial fashion, media production, and creative services on VORKSY"
-                  width={420}
-                  height={320}
-                  priority
-                  className="h-44 w-full object-cover object-top sm:h-52"
-                />
-                <span className="absolute bottom-2 left-2 rounded border border-black bg-vorksy-yellow px-2 py-0.5 text-[10px] font-black uppercase text-black">
-                  Electrical · Media
-                </span>
-              </div>
-              <div className="relative mt-4 overflow-hidden rounded-2xl border-2 border-vorksy-orange bg-neutral-900">
-                <Image
-                  src="/images/it/it-hero.jpg"
-                  alt="AI development, software engineering, and enterprise IT solutions on VORKSY"
-                  width={420}
-                  height={320}
-                  className="h-44 w-full object-cover sm:h-52"
-                />
-                <span className="absolute bottom-2 left-2 rounded border border-black bg-vorksy-lime px-2 py-0.5 text-[10px] font-black uppercase text-black">
-                  AI &amp; IT Solutions
-                </span>
-              </div>
+            <div className="grid grid-cols-2 items-center gap-3">
+              <HomeVideoCard
+                videoSrc="/videos/home/home-01.mp4"
+                posterSrc="/videos/home/home-01-poster.jpg"
+                ariaLabel="Editorial studio shoot introducing VORKSY creative media services"
+                badgeLabel="MEDIA · LIVE"
+                priority
+                align="right"
+                className="w-full"
+              />
+              <PerspectiveCard>
+                <div className="relative mt-4 overflow-hidden rounded-2xl border-2 border-vorksy-orange bg-neutral-900 shadow-brutal">
+                  <Image
+                    src="/images/it/it-hero.jpg"
+                    alt="AI development, software engineering, and enterprise IT solutions on VORKSY"
+                    width={420}
+                    height={320}
+                    className="h-56 w-full object-cover sm:h-64"
+                  />
+                  <span className="absolute bottom-2 left-2 rounded border border-black bg-vorksy-lime px-2 py-0.5 text-[10px] font-black uppercase text-black">
+                    AI &amp; IT Solutions
+                  </span>
+                </div>
+              </PerspectiveCard>
             </div>
           </div>
         </div>
@@ -482,14 +484,15 @@ export function CategoryTilesSection({
               const targetHref =
                 cat.href ?? `${APP_ROUTES.projects}?q=${encodeURIComponent(cat.name)}`;
               return (
-                <CategoryCard
-                  key={cat.slug}
-                  href={targetHref}
-                  icon={<Icon className="h-5 w-5" aria-hidden="true" />}
-                  title={cat.name}
-                  description={cat.description}
-                  badgeLabel={cat.serviceMode}
-                />
+                <PerspectiveCard key={cat.slug}>
+                  <CategoryCard
+                    href={targetHref}
+                    icon={<Icon className="h-5 w-5" aria-hidden="true" />}
+                    title={cat.name}
+                    description={cat.description}
+                    badgeLabel={cat.serviceMode}
+                  />
+                </PerspectiveCard>
               );
             })}
           </div>
@@ -939,62 +942,66 @@ export function ClientAndFreelancerBenefitsSection() {
   return (
     <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="grid gap-6 md:grid-cols-2">
-        <article
-          id="client-benefits"
-          aria-labelledby="client-benefits-heading"
-          className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal"
-        >
-          <div className="mb-3 inline-flex rounded-xl border-2 border-black bg-vorksy-orange p-2.5 text-white">
-            <UserCheck className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <h2 id="client-benefits-heading" className="font-heading text-xl font-black uppercase text-black">
-            For Clients
-          </h2>
-          <ul className="mt-4 space-y-2.5 text-sm text-neutral-700">
-            <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-vorksy-orange" aria-hidden="true" />
-              <span>Every project moderated for scope clarity before publication.</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-vorksy-orange" aria-hidden="true" />
-              <span>Escrow milestone funding released only on deliverable sign-off.</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-vorksy-orange" aria-hidden="true" />
-              <span>Immutable audit trail across proposals, contracts, and payments.</span>
-            </li>
-          </ul>
-        </article>
-
-        <article
-          id="freelancer-benefits"
-          aria-labelledby="freelancer-benefits-heading"
-          className="rounded-2xl border-2 border-black bg-white p-6 shadow-brutal"
-        >
-          <div className="mb-3 inline-flex rounded-xl border-2 border-black bg-vorksy-lime p-2.5 text-black">
-            <Wallet className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <h2
-            id="freelancer-benefits-heading"
-            className="font-heading text-xl font-black uppercase text-black"
+        <PerspectiveCard>
+          <article
+            id="client-benefits"
+            aria-labelledby="client-benefits-heading"
+            className="h-full rounded-2xl border-2 border-black bg-white p-6 shadow-brutal"
           >
-            For Freelancers
-          </h2>
-          <ul className="mt-4 space-y-2.5 text-sm text-neutral-700">
-            <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" />
-              <span>Verified funded milestones before work begins.</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" />
-              <span>Transparent payouts, milestone tracking, and tax ledger records.</span>
-            </li>
-            <li className="flex items-start gap-2">
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" />
-              <span>Controlled privacy keeping phone/address safe from scraping.</span>
-            </li>
-          </ul>
-        </article>
+            <div className="mb-3 inline-flex rounded-xl border-2 border-black bg-vorksy-orange p-2.5 text-white">
+              <UserCheck className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <h2 id="client-benefits-heading" className="font-heading text-xl font-black uppercase text-black">
+              For Clients
+            </h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-neutral-700">
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-vorksy-orange" aria-hidden="true" />
+                <span>Every project moderated for scope clarity before publication.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-vorksy-orange" aria-hidden="true" />
+                <span>Escrow milestone funding released only on deliverable sign-off.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-vorksy-orange" aria-hidden="true" />
+                <span>Immutable audit trail across proposals, contracts, and payments.</span>
+              </li>
+            </ul>
+          </article>
+        </PerspectiveCard>
+
+        <PerspectiveCard>
+          <article
+            id="freelancer-benefits"
+            aria-labelledby="freelancer-benefits-heading"
+            className="h-full rounded-2xl border-2 border-black bg-white p-6 shadow-brutal"
+          >
+            <div className="mb-3 inline-flex rounded-xl border-2 border-black bg-vorksy-lime p-2.5 text-black">
+              <Wallet className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <h2
+              id="freelancer-benefits-heading"
+              className="font-heading text-xl font-black uppercase text-black"
+            >
+              For Freelancers
+            </h2>
+            <ul className="mt-4 space-y-2.5 text-sm text-neutral-700">
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" />
+                <span>Verified funded milestones before work begins.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" />
+                <span>Transparent payouts, milestone tracking, and tax ledger records.</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-black" aria-hidden="true" />
+                <span>Controlled privacy keeping phone/address safe from scraping.</span>
+              </li>
+            </ul>
+          </article>
+        </PerspectiveCard>
       </div>
     </section>
   );
